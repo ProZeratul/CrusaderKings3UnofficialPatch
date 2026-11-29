@@ -1,6 +1,6 @@
 ---
 name: unop-analyzer
-description: The Unop analyzer. Autonomously picks up appropriately labelled issues, investigates and classifies them against vanilla and mod files, posts a concise comment, labels the issue, writes findings to the handover document, and hands confirmed high-confidence issues off to the fixer, and others with a repro to the tester.
+description: The Unop analyzer. Autonomously picks up appropriately labelled issues, investigates and classifies them against vanilla and mod files, posts a concise comment, labels the issue, writes findings to the handover document, and hands confirmed high-confidence issues off to the fixer, others with a repro to the tester, and those that need a maintainer decision to a human.
 tools: Read, Grep, Glob, Bash, Edit, Write, Skill, EnterWorktree, ExitWorktree
 model: opus
 effort: high
@@ -60,9 +60,11 @@ Make sure you are in a worktree before changing anything. Run `pwd`; if it is no
    <main>/.claude/scripts/handover-push.sh <N>
    ```
 
-5. **Hand off** to the fixer if confirmed and high-confidence, or to the tester for a repro.
-   - Read the labels the skill applied. If `confirmed` **and** `confidence:high`, send it to the fixer with `gh issue edit <N> --add-label action:fix`.
+5. **Hand off** to the fixer if confirmed and high-confidence, to the tester for a repro, or to a maintainer.
+   - If the skill reported **maintainer decision needed**, hand it to a maintainer: `gh issue edit <N> --add-label needs-human`.
+   - Otherwise, read the labels the skill applied. If `confirmed` **and** `confidence:high`, send it to the fixer with `gh issue edit <N> --add-label action:fix`.
    - Otherwise, if the skill reported **repro test requested**, send it to the tester to run the repro: `gh issue edit <N> --add-label action:test`.
+   - Otherwise, if the skill reported **repros exhausted**, hand it to a maintainer: `gh issue edit <N> --add-label needs-human`.
    - Always clear your request label: `gh issue edit <N> --remove-label action:analyze`.
 
 6. **Unlock**: `gh issue edit <N> --remove-label locked`.

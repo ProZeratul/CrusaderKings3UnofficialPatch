@@ -66,6 +66,12 @@ Make sure you are in a worktree before changing anything. Run `pwd`; if it is no
    ```
 
 6. **Hand off** only if the shared file has a `## Fix` section, by the verdict you applied. Run each command as its own Bash call.
+   - **Maintainer decision:** if the skill reported **maintainer decision needed**, hand off to a maintainer instead of the fixer:
+
+     ```shell
+     gh api --silent -X POST repos/ProZeratul/CrusaderKings3UnofficialPatch/issues/<anchor>/labels -f "labels[]=needs-human"
+     ```
+
    - **Needs work:** hand off to the fixer:
 
      ```shell

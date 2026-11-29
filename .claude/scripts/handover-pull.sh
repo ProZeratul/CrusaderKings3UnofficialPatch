@@ -17,4 +17,7 @@ if [ -n "$id" ]; then
     | sed '1,/<\/summary>/d; /^<\/details>$/d' \
     | sed '1{/^$/d}' \
     > "$FILE"
+  echo "pulled $FILE ($(wc -l < "$FILE") lines)"
+else
+  echo "no handover comment on #$N; $FILE not created"
 fi

@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 # Send a synthetic motion + left click to an X window at window-relative x, y (no pointer move, no focus change).
-# With a 4th argument "hover", send only the motion.
+# With a 4th argument "hover", send only the motion; with "up" or "down", send <5th argument> wheel steps.
 import ctypes, sys, time
 
 wid, x, y = int(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3])
-hover = len(sys.argv) > 4 and sys.argv[4] == "hover"
+mode = sys.argv[4] if len(sys.argv) > 4 else "click"
+count = int(sys.argv[5]) if len(sys.argv) > 5 else 1
+if mode not in ("click", "hover", "up", "down") or not 1 <= count <= 50:
+    sys.exit("usage: xclick.py <window> <x> <y> [click|hover|up|down [<steps>]]")
 X = ctypes.cdll.LoadLibrary("libX11.so.6")
 X.XOpenDisplay.restype = ctypes.c_void_p
 X.XDefaultRootWindow.restype = ctypes.c_ulong
@@ -37,7 +40,14 @@ def send(etype, button=0, state=0):
     X.XFlush(d)
 
 send(MotionNotify)
-if not hover:
-    time.sleep(0.4)  # unfocused, the game renders slowly; let it register the hover first
+if mode == "click":
+    time.sleep(1.5)  # unfocused, the game renders slowly; a shorter hover often leaves the click unregistered
     send(ButtonPress, 1); time.sleep(0.05)
     send(ButtonRelease, 1, 1 << 8)
+elif mode in ("up", "down"):
+    button = 4 if mode == "up" else 5  # wheel buttons
+    time.sleep(0.5)
+    for _ in range(count):
+        send(ButtonPress, button); time.sleep(0.05)
+        send(ButtonRelease, button, 1 << (button + 7))
+        time.sleep(0.15)

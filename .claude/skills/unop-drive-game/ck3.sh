@@ -15,6 +15,7 @@ SHOTS=$HOME/.cache/ck3-shots
 SMALL=1400   # width of the downscaled screenshot that click coordinates refer to
 MAXLINE=255  # console input limit; longer input overflows into game hotkeys
 DEBUG_LOG="$CK3_USER_DIR/logs/debug.log"
+SAVES="$CK3_USER_DIR/save games"
 MOD="$CK3_USER_DIR/mod/CrusaderKings3UnofficialPatch.mod"
 MOD_ORIG="$CK3_USER_DIR/mod/.CrusaderKings3UnofficialPatch.mod.orig"  # saved by launch --mod
 PIDFILE="$CK3_USER_DIR/.claude-ck3.pid"  # the game started by launch; exit kills only this one
@@ -55,6 +56,7 @@ if [ "$OS" = Darwin ]; then
   }
   click_abs() { cliclick "c:$1,$2"; }
   hover_abs() { cliclick "m:$1,$2"; }
+  scroll_abs() { die "scroll is not supported on macOS yet"; }
   keycode() {
     case $1 in
       console) echo "${CK3_CONSOLE_KEYCODE:-10}" ;; # ISO §/± key; ANSI ` key is 50
@@ -95,6 +97,7 @@ elif [ "$OS" = Linux ]; then
   }
   click_abs() { python3 -I "$(dirname "$0")/xclick.py" "$WID" "$1" "$2"; }
   hover_abs() { python3 -I "$(dirname "$0")/xclick.py" "$WID" "$1" "$2" hover; }
+  scroll_abs() { python3 -I "$(dirname "$0")/xclick.py" "$WID" "$1" "$2" "$3" "$4"; }
   keyname() {
     case $1 in
       console) echo "${CK3_CONSOLE_KEY:-grave}" ;; # key below Esc
@@ -146,6 +149,22 @@ wait_log() {
   return 1
 }
 
+# The game's current screen, from the last "Setting idler" line: Frontend (main menu and New Game),
+# Bookmark (a new game is being set up), Load Save, In Game. Loading logs a lot, so these lines are
+# flushed at once; menu screens log nothing.
+idler() { grep -a "Setting idler" "$DEBUG_LOG" 2>/dev/null | tail -1 | sed -n "s/.*Setting idler '\([^']*\)'.*/\1/p"; }
+
+# Click <x> <y> up to <tries> times, until a "Setting idler '<idler>'" line is logged after the click.
+click_until() {
+  local x=$1 y=$2 idler=$3 tries=$4 i t
+  for ((i = 0; i < tries; i++)); do
+    t=$(date +%H:%M:%S)
+    cmd_click "$x" "$y"
+    wait_log "Setting idler '$idler'" "$t" 15 && return 0
+  done
+  return 1
+}
+
 # --- commands --------------------------------------------------------------
 
 cmd_launch() {
@@ -153,6 +172,16 @@ cmd_launch() {
   if [ "${1:-}" = --mod ]; then mod=${2:?launch --mod <dir>}; fi
   running && die "CK3 is already running (the user or another agent is using it)"
   grep -q CrusaderKings3UnofficialPatch "$playset" || die "Unop is not enabled; select the playset in the launcher first"
+  # any other mod could change what a test sees; Debug Toggle only adds debug UI
+  local m name
+  for m in $(grep -o '"mod/[^"]*\.mod"' "$playset" | tr -d '"'); do
+    [ "$m" != mod/CrusaderKings3UnofficialPatch.mod ] || continue
+    name=$(sed -n 's/^name="\(.*\)".*/\1/p' "$CK3_USER_DIR/$m" 2>/dev/null | head -1)
+    case "$name" in
+      "Debug Toggle"*) ;;
+      *) die "the playset also enables $m ($name); keep only Unop and optionally Debug Toggle, and select it in the launcher" ;;
+    esac
+  done
   restore_mod
   [ -z "$mod" ] || set_mod "$mod"
   echo "enabled mods: $(cat "$playset")"
@@ -168,8 +197,10 @@ cmd_launch() {
 }
 
 cmd_exit() {
-  # kill the game that launch started (no exit dialog, no autosave), then restore the Unop descriptor
-  local pid i
+  # kill the game that launch started (no exit dialog, no autosave), then restore the Unop descriptor;
+  # --keep-saves keeps the saves that save made, to load one after the next launch
+  local pid i keep=""
+  case ${1:-} in --keep-saves) keep=1 ;; "") ;; *) die "exit [--keep-saves]" ;; esac
   pid=$(cat "$PIDFILE" 2>/dev/null) || pid=""
   if [ -n "$pid" ] && is_game "$pid"; then
     kill -9 "$pid"
@@ -180,22 +211,23 @@ cmd_exit() {
   fi
   rm -f "$PIDFILE"
   restore_mod
-  # delete the effect files that run copied (the sandbox can't)
+  # delete the effect files that run copied and the saves that save and load made (the sandbox can't)
   [ ! -d "$CK3_USER_DIR/run" ] || find "$CK3_USER_DIR/run" -maxdepth 1 -type f -name 'claude_*' -delete
+  [ -n "$keep" ] || [ ! -d "$SAVES" ] || find "$SAVES" -maxdepth 1 -type f -name 'claude_*.ck3' -delete
   grep '^path=' "$MOD"
 }
 
 cmd_wait() {
   case ${1:-} in
     game)
-      # needs a `mark` before starting or loading the game
+      # until the game's current screen is In Game; returns at once if it already is
       local i timeout=${2:-300}
       num "$timeout"
       for ((i = 0; i < timeout; i++)); do
-        cmd_new debug | grep "Setting idler 'In Game'" > /dev/null && { sleep 3; echo "in game"; return 0; }
+        [ "$(idler)" != "In Game" ] || { sleep 3; echo "in game"; return 0; }
         sleep 1
       done
-      die "game not loaded after $timeout s; take a shot: if it shows the main menu, the clicks were lost" ;;
+      die "game not loaded after $timeout s (screen: $(idler)); take a shot: on the main menu or the New Game screen, the clicks were lost" ;;
     [1-9]*)
       num "$1"
       [ "$1" -le 120 ] || die "wait at most 120 s"
@@ -205,25 +237,62 @@ cmd_wait() {
 }
 
 cmd_start() {
-  # New Game -> bookmark tab -> first featured character -> Start, then wait until loaded.
-  # Positions are in 1400px screenshot coordinates. Each click is sent twice: the frontend renders
-  # slowly in the background and sometimes only registers the hover, and repeating is harmless.
-  local tab char
+  # New Game -> year tab -> bookmark -> featured character -> Start, then wait until loaded.
+  # Positions are in 1400px screenshot coordinates (1.21). The New Game screen opens on the last used
+  # bookmark, so every step is clicked. Menu clicks can't be confirmed from the logs, so each is sent
+  # twice, which is harmless; Start is repeated until the log shows the game being set up.
+  local tab bookmark char
   case ${1:-} in
-    867) tab="515 16"; char="805 240" ;;   # Rurik Rurikid
-    1066) tab="668 16"; char="760 262" ;;  # Duke Vratislav
-    1178) tab="822 16"; char="655 652" ;;  # Taira Kiyomori
+    867) tab="515 16"; bookmark="88 264"; char="805 240" ;;   # Humble Origins: Rurik Rurikid
+    1066) tab="668 16"; bookmark="88 148"; char="760 262" ;;  # Rags to Riches: Duke Vratislav
+    1178) tab="822 16"; bookmark="88 323"; char="655 652" ;;  # Rise of the Bushi: Taira Kiyomori
     *) die "start <867|1066|1178>" ;;
   esac
-  cmd_mark
-  cmd_click 327 303; sleep 3; cmd_click 327 303; sleep 3   # New Game
-  cmd_click $tab; sleep 2; cmd_click $tab; sleep 3
-  cmd_click $char; sleep 1; cmd_click $char; sleep 2
+  [ "$(idler)" = Frontend ] || die "start runs from the main menu (screen: $(idler))"
+  cmd_click 327 303; sleep 2; cmd_click 327 303; sleep 2   # New Game
+  cmd_click $tab; sleep 1; cmd_click $tab; sleep 2
+  cmd_click $bookmark; sleep 1; cmd_click $bookmark; sleep 2
+  cmd_click $char; sleep 1; cmd_click $char; sleep 1
   # the bookmark's name and date and the selected character, to Read if in doubt
   cmd_shot start_bookmark 1090 35 290 345 > /dev/null
   echo "bookmark: $SHOTS/start_bookmark_crop.png"
-  cmd_click 1235 704   # Start
-  cmd_wait game 120    # loading takes 20-55 s
+  click_until 1235 704 Bookmark 3 || die "Start didn't register; take a shot"
+  cmd_wait game 120    # loading takes 15-55 s
+}
+
+cmd_save() {
+  # save the running game as claude_<name>, from the open console; exit deletes it
+  local name=${1:?save <name>}
+  [[ "$name" =~ ^[A-Za-z0-9_-]+$ ]] || die "save name must be letters, digits, _ or -: $name"
+  cmd_cmd "save claude_$name"
+  echo "saved as claude_$name"
+}
+
+cmd_load() {
+  # From the main menu, load a save made with `save <name>`, or a .ck3 file from the repo or /tmp
+  # (copied in as claude_<file>). Continue loads the save written last, so the save is made newest.
+  local arg=${1:?load <name>|<file.ck3>} real target
+  [ "$(idler)" = Frontend ] || die "load runs from the main menu (screen: $(idler)); exit and launch first"
+  if [[ "$arg" == */* ]]; then
+    [ -f "$arg" ] || die "not a regular file: $arg"
+    exec 3< "$arg" || die "can't open: $arg"
+    if [ "$OS" = Linux ]; then real=$(readlink /proc/self/fd/3); else real=$(cd "$(dirname "$arg")" && pwd -P)/$(basename "$arg"); fi
+    [ -f "$real" ] || die "not a regular file: $arg"
+    safe_path "$real"
+    [[ "$real" == *.ck3 ]] || die "not a .ck3 save: $arg"
+    target="$SAVES/claude_$(basename "$real")"
+    cat <&3 > "$target"
+    exec 3<&-
+  else
+    [[ "$arg" =~ ^[A-Za-z0-9_-]+$ ]] || die "save name must be letters, digits, _ or -: $arg"
+    target="$SAVES/claude_$arg.ck3"
+    [ -f "$target" ] || die "no save claude_$arg; make it with: save $arg"
+    touch "$target"
+  fi
+  echo "loading $(basename "$target")"
+  # Continue stays greyed out until the history has loaded, so keep clicking it
+  click_until 327 259 "Load Save" 6 || die "Continue didn't start loading; take a shot"
+  cmd_wait game 120
 }
 
 cmd_shot() {
@@ -259,6 +328,16 @@ cmd_hover() {
   hover_abs $((X + sx * W / SMALL)) $((Y + sy * W / SMALL))
 }
 
+cmd_scroll() {
+  local usage="scroll <x> <y> <up|down> [<steps>]" sx=${1:-} sy=${2:-} dir=${3:-} n=${4:-5} X Y W H
+  num "$sx" "$sy" "$n"
+  case "$dir" in up|down) ;; *) die "$usage" ;; esac
+  [ "$n" -ge 1 ] && [ "$n" -le 50 ] || die "scroll 1 to 50 steps"
+  activate
+  read -r X Y W H <<< "$(geometry)"
+  scroll_abs $((X + sx * W / SMALL)) $((Y + sy * W / SMALL)) "$dir" "$n"
+}
+
 cmd_key() { activate; for k in "$@"; do press "$k"; sleep 0.3; done; }
 
 cmd_cmd() {
@@ -291,15 +370,20 @@ cmd_mark() {
 }
 
 cmd_new() {
-  local log=${1:-error} idx n cur
-  case "$log" in error) idx=1 ;; debug) idx=2 ;; *) die "new [error|debug]" ;; esac
+  # log lines added since the last mark, optionally only those containing <text>
+  local log=${1:-error} text=${2:-} idx n cur
+  case "$log" in error) idx=1 ;; debug) idx=2 ;; *) die "new [error|debug] [<text>]" ;; esac
   n=$(sed -n "${idx}p" "$SHOTS/.logmark" 2>/dev/null || echo 0)
   cur=$(wc -l < "$CK3_USER_DIR/logs/$log.log")
   [ "$cur" -ge "$n" ] || n=0   # log was recreated by a game restart
-  tail -n +$((n + 1)) "$CK3_USER_DIR/logs/$log.log"
+  if [ -n "$text" ]; then
+    tail -n +$((n + 1)) "$CK3_USER_DIR/logs/$log.log" | grep -a -F -- "$text" || true
+  else
+    tail -n +$((n + 1)) "$CK3_USER_DIR/logs/$log.log"
+  fi
 }
 
 case ${1:-} in
-  launch|start|wait|exit|shot|click|hover|key|cmd|run|mark|new) c=$1; shift; "cmd_$c" "$@" ;;
-  *) sed -n '2,5p' "$0"; echo "usage: ck3.sh launch [--mod <dir>] | start <867|1066|1178> | wait game [<seconds>] | wait <seconds> | exit | shot <name> [<x> <y> <w> <h>] | click <x> <y> | hover <x> <y> | key <key>... | cmd <line> | run <file> | mark | new [error|debug]"; exit 1 ;;
+  launch|start|wait|exit|shot|click|hover|scroll|key|cmd|run|save|load|mark|new) c=$1; shift; "cmd_$c" "$@" ;;
+  *) sed -n '2,5p' "$0"; echo "usage: ck3.sh launch [--mod <dir>] | start <867|1066|1178> | wait game [<seconds>] | wait <seconds> | exit | shot <name> [<x> <y> <w> <h>] | click <x> <y> | hover <x> <y> | scroll <x> <y> <up|down> [<steps>] | key <key>... | cmd <line> | run <file> | save <name> | load <name>|<file.ck3> | mark | new [error|debug] [<text>]"; exit 1 ;;
 esac

@@ -3,7 +3,7 @@ name: unop-dispatcher
 description: The Unop dispatcher. Runs as the main session (`.claude/scripts/pipeline.sh dispatch`, then `/loop 20m dispatch`) and keeps the pipeline moving by starting the other Unop agents on labelled work, furthest stage first.
 tools: Bash, Read, Write, Agent(unop-analyzer, unop-fixer, unop-reviewer, unop-tester, unop-steam-importer), TaskStop, Skill, CronCreate, CronList, CronDelete, ScheduleWakeup
 model: sonnet
-effort: low
+effort: medium
 color: purple
 ---
 
@@ -18,6 +18,8 @@ Run a tick when the loop fires and whenever an agent you started finishes. The l
 - **Stages**, by label: `action:analyze` (`unop-analyzer`), `action:fix` (`unop-fixer`), `action:review` (`unop-reviewer`), `action:test` (`unop-tester`). `locked` means an agent is working on the item.
 - **In flight**: an open issue without `needs-human`, labelled `action:review`, or `action:test` or `action:fix` with at least one fix attempt.
 - **Fix attempts**: the number of `## Fix N` sections in the issue's handover comment: `<main>/.claude/scripts/marker-get.sh <N> unop-handover body`.
+- **Fix requests**: how many times the pipeline added `action:fix` since a human last did: `<main>/.claude/scripts/fix-requests.sh <N>`. A human's hand-back resets it.
+- **In-flight cap**: the cap this session was started with, given as `In-flight cap for this session: <N>` at the end of your system prompt; 3 if there is none.
 - **Log**: `tmp/dispatch.log`, one line per decision, starting with the date and time.
 
 ## Tick
@@ -39,11 +41,11 @@ Run a tick when the loop fires and whenever an agent you started finishes. The l
 
    For `action:fix`, also require `confirmed` and `confidence:high`, as the fixer does. Count the in-flight issues.
 
-4. **Cap fix attempts.** For each `action:fix` item with 3 or more fix attempts, don't start the fixer. Instead, replace `action:fix` with `needs-human` and post a short `**dispatcher:**` comment saying the fix limit was reached. Log it.
+4. **Cap fix loops.** For each `action:fix` item with more than 3 fix requests, don't start the fixer. Instead, replace `action:fix` with `needs-human` and post a short `**dispatcher:**` comment saying the fix limit was reached. Log it. Run `fix-requests.sh` as its own call per item.
 
 5. **Pick work, furthest stage first:** `action:test`, then `action:review`, then `action:fix`, then `action:analyze`. Within a stage, take the oldest-updated item. Rules:
    - At most one running agent per stage, and only one tester (there's one game). Skip a stage whose agent you started is still running.
-   - Start a **first** fix (no fix attempts yet) only while fewer than 3 issues are in flight. Re-fixes always go ahead.
+   - Start a **first** fix (no fix attempts yet) only while fewer issues than the in-flight cap are in flight. Re-fixes always go ahead.
    - Skip `action:test` while CK3 is running and wasn't started by a tester (`pgrep -f '(^|/)ck3( |$)'`): the user is playing.
    - Start `unop-steam-importer` at most once a day per Steam source, judging by the log, while no importer is running: `Scan main.`, and in a later tick `Scan suggestions.` The in-flight cap already throttles what it imports.
 
@@ -63,6 +65,12 @@ When an agent finishes or you stop it, log its one-line outcome (e.g. `test:pass
 
   ```shell
   rm -rf "${TMPDIR:-/tmp}"/unop-test-*-base "${TMPDIR:-/tmp}"/unop-test-*-head
+  ```
+
+- While no reviewer is running, the reviewers' exports:
+
+  ```shell
+  rm -rf "${TMPDIR:-/tmp}"/unop-review-*
   ```
 
 ## Guidelines

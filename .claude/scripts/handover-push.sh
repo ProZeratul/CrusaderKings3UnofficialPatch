@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Upsert tmp/issue-<N>.md as the collapsed handover comment on issue <N>.
 # Re-derives the comment id, so it pairs with handover-pull.sh without shared state.
+# Prints "posted <url>" or "updated <url>", from marker-post.sh.
 set -euo pipefail
 
 N="${1:?usage: handover-push.sh <issue-number>}"

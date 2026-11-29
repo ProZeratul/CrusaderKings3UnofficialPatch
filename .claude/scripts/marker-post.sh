@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Keep one current <marker> comment on issue/PR <N>: edit the trusted one if there is one
 # (see marker-get.sh), post a new one otherwise. <file> holds the comment and must start
-# with the line <!-- <marker> -->.
+# with the line <!-- <marker> -->. Prints "posted <url>" or "updated <url>".
 set -euo pipefail
 
 usage="usage: marker-post.sh <issue-or-pr> <marker> <file>"
@@ -17,7 +17,9 @@ REPO="ProZeratul/CrusaderKings3UnofficialPatch"
 
 id=$("$(dirname "$0")/marker-get.sh" "$N" "$MARKER")
 if [ -n "$id" ]; then
-  gh api --silent -X PATCH "repos/$REPO/issues/comments/$id" -F body=@"$FILE"
+  url=$(gh api -X PATCH "repos/$REPO/issues/comments/$id" -F body=@"$FILE" --jq '.html_url')
+  echo "updated $url"
 else
-  gh api --silent -X POST "repos/$REPO/issues/$N/comments" -F body=@"$FILE"
+  url=$(gh api -X POST "repos/$REPO/issues/$N/comments" -F body=@"$FILE" --jq '.html_url')
+  echo "posted $url"
 fi

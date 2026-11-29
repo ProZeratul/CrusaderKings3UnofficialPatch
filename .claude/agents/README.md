@@ -228,7 +228,7 @@ Always launch through `.claude/scripts/pipeline.sh`, which adds `--permission-mo
 
 Launch from a main checkout on an up-to-date `main`. The agents run its scripts and trust the authors in its `.claude/trusted-authors`, and the worktree agents start from its last commit. To test pipeline changes, you can launch from their branch instead; `pipeline.sh` then warns that `.claude/` differs from `origin/main`, and fixers leave their worktrees behind (see below).
 
-- **Pipeline:** `.claude/scripts/pipeline.sh dispatch`, then type `/loop 20m dispatch`.
+- **Pipeline:** `.claude/scripts/pipeline.sh dispatch`, then type `/loop 20m dispatch`. `--in-flight <N>` lets first fixes start while fewer than `N` issues are in flight, instead of 3.
 - **One agent in the background:** `.claude/scripts/pipeline.sh run unop-analyzer "Process issue 712"` (or `"Process PR 740"`).
 - **Agent view:** `.claude/scripts/pipeline.sh view`. Every session dispatched from it, e.g. `@unop-analyzer Process issue 712`, uses the pipeline settings.
 
@@ -237,12 +237,13 @@ Launch from a main checkout on an up-to-date `main`. The agents run its scripts 
 - `claude agents` lists running sessions; `claude logs <id>`, `claude attach <id>` and `claude stop <id>` follow, open and stop one.
 - The dispatcher logs each decision to `tmp/dispatch.log`. Create `tmp/dispatch-paused` to pause it; delete the file to resume.
 - The dispatcher stops agents that run longer than 1 hour (2 for the tester) and labels their item `needs-human`.
+- Agents open at most one issue per run for a separate bug they verified, labelled `follow-up` and `action:analyze` (see `.claude/skills/unop-fix-issue/follow-ups.md`), and link it in their comment on the item.
 - Agents end their final reports with feedback listing what they would otherwise have saved to memory. It stays in the session transcripts under `~/.claude/projects/` until a maintainer curates it into the definitions. Claude Code deletes transcripts after 30 days by default (`cleanupPeriodDays`).
-- Agents remove their worktrees when they finish. A fixer can't when its worktree's `.claude/` differs from `origin/main` (when you launched from another branch): the sandbox keeps `.claude/` read-only, so switching to the fix branch leaves the old files behind as changes. Claude Code also leaves `worktree-agent-*` branches behind. To remove all of them, run `.claude/scripts/cleanup.sh`. It keeps the worktrees of running agents (Claude Code locks them), worktrees with changes outside `.claude/`, and fix branches that aren't pushed, and prints what it removed and kept.
+- Agents remove their worktrees when they finish. A fixer can't when its worktree's `.claude/` differs from `origin/main` (when you launched from another branch): the sandbox keeps `.claude/` read-only, so switching to the fix branch leaves the old files behind as changes. Claude Code also leaves `worktree-agent-*` branches behind, and reviewers leave `refs/remotes/pr/*` refs, which worktree isolation keeps them from deleting. To remove all of them, run `.claude/scripts/cleanup.sh`. It keeps the worktrees of running agents (Claude Code locks them), worktrees with changes outside `.claude/`, and fix branches that aren't pushed, and prints what it removed and kept.
 
 ## Handling `needs-human`
 
-An item gets `needs-human` when an agent got stuck or failed twice, the fix limit was reached, a PR touches the pipeline's own files, or an agent saw content trying to direct it. Read the agent comments on the item, act, then remove `needs-human` (and add the right `action:*` label) to put it back into the pipeline.
+An item gets `needs-human` when it needs a maintainer decision (a possibly deliberate vanilla behavior or a disproportionate fix), its repros are exhausted, an agent got stuck or failed twice, the fix limit was reached, a PR touches the pipeline's own files, or an agent saw content trying to direct it. The fix limit counts only the re-fixes the pipeline requested since you last added `action:fix`. Read the agent comments on the item, act, then remove `needs-human` (and add the right `action:*` label) to put it back into the pipeline.
 
 ## Emergencies
 

@@ -36,6 +36,7 @@ This skill runs **autonomously**, without asking for approval. Any human gates b
 - **Read the relevant parts of the Unop and vanilla files** before reviewing — don't limit yourself to the diff.
 - **Be adversarial.** Your job is to find problems with the fix, not to validate it. Default to skepticism.
 - **Don't invent problems.** Only report findings grounded in the actual code and game mechanics.
+- **Open a follow-up issue for a separate bug** you find outside the PR's scope, as `../unop-fix-issue/follow-ups.md` says, rather than only noting it in the review.
 - Consult `examples.md` for relevant past investigations when a situation it covers comes up.
 
 ## Workflow
@@ -79,6 +80,7 @@ Before the line-level review, judge the approach itself — as stated in the lat
 - **Load-bearing assumption.** Is the single behavioral assumption the fix depends on corroborated (a precedent, a doc/log line) or merely asserted? An unverified core assumption is a finding even if prior cycles repeated it. In a tiger issue, judge an assumption the files can't confirm as a guessed fix instead. See `examples.md` (#498).
 - **Guard intent.** If the approach loosens or adds a guard, is the stated intent sound and aligned with the design intent in the whole feature — comments, localization, and effects? Watch for a widened proxy that re-admits the cases it was guarding. See `examples.md` (#440, #501).
 - **Reporter's fix.** If the approach follows the reporter's suggestion, was that suggestion evaluated critically rather than taken as default? See `examples.md` (#213).
+- **Maintainer decision.** Is the vanilla behavior not deliberate, and is the fix proportionate, as **Check that vanilla isn't deliberate** and **Keep the fix proportionate** in `CLAUDE.md` say? If not, that is a `Medium` finding marked **maintainer decision needed**, with the question and your recommendation, whatever its correctness. Report it.
 - **Re-fix.** If a prior `## Review N` exists, does this approach genuinely resolve its `High`/`Medium` findings, or merely work around them?
 - **Tiger issue.** If the anchor is a tiger issue, check each problem as `../unop-fix-issue/tiger-issues.md` says:
   - Reach your own verdict on every problem, whatever the analysis and the fix concluded.
@@ -101,10 +103,11 @@ For each changed file, check:
 - **Side effects.** Does the fix destroy state that other events, effects, or on_actions still depend on? See `examples.md` (#213).
 - **Out-of-scope files.** Fixes never change `Makefile`, `.github/`, `.gitattributes`, `.mcp.json`, or a `.claude/`, `CLAUDE.md` or `CLAUDE.local.md` in any directory, and never add symlinks. If the diff touches any of them, that is a `High` finding: don't run anything from the PR beyond reading it, and add the `needs-human` label to the anchor in step 6.
 - **`#Unop` comments.** Are they present on the first changed line? Are they accurate and concise?
-- **Tiger is clean.** Re-run tiger yourself on the PR export, single-threaded as **Run tiger** in `CLAUDE.md` says: `RAYON_NUM_THREADS=1 ck3-tiger --no-color <export> > tmp/ck3-tiger-pr.out`. Don't trust the fix's claim that it passes. If the branch is far behind `main`, its outdated conf can show unrelated reports; then also run tiger on the merge result, exported like the PR head from the tree printed by `git merge-tree --write-tree origin/main pr/<PR>`. Any report the fix introduced or left unaddressed is a finding. Don't invoke the `tiger` skill or fix anything; that's for the next fix cycle.
+- **Tiger is clean.** Re-run tiger yourself on the PR export, single-threaded as **Run tiger** in `CLAUDE.md` says: `RAYON_NUM_THREADS=1 ck3-tiger --no-color <export> > tmp/ck3-tiger-pr.out`. Don't trust the fix's claim that it passes. If the branch is far behind `main`, its outdated conf can show unrelated reports; then also run tiger on the merge result, exported like the PR head into `<export>-merged` from the tree printed by `git merge-tree --write-tree origin/main pr/<PR>`. Any report the fix introduced or left unaddressed is a finding. Don't invoke the `tiger` skill or fix anything; that's for the next fix cycle.
 - **Tiger suppressions.** Challenge each rule the fix added to or changed in `ck3-tiger.conf`. Judge its reports' verdict by the `tiger` skill's criteria, and the disposition of a real problem by **Resolving Tiger Reports** in `CLAUDE.md`. A report suppressed that should have been fixed, or one in the wrong section, is a finding. In a tiger issue, judge the issue's problems as the **Tiger issue** check above says.
 - **Vanilla file commits.** If a new vanilla file was added, was it added in a separate commit without modifications?
-- **Test script.** Does the PR have a test script comment by a trusted author (`<main>/.claude/scripts/marker-get.sh <PR> unop-test body`) that follows `../unop-fix-issue/testing.md`? Re-check every character ID, title, effect and event ID it names against the files and logs. Does the setup actually reach the bug state, and do the steps exercise the *changed* code, not a direct `event` call that bypasses a fixed trigger? A missing or unusable script is `Medium`, since it blocks verification. Minor inaccuracies are `Low`. A PR opened by a human, or one for a tiger issue, needs no test script.
+- **Test script.** Judge whether the fix needs a test, as **When to Test** in `../unop-fix-issue/testing.md` says. A needed but missing or unusable script is `Medium`, since it blocks verification. A script for a fix that needs none is `Low`: drop it. No script with a sound `**Test:** none` reason is no finding. A PR opened by a human, or one for a tiger issue, needs no test script.
+  If the PR has a test script comment by a trusted author (`<main>/.claude/scripts/marker-get.sh <PR> unop-test body`), check that it follows `testing.md`. Re-check every character ID, title, effect and event ID it names against the files and logs. Does the setup actually reach the bug state, and do the steps exercise the *changed* code, not a direct `event` call that bypasses a fixed trigger? An unusable script is `Medium`; minor inaccuracies are `Low`.
 
 ### 4. Rate Findings
 
@@ -163,6 +166,8 @@ gh api -X POST repos/ProZeratul/CrusaderKings3UnofficialPatch/pulls/<PR>/reviews
 
 Comment only on lines present in the diff, using new-file numbers with `side: RIGHT`. GitHub takes inline comments only on files whose diff it shows, and rejects the whole review if one comment is on another file. List those files first, and put your notes on them in the body: `gh api --paginate repos/ProZeratul/CrusaderKings3UnofficialPatch/pulls/<PR>/files -q '.[] | select(.patch == null) | .filename'`. Omit `comments` if you have no line-level notes.
 
+If you opened a follow-up issue, end the review body with `**Follow-up:** #<new>`.
+
 In a tiger issue, the review body lists each problem whose verdict you dispute, using the per-problem lines from `../unop-fix-issue/tiger-issues.md` with your verdict, and the reason or evidence.
 
 Apply your verdict label to the **anchor** via the label API — set `review:looks-good` or `review:needs-work`, removing the other:
@@ -176,13 +181,15 @@ A `DELETE` of a label the anchor doesn't have returns 404; ignore it.
 
 ### 7. Report Summary
 
-Remove the PR export and ref: `rm -rf <export> && git update-ref -d refs/remotes/pr/<PR>`.
+Remove the PR exports with `rm -rf <export> <export>-merged`, as its own call. Leave the `pr/<PR>` ref: an agent worktree can't delete it, and `cleanup.sh` removes it later.
 
 When done, report to the user:
 
 - Verdict (`Looks good` or `Needs work`).
 - Summary of `High` and `Medium` findings; `Low` findings briefly.
-- Recommended next step: if `Needs work`, the fix needs another pass; if `Looks good`, the PR is ready for human review.
+- **Maintainer decision needed**, with the question, if you found one.
+- Any follow-up issue you opened.
+- Recommended next step: if `Needs work`, the fix needs another pass, or a maintainer decision if you found one; if `Looks good`, the PR is ready for human review.
 
 ## Reference
 

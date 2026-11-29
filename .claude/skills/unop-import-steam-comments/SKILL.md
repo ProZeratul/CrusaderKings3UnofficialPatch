@@ -132,7 +132,8 @@ Find each bug thread's issue:
 Then:
 
 - **No issue found**: the thread is new. Create an issue, step 7a.
-- **Issue N found**: append every post not yet on it as a follow-up comment, step 7b. Don't reopen a closed issue. If all its posts are already there, do nothing.
+- **Open issue N found**: append every post not yet on it as a follow-up comment, step 7b. If all its posts are already there, do nothing.
+- **Closed issue N found**: don't append to it or reopen it, since nothing picks up a closed issue again. File the posts not yet on it as a new issue, step 7a, whose body notes `#N`; the analysis decides whether it's the same bug. If all its posts are already there, do nothing.
 
 ### 7. File Issues and Post Follow-up Comments
 
@@ -194,7 +195,7 @@ The issue body holds only the OP post and the OP marker. Follow-up posts go in s
 <!-- steam-comment: <OP author> @ <OP date> -->
 ```
 
-The marker must be the last line of the body and must match the format exactly.
+The marker must be the last line of the body and must match the format exactly. For a thread matched to a closed issue, the OP is its first post not yet filed, and a line `Related to #N, which is closed.` goes before the marker.
 
 ### Follow-up Comment Template
 
