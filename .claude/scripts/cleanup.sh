@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Remove the agent worktrees and branches that agents left behind: worktrees with no changes
-# outside .claude/ (and their fix branches if pushed), and worktree-agent-* branches no worktree uses.
+# Remove the agent worktrees, branches and refs that agents left behind: worktrees with no changes
+# outside .claude/ (and their fix branches if pushed), worktree-agent-* branches no worktree uses,
+# and the reviewers' refs/remotes/pr/* refs.
 # Keeps running agents' worktrees (Claude Code locks them), worktrees with other changes, and
 # unpushed fix branches. Run it in the main checkout, outside pipeline sessions.
 set -euo pipefail
@@ -25,3 +26,15 @@ done
 for b in $(git for-each-ref --format='%(refname:short)' 'refs/heads/worktree-agent-*'); do
   git branch -D "$b" 2>/dev/null || true   # refused while a worktree still uses it
 done
+
+# PR refs that reviewers fetched; worktree isolation keeps the agents from deleting them.
+# A running reviewer still needs its ref, so keep them all while any agent's worktree is locked.
+if git worktree list --porcelain | grep -q '^locked'; then
+  echo "kept PR refs: an agent is still running"
+else
+  n=0
+  for r in $(git for-each-ref --format='%(refname)' 'refs/remotes/pr/'); do
+    git update-ref -d "$r" && n=$((n + 1))
+  done
+  [ "$n" -eq 0 ] || echo "removed $n PR refs"
+fi

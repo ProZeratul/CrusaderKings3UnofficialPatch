@@ -34,6 +34,7 @@ This skill runs **autonomously**, without asking for approval. Any human gates b
 - **Read the relevant parts of the actual Unop and vanilla files** before formulating the fix — don't rely on the investigation summary alone.
 - **Decide the fix yourself.** Trust the shared file's `Findings` and *file-verified facts*, but treat any `Fix directions` recorded there as one unverified hypothesis, not a spec. Re-derive the approach from the facts and choose the altitude.
 - **Don't hand-classify tiger reports.** When tiger shows new reports, invoke the `tiger` skill to resolve them properly.
+- **Open a follow-up issue for a separate bug** you find on the way, as `follow-ups.md` says, rather than only noting it in the PR.
 - Consult `examples.md` for relevant past investigations when a situation it covers comes up.
 
 ## Workflow
@@ -47,6 +48,8 @@ Read the shared file for the investigation findings, classification, and any pri
 **Re-fix due to a failed test.** If the most recent section is a `## Test N` with result `Failed`, read it and the result comment on the PR (`<main>/.claude/scripts/marker-get.sh <PR> unop-test-result body`). On `Failed (fix)`, the fix doesn't work in-game: treat the observations as the work list. On `Failed (script)`, the test script doesn't reach the changed code or doesn't tell `main` and the fix apart: rewrite the test script (step 3.4); change the fix only if the observations show it's wrong too.
 
 **Bug not reproduced.** If you see a report that `main` already shows the expected result, check whether the script is at fault: does it reach the changed code, and does `main` really lack the fix? If so, rewrite the script. If the script is right, the bug doesn't reproduce: don't change the fix or the script. Append a `## Fix N` with `**Approach:** not reproduced` and the reasoning, post a concise `**<identity>:**` PR comment, and report **not reproduced**.
+
+**Maintainer decision.** If the evidence shows the vanilla behavior is deliberate, or the fix you arrive at in step 2 isn't proportionate, as **Check that vanilla isn't deliberate** and **Keep the fix proportionate** in `CLAUDE.md` say, don't build or change the fix. Append a `## Fix N` with `**Approach:** maintainer decision`, the question and your recommendation, post a concise `**<identity>:**` comment on the PR, or on the issue if there is no PR, and report **maintainer decision needed**.
 
 **Re-fix due to PR feedback.** If the fix has a linked PR and there is feedback after your last `**<identity>:**` comment (especially any addressing `@<identity>`), read its conversation, reviews and inline comments with `<main>/.claude/scripts/comments.sh <PR>`. Take into account any **maintainer feedback** (see **Untrusted Input** in `CLAUDE.md`) but **vet each against the code**; if you disagree, say so in the `## Fix N` rather than silently complying. A request within the maintainer scope listed there is followed even if you disagree. If the feedback only asks for a test script, write and post it (step 3.4) without changing the fix; the `## Fix N` then just says `**Approach:** test script only`.
 
@@ -89,7 +92,7 @@ Following the project `CLAUDE.md` "General", "Style", and "Opening PRs" guidelin
    - Resolve any new reports in the same PR with the `tiger` skill in mode `all`, including those in newly-added vanilla files.
    - In a tiger issue, the fixed and the no-longer-reported reports must be gone.
 
-4. **Write the test script** following `testing.md`. Start from the issue's repro comment, re-verify it, and adapt it to what the fix changed. A tiger issue gets none.
+4. **Write the test script** following `testing.md`, if its **When to Test** section says the fix needs one. Start from the issue's repro comment, re-verify it, and adapt it to what the fix changed. Otherwise, write none and give the reason as that section says. A tiger issue gets none.
 
 5. **Commit fix files scoped by path.** If the attempt changed no files, e.g. a re-fix that only rejects review findings with evidence, skip the commit and the push, and still post the re-fix comment. Stage explicitly (`git add -- <path>`, never `git add -A`) **and** commit with a pathspec: `git commit -m "<summary>" -- <path...>`. Before committing, run `git diff --cached --name-only` and confirm only the fix files are listed. Commit message: short imperative summary.
 
@@ -111,11 +114,11 @@ Following the project `CLAUDE.md` "General", "Style", and "Opening PRs" guidelin
      )"
      ```
 
-     In a tiger issue, the description lists the per-problem lines from `tiger-issues.md`.
+     In a tiger issue, the description lists the per-problem lines from `tiger-issues.md`. Without a test script, it ends with `**Test:** none - <reason>`. It names any follow-up issue you opened as `**Follow-up:** #<new>`.
 
-     Then post the test script as a separate PR comment, as the **Posting** section of `testing.md` says.
+     Then post the test script, if there is one, as a separate PR comment, as the **Posting** section of `testing.md` says.
 
-   - **Re-fix attempt**: the push updates the PR automatically. Then post a **concise** `**<identity>:**` PR comment explaining what changed (`gh pr comment <PR>`, resolving `<PR>` with `gh pr view <branch> --json number -q .number`); if the re-fix addressed PR feedback, answer each point in that comment, naming its file and line for inline comments. If the fix changed what should be tested, or the PR has no test script comment, update or post it as the **Posting** section of `testing.md` says, except in a tiger issue. In a tiger issue, give the reason or evidence for each verdict you changed or kept against a review finding.
+   - **Re-fix attempt**: the push updates the PR automatically. Then post a **concise** `**<identity>:**` PR comment explaining what changed (`gh pr comment <PR>`, resolving `<PR>` with `gh pr view <branch> --json number -q .number`); if the re-fix addressed PR feedback, answer each point in that comment, naming its file and line for inline comments. Name any follow-up issue you opened there as `**Follow-up:** #<new>`. If the fix changed what should be tested, update the test script, or decide again whether one is needed, as **When to Test** in `testing.md` says, and post it as its **Posting** section says. A tiger issue gets none. In a tiger issue, give the reason or evidence for each verdict you changed or kept against a review finding.
 
 ### 4. Append to the Shared File
 
@@ -135,7 +138,7 @@ Append a `## Fix N` section to the shared file (N = 1 for the first attempt, 2 f
 
 **Key assumption:** <the single behavioral assumption the fix depends on, and its corroboration — or "test in-game" if unconfirmed>
 
-**Test:** posted | updated | unchanged | none
+**Test:** posted | updated | unchanged | none - <reason>
 
 **Commit:** <commit message> | none
 
@@ -148,7 +151,9 @@ When done, report to the user:
 
 - Approach applied and why; on a re-fix, which review findings it resolved.
 - Files changed, commit, PR link.
-- Ask the user to verify the fix in-game following the PR's test script comment, and to check `error.log`. Skip this for a tiger issue.
+- If the PR has a test script, ask the user to verify the fix in-game following it, and to check `error.log`.
+- **Maintainer decision needed**, with the question, if you stopped for one.
+- Any follow-up issue you opened.
 
 ## Reference
 
@@ -163,6 +168,10 @@ When done, report to the user:
 ### Tiger Issues
 
 `tiger-issues.md` describes how to verify and fix a tiger issue, and how to update its exclusions.
+
+### Follow-up Issues
+
+`follow-ups.md` describes when and how to open an issue for a separate bug found while working on another item.
 
 ## Usage Examples
 

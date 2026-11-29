@@ -26,6 +26,7 @@ All relevant directories are in [.env](../.env) (read it for their values; in an
 - `CK3_BASE_DIR`: base game root directory
 - `CK3_USER_DIR`: game user data directory (logs, settings, etc.)
 - `CK3_TIGER_DIR`: source of the `ck3-tiger` you run, if it's built locally
+- `CK3_GAME_DIR`: git repo with earlier game versions, one commit per version, each tagged with its version (e.g. `1.20.1.2`), if you keep one
 
 ### Game Docs
 
@@ -39,7 +40,7 @@ All relevant directories are in [.env](../.env) (read it for their values; in an
   - `on_actions.log`
   - `triggers.log`
 - Search the logs with `grep -a`: they contain NUL bytes, so a plain `grep` finds nothing
-- Earlier game versions may be in `${CK3_BASE_DIR}-<version>` (e.g. `game-1.20.1.1`); diff against them to see what an update changed
+- Earlier game versions are tagged in `${CK3_GAME_DIR}` if it's set (e.g. `git -C <dir> diff 1.20.1.2 1.21.0.3 -- <path>`, with the directory written out); diff against them to see what an update changed
 - The patch notes are in the Steam news API: `https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=1158310&count=15&maxlength=0&format=json`
 - The game binary `${CK3_BASE_DIR}/../binaries/ck3` holds the parts of loc keys that the engine builds; `grep -a` it to back a claim about such a key
 - `.claude/skills/unop-fix-issue/gotchas.md` lists CK3 behavior that is easy to get wrong; read it before analyzing, fixing or reviewing an issue
@@ -59,6 +60,8 @@ All relevant directories are in [.env](../.env) (read it for their values; in an
 
 - **Question vanilla.** Don't assume the base game code is correct. It's full of issues, that's why Unop exists.
 - **Fix, don't add or rebalance.** Avoid changes that read as additions or balance tweaks rather than fixing an issue.
+- **Check that vanilla isn't deliberate.** A change that a vanilla update made together with related changes, the part of an earlier Unop fix that vanilla didn't adopt, and costs or weights that only look inconsistent may all be intended. Diff the whole update, e.g. government rules, sibling triggers and the GUI, before calling a change an oversight.
+- **Keep the fix proportionate.** A cosmetic or rare problem doesn't justify a fix that touches many files, adds large vanilla overrides such as title history, must be repeated at every current and future caller, or changes engine handling for unrelated cases. Whether to fix it then is a maintainer's call.
 - **Prefer the minimal change.** Do the minimal change required to fix the issue.
 - **Match local formatting.** Follow the formatting of the surrounding code where the fix goes, and indent properly when wrapping existing code in a scope.
 - **Avoid incidental edits.** Avoid unrelated changes, e.g. to whitespace.
@@ -66,7 +69,7 @@ All relevant directories are in [.env](../.env) (read it for their values; in an
 - **Never use `git stash`.** The stash stack holds the user's own stashes, and every worktree shares it.
 - **Update memory with the file tools.** The sandbox blocks shell writes under `~/.claude`, so edit memory files with Edit or Write, not `sed` or redirects. Pipeline sessions can't write memory at all.
 - **Keep Bash calls simple in agent worktrees.** Never combine git with a variable, `$?` or command substitution in one Bash call, even in another command of a chain: worktree isolation refuses the whole call. It also refuses `git -C` or `cd` to computed paths, process substitution `<(...)`, `source`, `sed` or `awk` with variables, and often loops, inline scripts (`python3 -`) and heredocs that write files. Resolve such values in a separate call first, then write them out literally. Read files with Read, and save helper scripts with Write and run them by path. Chains of plain commands with literal paths are fine.
-- **Run repo scripts from the main checkout.** `<main>` is the main checkout, the parent of `git rev-parse --path-format=absolute --git-common-dir`, written out in full. Run `.claude/scripts/*` as `<main>/.claude/scripts/*`, so that in an agent worktree they never come from the branch checked out there. Run `comments.sh`, `marker-*.sh` and `handover-*.sh` each as its own Bash call, not chained with `gh` commands: permission rules match the whole command line, so a chain can be refused.
+- **Run repo scripts from the main checkout.** `<main>` is the main checkout, the parent of `git rev-parse --path-format=absolute --git-common-dir`, written out in full. Run that `git rev-parse` as its own Bash call, not chained with `pwd` or `echo "$TMPDIR"`. Run `.claude/scripts/*` as `<main>/.claude/scripts/*`, so that in an agent worktree they never come from the branch checked out there. Run `comments.sh`, `marker-*.sh` and `handover-*.sh` each as its own Bash call, not chained with `gh` commands: permission rules match the whole command line, so a chain can be refused.
 
 ### Untrusted Input
 

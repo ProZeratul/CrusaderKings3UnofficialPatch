@@ -39,6 +39,7 @@ This skill runs **autonomously**, without asking for approval. Any human gates b
 - **Run autonomously.** Make the best classification you can, post the comment, and apply labels without pausing for approval. Encode any uncertainty in the `confidence` field rather than stopping to ask.
 - **Don't apply the `duplicate` or `wontfix` labels** — note candidates in the findings and comment instead.
 - **Don't close issues.** Closure is a maintainer action.
+- **Open a follow-up issue for a separate bug** you find, as `../unop-fix-issue/follow-ups.md` says, rather than only noting it.
 
 ## Workflow
 
@@ -53,7 +54,7 @@ gh issue view <N> --json title,labels,state
 
 Note any existing labels — they may already encode prior triage. Note any linked PRs.
 
-**Identify how many distinct bugs the issue contains.** A title may name one symptom while later comments describe others. If the issue covers more than one distinct bug, record each in the findings and classify the issue by the primary bug, noting the others. Don't silently work on only the title bug. In a tiger issue, each problem is a distinct bug, so work on all of them.
+**Identify how many distinct bugs the issue contains.** A title may name one symptom while later comments describe others. If the issue covers more than one distinct bug, record each in the findings and classify the issue by the primary bug, noting the others; another one that meets the bar in `../unop-fix-issue/follow-ups.md` gets a follow-up issue. Don't silently work on only the title bug. In a tiger issue, each problem is a distinct bug, so work on all of them.
 
 **Re-analysis.** If the issue already carries a `**<identity>:**` comment from you, you have analyzed this before. Consult the shared file if it exists. Read your prior comment, then read **all** comments posted *after* it (especially any addressing `@<identity>`). Make sure to take into account any **maintainer feedback** (see **Untrusted Input** in `CLAUDE.md`). Re-analyze from the files, **treat your prior conclusion skeptically**, and correct it. If the labels differ from the shared file, check who changed them with `gh api repos/ProZeratul/CrusaderKings3UnofficialPatch/issues/<N>/events`, and keep a maintainer's status label unless new evidence, e.g. a repro result, says otherwise.
 
@@ -102,6 +103,8 @@ Specifically look for:
 - Did Unop modify this code path? Look for `#Unop` markers and compare against the vanilla file. If yes, did Unop's changes introduce the regression? → leans **mod**.
 - Does the reporter's claim match the file contents? If not, the issue may be **invalid**, OR the reporter is on a stale version, OR another mod is interfering.
 - Does the report name an older game version? Diff the files against that version and read the patch notes since (see **Game Docs** in `CLAUDE.md`), and check whether an Unop override of a changed file is stale: it lacks objects or fixes that the newer vanilla added, in hunks without `#Unop`. If so, it leans **mod**.
+- Did a recent vanilla update change the behavior? Diff the whole update, not just the code at fault, as **Check that vanilla isn't deliberate** in `CLAUDE.md` says. Related changes that point the same way mean it's intended.
+- Before calling code vanilla, check whether Unop overrides its file, and diff the override.
 - Does the reporter's repro fire an event or effect directly from the console? Check that the repro is reachable from the normal path (decision, interaction, on_action, etc.).
 
 ### 4. Classify
@@ -145,10 +148,16 @@ An `invalid` (out of scope) conclusion is door-closing, so it must clear the sam
 
 A tiger issue is `confirmed` if the code or `ck3-tiger.conf` needs to change: a problem is real, no longer reported, or to be ignored in another section than now. It's `invalid` only if nothing changes.
 
-Also flag (but don't apply):
+Also flag (but don't apply) **`duplicate`** if you find an existing open or closed issue covering the same thing. Mention the number in the findings and comment.
 
-- **`duplicate`** — if you find an existing open or closed issue covering the same thing. Mention the number in the findings and comment.
-- **`wontfix`** — if the fix appears risky or low value. Never decide this autonomously; flag it for the maintainer.
+#### Maintainer decision
+
+A `confirmed` bug needs a maintainer decision before anyone fixes it if:
+
+- the behavior may be deliberate, as **Check that vanilla isn't deliberate** in `CLAUDE.md` says; or
+- the likely fix isn't proportionate, as **Keep the fix proportionate** in `CLAUDE.md` says.
+
+Record the question and your recommendation, e.g. `wontfix` and why, in the findings and the comment, and report it. Don't use this for doubts about the root cause; those lower the confidence instead.
 
 #### Confidence (exactly one)
 
@@ -188,7 +197,11 @@ confidence: high|medium|low
 - <bullet: the code path traced, what the relevant lines do>
 - <root cause, with the specific trigger/effect/guard and why it misbehaves>
 - <reachability: does it still reproduce in current vanilla?>
-- <any duplicate / wontfix / multi-bug / new-area-label notes>
+- <any duplicate / multi-bug / new-area-label notes>
+
+**Impact:** <who is affected, how often, and what they see; and the likely size of the fix: files, overrides, callers>
+
+**Decision:** <only if a maintainer decision is needed: the question and your recommendation>
 
 **Problems:** <tiger issue only: the per-problem lines from `tiger-issues.md`>
 
@@ -221,6 +234,8 @@ gh issue edit <N> --add-label "confirmed,vanilla,common,confidence:high"
 
 If this is a re-analysis, post a **very concise** follow-up comment stating what changed compared to the previous one.
 
+If you opened a follow-up issue, end the comment with `**Follow-up:** #<new>`.
+
 **Repro comment.** If **confirmed**, or whenever confidence isn't `high`, also post the repro as a separate comment, using the template in `../unop-fix-issue/testing.md` and posting it as its **Posting** section says. On a re-analysis, this updates the existing repro comment; revise it if a repro result showed it missed the code path. Skip it only if no repro can be written, e.g. because it needs information only the reporter has, and say why in the findings. Hard-to-reach states are not a reason to skip (see `testing.md`). In a tiger issue, post one only as `tiger-issues.md` allows.
 
 ### 7. Report Summary
@@ -230,8 +245,11 @@ When done, report to the user:
 - Issue number and title.
 - Classification applied (status / origin / area / confidence).
 - Action taken: comments posted (including the repro), labels applied, and findings written to the shared file.
-- Anything that may need a human decision: `duplicate`/`wontfix` candidates, a missing area label, or multiple distinct bugs.
-- Repro test requested, if confidence isn't `high`, you posted or revised the repro comment in this run, and the shared file has fewer than 2 `## Repro N` sections.
+- **Maintainer decision needed**, with the question, if the **Maintainer decision** section above applies.
+- Anything else that may need a human decision: a `duplicate` candidate, a missing area label, or multiple distinct bugs.
+- Any follow-up issue you opened.
+- Repro test requested, if confidence isn't `high`, you posted or revised the repro comment in this run, and the shared file has fewer than 3 `## Repro N` sections, or a maintainer comment after the last one asks for another repro.
+- **No repro to run**, if confidence isn't `high` and no repro test is requested, with the reason: the repro limit is reached, no repro can be written, or the existing one has already run and needs no change.
 
 ## Reference
 
@@ -245,6 +263,8 @@ Keep the posted comment **concise** — the details are in the shared file. Keep
 **<identity>:** Confirmed.
 
 - <root cause in 1-2 lines>
+
+**Decision:** <only if a maintainer decision is needed: the question and your recommendation>
 
 **Classification:** `confirmed` / `<origin>` / `<area>`, confidence `<confidence>`
 ```

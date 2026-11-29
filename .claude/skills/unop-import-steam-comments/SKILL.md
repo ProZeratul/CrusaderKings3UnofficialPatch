@@ -128,11 +128,13 @@ Find each bug thread's issue:
 
 - A post that cites an existing issue `#N` belongs to that issue.
 - Otherwise match by the map: a post is already filed when a key starts with its `<author> @ <date>`; comments in the same minute and multi-bug splits add a ` #<n>` suffix. Match a thread by **any** of its posts, not only the OP, since the OP is often older than the scan window while a later filed post still falls inside it.
+- If the thread's posts are on more than one issue, e.g. a closed one and the new issue filed for it, use the open one.
 
 Then:
 
 - **No issue found**: the thread is new. Create an issue, step 7a.
-- **Issue N found**: append every post not yet on it as a follow-up comment, step 7b. Don't reopen a closed issue. If all its posts are already there, do nothing.
+- **Open issue N found**: append every post not yet on it as a follow-up comment, step 7b. If all its posts are already there, do nothing.
+- **Only a closed issue N found**: don't append to it or reopen it, since nothing picks up a closed issue again. File the posts that are on no issue yet as a new issue, step 7a, whose body notes `#N`; the analysis decides whether it's the same bug. If every post is already on an issue, do nothing.
 
 ### 7. File Issues and Post Follow-up Comments
 
@@ -194,7 +196,7 @@ The issue body holds only the OP post and the OP marker. Follow-up posts go in s
 <!-- steam-comment: <OP author> @ <OP date> -->
 ```
 
-The marker must be the last line of the body and must match the format exactly.
+The marker must be the last line of the body and must match the format exactly. For a thread matched to a closed issue, the OP is its first post not yet filed, and a line `Related to #N, which is closed.` goes before the marker.
 
 ### Follow-up Comment Template
 

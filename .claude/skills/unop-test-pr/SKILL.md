@@ -42,6 +42,7 @@ This skill runs **autonomously**, without asking for approval. Any human gates b
 - **Keep trying, within reason.** Try up to about three approaches per obstacle before giving up on it.
 - **Save tokens.** Check results in logs where possible, e.g. with a `debug_log` effect file that tests the expected state, even if the script asks to look at a window. Take a `shot` only to navigate or to read on-screen text, crop it to the region you need, and reuse known button positions. Open windows with `open_view_data` instead of clicking through the UI.
 - **Don't change the PR.** Temp edits go only into the throwaway exports; never commit or push them.
+- **Open a follow-up issue for a separate bug** you see while testing, as `../unop-fix-issue/follow-ups.md` says, rather than only noting it in the result.
 
 ## Workflow
 
@@ -91,7 +92,7 @@ Apply the repro's **Temp edits**, if any, to base as above.
 For each of base and head, following the `unop-drive-game` workflow:
 
 1. `launch --mod <base dir>` (or `<head dir>`), with its path written out in full (see the `unop-drive-game` **Helper**). If it refuses because CK3 is already running, stop: clean up (step 7) and report **game busy**, without posting or labelling anything.
-2. `start <year>` for the script's bookmark, dismiss any start event, then switch to the script's character.
+2. `start <year>` for the script's bookmark, dismiss any start event, then switch to the script's character. For a script that uses a save, download it into the export and `load` it instead. To run several variants of one setup, `save` it once and reload it for each, as the `unop-drive-game` skill says.
 3. Run the setup and actions. `mark` before the step that exercises the fix.
 4. Record the observations: the exact on-screen text or values, the relevant `new debug` lines, and `new error` lines related to the changed files or events.
 5. `exit`, after reading the logs.
@@ -135,6 +136,8 @@ Keep one current result comment on the PR: write the comment below to `<file>`, 
 **error.log:** <related errors; omit if nothing related>
 
 <On Failed: what should be looked at. On Inconclusive: what blocked the test.>
+
+**Follow-up:** <#new, if you opened a follow-up issue; omit otherwise>
 ```
 
 **Repro mode:** keep one current result comment on the **issue** with `<main>/.claude/scripts/marker-post.sh <anchor> unop-repro-result <file>`. Keep it to a few lines; the details go in the shared file.
@@ -150,6 +153,8 @@ Keep one current result comment on the PR: write the comment below to `<file>`, 
 **error.log:** <related errors; omit if nothing related>
 
 <on Not reproduced or Inconclusive: how it differed or what blocked it; omit otherwise>
+
+**Follow-up:** <#new, if you opened a follow-up issue; omit otherwise>
 ```
 
 ### 6. Append to the Shared File and Apply the Label
@@ -205,6 +210,7 @@ When done, report to the user:
 
 - Verdict, with one line each for base and head, or for base only in repro mode.
 - Deviations from the script.
+- Any follow-up issue you opened.
 - Recommended next step: on `Passed`, the PR is ready for human review; on `Failed`, the result comment should be addressed; on `Inconclusive`, what a human needs to test.
 - Or **game busy**, if `launch` refused, or **needs rebase**, if the branch conflicts with `main`.
 

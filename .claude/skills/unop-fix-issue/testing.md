@@ -4,6 +4,19 @@ How to write the bug **repro** and the fix **test script**. The maintainers know
 
 Repros and test scripts are run as written, the repro on `main` and the test script on `main` and on the PR branch, so every step must be executable and every observed or expected result checkable.
 
+## When to Test
+
+A test script costs a tester run of 10-40 minutes, so a fix gets one only if the test can show something the files can't:
+
+- **Test** a fix that rests on runtime behavior the files and docs don't settle, e.g. engine handling, a claim in a `.info` or log file, scope inheritance, a tooltip versus the effect that runs, or timing, if a test of about 10 to 20 minutes can check it.
+- **Don't test** a fix that:
+  - copies a vanilla precedent, e.g. the guard its siblings use or a threshold vanilla uses;
+  - is mechanical, e.g. removing an exact duplicate, or a sweep of a pattern vanilla uses widely;
+  - relies only on a mechanism that a repro or another fix's test already showed; or
+  - would take far longer to test than about 20 minutes, e.g. many game months.
+
+Without a test script, give the reason in one line: `**Test:** none - <reason>`.
+
 ## Scope
 
 - **One spot-check, about 10 minutes.** For a fix that touches several places, test the most representative one and list the rest under `Not covered`.
@@ -13,7 +26,7 @@ Repros and test scripts are run as written, the repro on `main` and the test scr
 
 In order of preference:
 
-1. **A historical character at a bookmark** (867, 1066, 1178) who already meets the conditions. Give the name, character ID and main title.
+1. **A historical character at a bookmark** (867, 1066, 1178) who already meets the conditions. Give the name, character ID and main title. If the issue comes with a save that shows the bug and no bookmark reaches its state, use the save instead: give its link, and the date and character to look at.
 2. **Any convenient character plus console commands** that create the missing state (`effect ...`).
 3. **Firing the event directly** (`event <id>`). This skips the event's `trigger`, so never use it when the fix is in a trigger, guard, `is_shown`/`is_valid`, or the on_action that fires the event. Go through the real path in that case.
 
@@ -39,6 +52,10 @@ AI behavior over time, game start, and rare random outcomes are still testable. 
 - **Heirs update a few game days after the setup.** Unpause before checking `primary_heir` or `current_heir`.
 - **`set_father` refuses a parent younger than the child,** and the rest of the run goes on.
 - **Characters created by the setup have no ID.** Keep the creation and every later use in one effect file via `save_scope_as`, or reach them through a relation to the player.
+- **Console effects need fields that `effects.log` doesn't mark as required.** `create_character` needs gender data (e.g. `gender = male`) and refuses `location` together with `employer`; `spawn_army` needs `name`. Use an effect by its entry name, not its usage line, which can name another effect (`assign_commander`'s says `set_commander`).
+- **In observer mode, console `root` is an unrelated ruler,** even after `set_player_character`. Scope effects with `character:<id> = { }`.
+- **A new or reformed rite can only take tenets its creator knows.** Add them first with `add_known_tenet`.
+- **Keys sent while the console is open go into its input,** and `space` doesn't unpause. Close the console first.
 - **Transient or visual-only feedback.** Toasts disappear in seconds, and screen checks are slow. Prefer an expectation that can be checked in a log: a `debug_log` line from an effect that tests the trait, title, variable or government, or `error.log` content.
 - **Expectations that need interpretation.** State the exact text, value or log line, not "works correctly".
 - **Missing prerequisites.** Name the DLC, game rule or bookmark the setup depends on.
@@ -48,7 +65,8 @@ AI behavior over time, game start, and rare random outcomes are still testable. 
 Check all commands or IDs used:
 
 - Character IDs, titles and their holders at the chosen bookmark, against `history/characters/` and `history/titles/`. A title's holder is its last entry dated up to the bookmark.
-- Effects and triggers in console commands, against `${CK3_USER_DIR}/logs/effects.log` and `triggers.log`, including the scope they run in.
+- Effects and triggers in console commands, against `${CK3_USER_DIR}/logs/effects.log` and `triggers.log`, including the scope they run in. Read the whole entry, since optional fields are often listed only below its first lines.
+- Facts that rites, tenets or doctrines can change, e.g. which traits are sins: probe them in the setup with a `debug_log`, so that a wrong assumption fails visibly instead of hiding the bug.
 - Event IDs, decision and interaction keys, and loc keys, against the files.
 
 ## Templates
