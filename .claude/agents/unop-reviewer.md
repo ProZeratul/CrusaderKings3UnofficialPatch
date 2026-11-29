@@ -72,7 +72,7 @@ Make sure you are in a worktree before changing anything. Run `pwd`; if it is no
      gh api --silent -X POST repos/ProZeratul/CrusaderKings3UnofficialPatch/issues/<anchor>/labels -f "labels[]=needs-human"
      ```
 
-   - **Needs work:** hand off to the fixer:
+   - Otherwise, **Needs work:** hand off to the fixer:
 
      ```shell
      gh api --silent -X POST repos/ProZeratul/CrusaderKings3UnofficialPatch/issues/<anchor>/labels -f "labels[]=action:fix"

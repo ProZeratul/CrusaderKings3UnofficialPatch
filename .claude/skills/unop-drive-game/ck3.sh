@@ -176,7 +176,8 @@ cmd_launch() {
   local m name
   for m in $(grep -o '"mod/[^"]*\.mod"' "$playset" | tr -d '"'); do
     [ "$m" != mod/CrusaderKings3UnofficialPatch.mod ] || continue
-    name=$(sed -n 's/^name="\(.*\)".*/\1/p' "$CK3_USER_DIR/$m" 2>/dev/null | head -1)
+    [ -f "$CK3_USER_DIR/$m" ] || die "the playset enables $m, which has no descriptor; select the Unop playset in the launcher"
+    name=$(sed -n 's/^name="\(.*\)".*/\1/p' "$CK3_USER_DIR/$m" | head -1)
     case "$name" in
       "Debug Toggle"*) ;;
       *) die "the playset also enables $m ($name); keep only Unop and optionally Debug Toggle, and select it in the launcher" ;;
@@ -187,6 +188,7 @@ cmd_launch() {
   echo "enabled mods: $(cat "$playset")"
   grep '^path=' "$MOD"
   start=$(date +%H:%M:%S)
+  printf '0\n0\n' > "$SHOTS/.logmark"   # the game recreates its logs
   launch_bin
   # the frontend is up; history loads in the background (slowly while the window is unfocused),
   # which only Continue and Load wait for, not starting a new game
@@ -249,6 +251,7 @@ cmd_start() {
     *) die "start <867|1066|1178>" ;;
   esac
   [ "$(idler)" = Frontend ] || die "start runs from the main menu (screen: $(idler))"
+  cmd_mark
   cmd_click 327 303; sleep 2; cmd_click 327 303; sleep 2   # New Game
   cmd_click $tab; sleep 1; cmd_click $tab; sleep 2
   cmd_click $bookmark; sleep 1; cmd_click $bookmark; sleep 2
@@ -262,10 +265,21 @@ cmd_start() {
 
 cmd_save() {
   # save the running game as claude_<name>, from the open console; exit deletes it
-  local name=${1:?save <name>}
+  local name=${1:?save <name>} f size prev="" stable=0 i
   [[ "$name" =~ ^[A-Za-z0-9_-]+$ ]] || die "save name must be letters, digits, _ or -: $name"
+  f="$SAVES/claude_$name.ck3"
+  rm -f "$f"
   cmd_cmd "save claude_$name"
-  echo "saved as claude_$name"
+  # writing takes a few seconds; an exit before it's done would leave the save cut short
+  for ((i = 0; i < 120; i++)); do
+    sleep 1
+    [ -f "$f" ] || continue
+    size=$(wc -c < "$f" | tr -d ' ')
+    if [ "$size" -gt 0 ] && [ "$size" = "$prev" ]; then stable=$((stable + 1)); else stable=0; fi
+    [ "$stable" -lt 2 ] || { echo "saved as claude_$name ($size bytes)"; return 0; }
+    prev=$size
+  done
+  die "save claude_$name wasn't written within 120 s; is the console open? take a shot"
 }
 
 cmd_load() {
@@ -290,6 +304,7 @@ cmd_load() {
     touch "$target"
   fi
   echo "loading $(basename "$target")"
+  cmd_mark
   # Continue stays greyed out until the history has loaded, so keep clicking it
   click_until 327 259 "Load Save" 6 || die "Continue didn't start loading; take a shot"
   cmd_wait game 120

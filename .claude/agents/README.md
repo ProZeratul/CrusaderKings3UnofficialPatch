@@ -243,7 +243,7 @@ Launch from a main checkout on an up-to-date `main`. The agents run its scripts 
 
 ## Handling `needs-human`
 
-An item gets `needs-human` when it needs a maintainer decision (a possibly deliberate vanilla behavior or a disproportionate fix), its repros are exhausted, an agent got stuck or failed twice, the fix limit was reached, a PR touches the pipeline's own files, or an agent saw content trying to direct it. The fix limit counts only the re-fixes the pipeline requested since you last added `action:fix`. Read the agent comments on the item, act, then remove `needs-human` (and add the right `action:*` label) to put it back into the pipeline.
+An item gets `needs-human` when it needs a maintainer decision (a possibly deliberate vanilla behavior or a disproportionate fix), no repro can settle it, an agent got stuck or failed twice, the fix limit was reached, a PR touches the pipeline's own files, or an agent saw content trying to direct it. The fix limit allows 3 fix attempts after each of your hand-backs, counted from the last `action:*` label you added. Read the agent comments on the item, act, then remove `needs-human` (and add the right `action:*` label) to put it back into the pipeline.
 
 ## Emergencies
 

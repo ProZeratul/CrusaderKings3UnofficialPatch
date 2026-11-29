@@ -27,9 +27,14 @@ for b in $(git for-each-ref --format='%(refname:short)' 'refs/heads/worktree-age
   git branch -D "$b" 2>/dev/null || true   # refused while a worktree still uses it
 done
 
-# PR refs that reviewers fetched; worktree isolation keeps the agents from deleting them
-n=0
-for r in $(git for-each-ref --format='%(refname)' 'refs/remotes/pr/'); do
-  git update-ref -d "$r" && n=$((n + 1))
-done
-[ "$n" -eq 0 ] || echo "removed $n PR refs"
+# PR refs that reviewers fetched; worktree isolation keeps the agents from deleting them.
+# A running reviewer still needs its ref, so keep them all while any agent's worktree is locked.
+if git worktree list --porcelain | grep -q '^locked'; then
+  echo "kept PR refs: an agent is still running"
+else
+  n=0
+  for r in $(git for-each-ref --format='%(refname)' 'refs/remotes/pr/'); do
+    git update-ref -d "$r" && n=$((n + 1))
+  done
+  [ "$n" -eq 0 ] || echo "removed $n PR refs"
+fi

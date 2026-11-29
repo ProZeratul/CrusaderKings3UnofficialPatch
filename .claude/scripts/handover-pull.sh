@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Pull the handover comment for issue <N> into tmp/issue-<N>.md.
-# If the issue has no handover comment yet (a first analysis), does nothing.
+# If the issue has no handover comment yet (a first analysis), creates no file and says so.
 set -euo pipefail
 
 N="${1:?usage: handover-pull.sh <issue-number>}"

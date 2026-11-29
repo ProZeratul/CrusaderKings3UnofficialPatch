@@ -249,7 +249,7 @@ When done, report to the user:
 - Anything else that may need a human decision: a `duplicate` candidate, a missing area label, or multiple distinct bugs.
 - Any follow-up issue you opened.
 - Repro test requested, if confidence isn't `high`, you posted or revised the repro comment in this run, and the shared file has fewer than 3 `## Repro N` sections, or a maintainer comment after the last one asks for another repro.
-- **Repros exhausted**, if confidence isn't `high` and no repro test is requested.
+- **No repro to run**, if confidence isn't `high` and no repro test is requested, with the reason: the repro limit is reached, no repro can be written, or the existing one has already run and needs no change.
 
 ## Reference
 

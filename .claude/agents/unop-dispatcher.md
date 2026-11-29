@@ -18,7 +18,7 @@ Run a tick when the loop fires and whenever an agent you started finishes. The l
 - **Stages**, by label: `action:analyze` (`unop-analyzer`), `action:fix` (`unop-fixer`), `action:review` (`unop-reviewer`), `action:test` (`unop-tester`). `locked` means an agent is working on the item.
 - **In flight**: an open issue without `needs-human`, labelled `action:review`, or `action:test` or `action:fix` with at least one fix attempt.
 - **Fix attempts**: the number of `## Fix N` sections in the issue's handover comment: `<main>/.claude/scripts/marker-get.sh <N> unop-handover body`.
-- **Fix requests**: how many times the pipeline added `action:fix` since a human last did: `<main>/.claude/scripts/fix-requests.sh <N>`. A human's hand-back resets it.
+- **Fix requests**: how many times `action:fix` was added since a human last added an `action:*` label, counting that one if it was `action:fix`: `<main>/.claude/scripts/fix-requests.sh <N>`. A human's hand-back resets it.
 - **In-flight cap**: the cap this session was started with, given as `In-flight cap for this session: <N>` at the end of your system prompt; 3 if there is none.
 - **Log**: `tmp/dispatch.log`, one line per decision, starting with the date and time.
 

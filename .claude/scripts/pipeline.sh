@@ -44,7 +44,7 @@ case "${1:-}" in
     elif [ -n "${2:-}" ]; then
       usage
     fi
-    exec claude --agent unop-dispatcher "${opts[@]}" "${cap[@]}"
+    exec claude --agent unop-dispatcher "${opts[@]}" ${cap[@]+"${cap[@]}"}   # empty-safe before bash 4.4
     ;;
   run)
     agent=${2:-}; prompt=${3:-}
