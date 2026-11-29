@@ -96,6 +96,8 @@ CK3_USER_DIR="${HOME}/.local/share/Paradox Interactive/Crusader Kings III"
 
 If you build `ck3-tiger` yourself, also add `CK3_TIGER_DIR` with the path of that checkout, so the agents read the source of the tiger they run.
 
+The game helper (`ck3.sh launch`) refuses a playset with mods other than Unop and Debug Toggle, since they could change what a test sees. To use another mod with it, e.g. a test mod, add its name to `CK3_EXTRA_MODS`, separated by commas: `CK3_EXTRA_MODS="Tiger game tests"`.
+
 Allow the agents to read the game files, the game's user directory (logs, `.info` files), the `tiger` skill and, if set, `CK3_TIGER_DIR`, and to use the skill. Put these rules in `~/.claude/settings.json` if you work on several CK3 mods, or in this repo's `.claude/settings.local.json` if Unop is your only one. Pipeline sessions load both files.
 
 ```json

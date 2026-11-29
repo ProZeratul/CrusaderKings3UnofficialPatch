@@ -172,16 +172,21 @@ cmd_launch() {
   if [ "${1:-}" = --mod ]; then mod=${2:?launch --mod <dir>}; fi
   running && die "CK3 is already running (the user or another agent is using it)"
   grep -q CrusaderKings3UnofficialPatch "$playset" || die "Unop is not enabled; select the playset in the launcher first"
-  # any other mod could change what a test sees; Debug Toggle only adds debug UI
-  local m name
+  # Any other mod could change what a test sees. Debug Toggle only adds debug UI; CK3_EXTRA_MODS in
+  # .env lists more mod names, separated by commas, e.g. a test mod. Each allows mods whose name starts with it.
+  local m name e ok allowed=("Debug Toggle") extra=()
+  IFS=, read -ra extra <<< "${CK3_EXTRA_MODS:-}"
+  for e in ${extra[@]+"${extra[@]}"}; do
+    e="${e#"${e%%[![:space:]]*}"}"; e="${e%"${e##*[![:space:]]}"}"   # trim
+    [ -z "$e" ] || allowed+=("$e")
+  done
   for m in $(grep -o '"mod/[^"]*\.mod"' "$playset" | tr -d '"'); do
     [ "$m" != mod/CrusaderKings3UnofficialPatch.mod ] || continue
     [ -f "$CK3_USER_DIR/$m" ] || die "the playset enables $m, which has no descriptor; select the Unop playset in the launcher"
     name=$(sed -n 's/^name="\(.*\)".*/\1/p' "$CK3_USER_DIR/$m" | head -1)
-    case "$name" in
-      "Debug Toggle"*) ;;
-      *) die "the playset also enables $m ($name); keep only Unop and optionally Debug Toggle, and select it in the launcher" ;;
-    esac
+    ok=""
+    for e in "${allowed[@]}"; do [[ "$name" != "$e"* ]] || ok=1; done
+    [ -n "$ok" ] || die "the playset also enables $m ($name); keep only Unop, optionally Debug Toggle, and the mods in CK3_EXTRA_MODS (.env), and select it in the launcher"
   done
   restore_mod
   [ -z "$mod" ] || set_mod "$mod"

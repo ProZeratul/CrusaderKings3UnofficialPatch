@@ -13,7 +13,7 @@ All interaction goes through [ck3.sh](ck3.sh) (macOS and Linux X11; Linux clicks
 ## Prerequisites
 
 - The game is configured for **windowed** mode at a large resolution (e.g. 2992x1870 on a 16" Retina Mac, 3200x1800 on a 4K Linux screen). The positions below are for a UI scale of 150%; in-game positions change with the UI scale.
-- The active playset contains only **Unop** (and optionally **Debug Toggle**). `launch` checks `dlc_load.json`, which the launcher writes on PLAY, and refuses any other mod.
+- The active playset contains only **Unop** (and optionally **Debug Toggle**). `launch` checks `dlc_load.json`, which the launcher writes on PLAY, and refuses any other mod, unless `CK3_EXTRA_MODS` in `.env` names it (mod names separated by commas, each matching names that start with it).
 - Steam is running.
 - The first direct `launch` may show one-time prompts that the user must answer: macOS asking to let `ck3.app` access Documents, and the Paradox user agreement in the main menu. Don't answer them yourself.
 - macOS: the terminal app has **Accessibility** and **Screen Recording** permissions; `cliclick` is installed.
