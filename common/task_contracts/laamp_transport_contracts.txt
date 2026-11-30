@@ -1867,11 +1867,11 @@ laamp_transport_animal = {
 			is_alive = yes
 		}
 		trigger_if = { #Unop: The target must not have gained a pet of the escorted kind, as the pet name and modifiers are kept on the owner
-			limit = { var:escorted_story ?= { story_type = story_cycle_pet_dog } }
+			limit = { var:escorted_story ?= { story_type = story_cycle_pet_dog story_owner != root.task_contract_target } }
 			var:task_contract_target ?= { has_dog_trigger = no }
 		}
 		trigger_else_if = {
-			limit = { var:escorted_story ?= { story_type = story_cycle_pet_cat } }
+			limit = { var:escorted_story ?= { story_type = story_cycle_pet_cat story_owner != root.task_contract_target } }
 			var:task_contract_target ?= { has_cat_trigger = no }
 		}
 		valid_laamp_basic_trigger = {
@@ -2086,6 +2086,7 @@ laamp_transport_animal = {
 			}
 			else_if = { #Unop: The target gained a pet of the escorted kind, see valid_to_continue
 				limit = {
+					var:escorted_story = { story_owner != root.task_contract_target }
 					trigger_if = {
 						limit = { var:escorted_story = { story_type = story_cycle_pet_dog } }
 						var:task_contract_target ?= { has_dog_trigger = yes }
