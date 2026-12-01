@@ -95,7 +95,7 @@ create_appropriate_relic_artifact_effect = {
 			}
 			else_if = { # Makes a regular character artifact if you don't have a Royal Court
 				limit = {
-					has_royal_court = no
+					$OWNER$ = { has_royal_court = no } #Unop Was checked on the new artifact
 				}
 				reforge_artifact = { type = miscellaneous }
 			}

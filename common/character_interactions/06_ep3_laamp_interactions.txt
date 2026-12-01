@@ -16,7 +16,7 @@ purchase_land_interaction = {
 		first_valid = {
 			triggered_desc = {
 				trigger = {
-					scope:recipient.top_liege != this
+					scope:recipient = { top_liege != this } #Unop Was scope:recipient.top_liege != this, and interactions have no this; 1.20 had this form
 					scope:target = {
 						trigger_if = {
 							limit = { tier = tier_duchy }
