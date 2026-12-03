@@ -338,7 +338,7 @@ befriend_outcome.0002 = { #by Mathilda Bjarnehed and Linnéa Thimrén
 			text = befriend_outcome.0002.b.failure
 		}
 		show_as_tooltip = {
-			successful_befriend_potential_friend_effect = { CHARACTER = scope:owner }
+			unop_successful_befriend_potential_friend_effect = { CHARACTER = scope:target TARGET = scope:owner } #Unop: Show the effect on the target, as the befriend_success events apply it
 		}
 		hidden_effect = {
 			scope:owner = {
@@ -380,7 +380,7 @@ befriend_outcome.0002 = { #by Mathilda Bjarnehed and Linnéa Thimrén
 			text = befriend_outcome.0002.c.failure
 		}
 		show_as_tooltip = {
-			failed_befriend_opinion_change_effect = { CHARACTER = scope:owner }
+			unop_failed_befriend_opinion_change_effect = { CHARACTER = scope:target TARGET = scope:owner } #Unop: Show the effect on the target, as the befriend_failure events apply it
 		}
 		hidden_effect = {
 			scope:owner = {
@@ -414,7 +414,7 @@ befriend_outcome.0002 = { #by Mathilda Bjarnehed and Linnéa Thimrén
 	option = {
 		name = befriend_outcome.0002.d
 		show_as_tooltip = {
-			failed_befriend_opinion_critical_change_effect = { CHARACTER = scope:owner }
+			unop_failed_befriend_opinion_critical_change_effect = { CHARACTER = scope:target TARGET = scope:owner } #Unop: Show the effect on the target, as the befriend_critical_failure events apply it
 		}
 		hidden_effect = {
 			scope:owner = {
@@ -1173,6 +1173,10 @@ befriend_outcome.4001 = {
 			end_scheme = yes
 		}
 	}
+
+	after = {
+		failed_befriend_opinion_change_effect = { CHARACTER = scope:target } #Unop: Apply the failure opinion, as the critical failure events do
+	}
 }
 
 # Failure outcome: Attending a dance
@@ -1253,6 +1257,10 @@ befriend_outcome.4002 = {
 			end_scheme = yes
 		}
 	}
+
+	after = {
+		failed_befriend_opinion_change_effect = { CHARACTER = scope:target } #Unop: Apply the failure opinion, as the critical failure events do
+	}
 }
 
 # Failure outcome: Common interests
@@ -1332,6 +1340,10 @@ befriend_outcome.4003 = {
 		scope:scheme = {
 			end_scheme = yes
 		}
+	}
+
+	after = {
+		failed_befriend_opinion_change_effect = { CHARACTER = scope:target } #Unop: Apply the failure opinion, as the critical failure events do
 	}
 }
 
@@ -1430,6 +1442,7 @@ befriend_outcome.4004 = {
 			}
 			add_prestige = minor_prestige_loss
 		}
+		failed_befriend_opinion_change_effect = { CHARACTER = scope:target } #Unop: Apply the failure opinion, as the critical failure events do
 	}
 
 	option = {
@@ -1472,6 +1485,7 @@ befriend_outcome.4201 = {
 	}
 
 	immediate = {
+		failed_befriend_opinion_change_effect = { CHARACTER = scope:target } #Unop: Apply the failure opinion, as the critical failure events do
 	}
 
 	option = {
@@ -1526,6 +1540,7 @@ befriend_outcome.4301 = {
 			}
 			save_scope_as = barony
 		}
+		failed_befriend_opinion_change_effect = { CHARACTER = scope:target } #Unop: Apply the failure opinion, as the critical failure events do
 	}
 
 	option = {
