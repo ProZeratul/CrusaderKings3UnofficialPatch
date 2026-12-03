@@ -1446,6 +1446,7 @@ travel_events.1020 = {
 				any_entourage_character = {
 					count >= 2
 					can_be_employed_as = travel_leader_court_position
+					is_ruler = no
 				}
 			}
 			is_location_valid_for_travel_event_on_land = yes
@@ -1459,6 +1460,7 @@ travel_events.1020 = {
 					any_entourage_character = {
 						count >= 2
 						can_be_employed_as = travel_leader_court_position
+						is_ruler = no
 
 					}
 				}
@@ -1467,6 +1469,7 @@ travel_events.1020 = {
 				ordered_entourage_character = {
 					limit = {
 						can_be_employed_as = travel_leader_court_position
+						is_ruler = no
 						NOT = { has_court_position = travel_leader_court_position }
 					}
 					order_by = stewardship
@@ -1477,6 +1480,7 @@ travel_events.1020 = {
 					limit = {
 						this != scope:temp_caravan_master_option_1
 						can_be_employed_as = travel_leader_court_position
+						is_ruler = no
 						NOT = { has_court_position = travel_leader_court_position }
 					}
 					save_scope_as = temp_caravan_master_option_2
@@ -1489,6 +1493,7 @@ travel_events.1020 = {
 				current_travel_plan ?= {
 					any_entourage_character = {
 						can_be_employed_as = travel_leader_court_position
+						is_ruler = no
 						NOT = { has_court_position = travel_leader_court_position }
 					}
 				}
@@ -1497,6 +1502,7 @@ travel_events.1020 = {
 				ordered_entourage_character = {
 					limit = {
 						can_be_employed_as = travel_leader_court_position
+						is_ruler = no
 						NOT = { has_court_position = travel_leader_court_position }
 					}
 					order_by = stewardship

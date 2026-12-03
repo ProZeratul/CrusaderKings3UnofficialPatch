@@ -86,14 +86,20 @@
 
 	on_setup = {
 		# Used for setting correct icons
-		set_variable = {
-			name = animal_type
-			value = story_owner.var:animal_type
+		if = {
+			limit = { exists = story_owner.var:animal_type } # error suppression
+			set_variable = {
+				name = animal_type
+				value = story_owner.var:animal_type
+			}
 		}
 		# Used for fetching the artifact itself
-		set_variable = {
-			name = artifact_type
-			value = story_owner.var:menagerie_pending_creature_artifact
+		if = {
+			limit = { exists = story_owner.var:menagerie_pending_creature_artifact } # error suppression
+			set_variable = {
+				name = artifact_type
+				value = story_owner.var:menagerie_pending_creature_artifact
+			}
 		}
 		story_owner = { remove_variable = menagerie_pending_creature_artifact }
 		# Age
@@ -101,12 +107,15 @@
 			name = creature_age_variable
 			value = { 3 5 }
 		}
+		# Story
+		var:artifact_type ?= {
+			set_variable = {
+				name = menagerie_story
+				value = root
+			}
+		}
 		# Let's set up the creature's gender
 		assign_creature_gender_effect = yes
-	}
-
-	on_owner_death = {
-		#scope:story = { end_story = yes } #Unop: Keep the story so that on_artifact_changed_owner can move it to a merchant heir along with the creature; the clean-up below ends it otherwise
 	}
 
 	# Age the creature
@@ -148,7 +157,7 @@
 		}
 	}
 
-	# Clean-up #Unop: End the story once its creature is gone or held by someone else (destroyed, or inherited by a non-merchant), as nothing else ends it
+	# Clean-up #Unop: End the story once its creature is gone (e.g. sold or destroyed from the inventory) or held by someone else, as nothing else ends it
 	effect_group = {
 		days = 30
 		trigger = {

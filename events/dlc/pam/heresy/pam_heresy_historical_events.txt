@@ -764,7 +764,10 @@ heresy_historical.0011 = {
 		}
 
 		if = {
-			limit = { scope:convert_ruler ?= { rite != scope:new_rite } }
+			limit = {
+				exists = scope:convert_ruler
+				NOT = { scope:new_rite ?= scope:convert_ruler.rite }
+			}
 
 			if = {
 				limit = {

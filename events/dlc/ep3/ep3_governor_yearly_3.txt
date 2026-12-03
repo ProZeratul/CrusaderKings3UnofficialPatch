@@ -559,9 +559,9 @@ ep3_governor_yearly.3001 = {
 scripted_trigger ep3_governor_yearly_3002_tax_farmer_trigger = {
 	age >= 18
 	is_available = yes
-	save_temporary_scope_as = tax_farmer
+	save_temporary_scope_as = tax_farmer_candidate
 	root.faith = {
-		has_dominant_ruling_gender = scope:tax_farmer
+		has_dominant_ruling_gender = scope:tax_farmer_candidate
 	}
 	NOT = {
 		this = root.cp:councillor_court_chaplain
@@ -5538,9 +5538,7 @@ ep3_governor_yearly.3060 = {
 						is_in_army = yes
 					}
 					#Is not at sea
-					location.county = {
-						exists = holder
-					}
+					exists = location.county.holder
 				}
 			}
 			scope:emperor = {

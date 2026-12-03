@@ -1858,21 +1858,47 @@ dynastic_cycle = {
 			illustration = "gfx/interface/illustrations/event_story/tgp_dynastic_cycle_corruption.dds"
 
 			on_start = {
-				title:h_china.holder ?= {
-					save_scope_as = huangdi
-					if = {
-						limit = {
-							top_participant_group:dynastic_cycle ?= {
-								participant_group_type = hegemon_ruler
+				if = {
+					limit = { exists = title:h_china.holder }
+					title:h_china.holder = { save_scope_as = huangdi }
+				}
+				else = {
+					title:h_china.previous_holder ?= { save_scope_as = huangdi }
+				}
+				if = {
+					limit = {
+						scope:huangdi ?= {
+							is_alive = yes
+							top_participant_group:dynastic_cycle ?= { participant_group_type = hegemon_ruler }
+						}
+					}
+					scope:huangdi = { trigger_event = tgp_dynastic_cycle.0081 } # China shatters
+				}
+				else = {
+					every_player = {
+						limit = { tgp_does_this_player_care_about_the_dynastic_cycle = yes }
+						if = {
+							limit = { tgp_is_hegemon_or_below_in_dynastic_cycle_trigger = yes }
+							set_variable = {
+								name = involvement_in_cycle
+								value = flag:involved
+								days = 1
 							}
 						}
-						trigger_event = tgp_dynastic_cycle.0081 # China shatters
+						else_if = {
+							limit = {
+								top_participant_group:dynastic_cycle ?= {
+									participant_group_type = other_rulers
+								}
+							}
+							set_variable = {
+								name = involvement_in_cycle
+								value = flag:interloper
+								days = 1
+							}
+						}
+						trigger_event = tgp_dynastic_cycle.0082
 					}
-				}
-				# safeguard in case start with chaos
-				if = {
-					limit = { NOT = { exists = scope:huangdi } }
-					title:h_china.previous_holder ?= { save_scope_as = huangdi }
 				}
 				tgp_dynastic_cycle_record_history_phase_change_effect = {
 					PHASE = situation_dynastic_cycle_phase_chaos

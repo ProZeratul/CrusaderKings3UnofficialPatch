@@ -47,7 +47,12 @@ pam_cathedral_01 = {
 	is_location_valid = {
 		scope:province = {
 			trigger_if = {
-				limit = { root != faith.religious_head }
+				limit = {
+					OR = {
+						root != faith.religious_head
+						province_has_district = republic_great_plaza_district
+					}
+				}
 				OR = {
 					barony_controller = { target_is_same_character_or_above = root }
 					county.clerical_region_title.holder ?= root
@@ -61,6 +66,30 @@ pam_cathedral_01 = {
 			}
 			is_valid_cathedral_clerical_region_capital_trigger = yes
 			is_valid_cathedral_spot_in_province_trigger = yes # early-out
+			trigger_if = {
+				limit = {
+					root = { government_has_flag = government_is_republic }
+				}
+				custom_tooltip = {
+					text = pam_cathedral_not_republic_capital_tt
+					NOT = { this = root.capital_province }
+				}
+			}
+		}
+	}
+
+	is_valid = {
+		scope:province = {
+			OR = {
+				has_great_district = no
+				AND = {
+					province_has_district = republic_great_plaza_district
+					OR = {
+						scope:founder ?= { is_ai = no }
+						scope:founder_heir ?= { is_ai = no }
+					}
+				}
+			}
 		}
 	}
 
@@ -218,6 +247,24 @@ pam_cathedral_01 = {
 			custom_tooltip = cathedral_domicile_gain_tt
 		}
 		custom_tooltip = cathedral_or_upgraded_special_building_tt
+		scope:province ?= {
+			if = {
+				limit = { province_has_district = republic_great_plaza_district }
+				custom_tooltip = pam_cathedral_replaces_great_plaza_warning_tt
+				hidden_effect = {
+					province_owner ?= {
+						if = {
+							limit = { this != scope:founder }
+							send_interface_message = {
+								type = msg_grand_cathedral_replaced_great_plaza
+								left_icon = scope:founder
+								right_icon = scope:province.county
+							}
+						}
+					}
+				}
+			}
+		}
 		scope:founder_heir ?= {
 			if = {
 				limit = { is_alive = yes }
@@ -1554,6 +1601,10 @@ pam_cathedral_02 = {
 		}
 	}
 
+	is_valid = {
+		scope:province = { has_building = great_project_cathedral_01 }
+	}
+
 	can_start_planning = {
 		NOT = {
 			custom_tooltip = {
@@ -1715,10 +1766,12 @@ pam_cathedral_02 = {
 			}
 		}
 
-		hidden_effect ?= {
+		hidden_effect = {
 			cathedral_great_project_completed_event_sender_effect = yes
-			scope:province = {
+			scope:province ?= {
+				set_variable = upgrading_grand_cathedral
 				great_district ?= { upgrade_building_effect = great_project_cathedral_01 }
+				remove_variable = upgrading_grand_cathedral
 				set_variable = {
 					name = grand_cathedral_tier
 					value = 2
@@ -2226,7 +2279,10 @@ pam_cathedral_02 = {
 								}
 								custom = custom.every_christian_courtier
 								add_stress = medium_stress_loss
-								change_spiritual_fulfillment = medium_spiritual_fulfillment_value
+								if = {
+									limit = { is_playable_character = yes }
+									change_spiritual_fulfillment = medium_spiritual_fulfillment_value
+								}
 							}
 						}
 					}
@@ -3048,6 +3104,10 @@ pam_cathedral_03 = {
 		}
 	}
 
+	is_valid = {
+		scope:province = { has_building = great_project_cathedral_02 }
+	}
+
 	can_start_planning = {
 		NOT = {
 			custom_tooltip = {
@@ -3212,8 +3272,10 @@ pam_cathedral_03 = {
 
 		hidden_effect = {
 			cathedral_great_project_completed_event_sender_effect = yes
-			scope:province = {
+			scope:province ?= {
+				set_variable = upgrading_grand_cathedral
 				great_district ?= { upgrade_building_effect = great_project_cathedral_02 }
+				remove_variable = upgrading_grand_cathedral
 				set_variable = {
 					name = grand_cathedral_tier
 					value = 3
@@ -3721,7 +3783,10 @@ pam_cathedral_03 = {
 								}
 								custom = custom.every_christian_courtier
 								add_stress = medium_stress_loss
-								change_spiritual_fulfillment = medium_spiritual_fulfillment_value
+								if = {
+									limit = { is_playable_character = yes }
+									change_spiritual_fulfillment = medium_spiritual_fulfillment_value
+								}
 							}
 						}
 					}

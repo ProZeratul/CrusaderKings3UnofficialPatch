@@ -24,31 +24,6 @@ on_artifact_changed_owner = {
 					on_action = on_artifact_claim_gained
 				}
 			}
-			if = {
-				limit = {
-					gdp_menagerie_artifact_has_active_story_trigger = { CHARACTER = scope:old_owner ARTIFACT = scope:artifact }
-				}
-				scope:old_owner = {
-					random_owned_story = {
-						limit = {						
-							story_type = story_cycle_menagerie
-							var:artifact_type ?= scope:artifact
-						}
-						if = {
-							limit = {
-								scope:artifact = { artifact_type = creature }
-								scope:owner = {
-									domicile ?= { is_domicile_type = merchant_company }
-								}
-							}
-							make_story_owner = scope:owner
-						}
-						else = {
-							end_story = yes
-						}
-					}
-				}
-			}
 			# GDP Associate promise
 			scope:owner = {
 				if = {
@@ -66,6 +41,11 @@ on_artifact_changed_owner = {
 						gdp_merchant_associate_promise_completed_merchant_effect = { ASSOCIATE = scope:owner }
 					}
 				}
+			}
+			# Menagerie handling
+			if = {
+				limit = { artifact_type = creature }
+				gdp_transfer_creature_artifact_effect = { NEW_OWNER = scope:owner }
 			}
 		}
 	}

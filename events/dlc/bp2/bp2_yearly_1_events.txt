@@ -4634,6 +4634,7 @@ scripted_effect bp2_yearly_1055_martial_effect = {
 		limit = {
 			scope:den_challenger = {
 				NOT = { is_in_the_same_court_as = root }
+				is_ruler = no
 			}
 		}
 		add_courtier = scope:den_challenger
@@ -6137,7 +6138,18 @@ bp2_yearly.1065 = {
 					set_holding_type = church_holding
 				}
 				if = {
-					limit = { NOT = { has_building_or_higher = temple_04 } }
+					limit = {
+						NOT = { has_building_or_higher = temple_04 }
+						OR = {
+							NOT = { has_building_or_higher = temple_01 }
+							holding_district ?= {
+								any_district_building = {
+									is_primary_building = yes
+									can_building_be_upgraded = yes
+								}
+							}
+						}
+					}
 					add_next_temple_tier_effect = yes
 				}
 				else = {

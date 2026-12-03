@@ -65,7 +65,7 @@
  # [target_activity_host.GetPossessiveNameRegnal|U] > [target_activity_host.GetTitledFirstNamePossessive|U]
  activity_system.0310.desc.intro:0 "The blaring of the war horns have reached me here in [target_activity_location.GetName] as I am attending [target_activity_host.GetTitledFirstNamePossessive|U] [target_activity_type.GetNameNoTooltip]. I have been summoned to aid in the war between [attacker.GetTitledFirstName|U] and [defender.GetTitledFirstName|U]."
  # Not a fix, just rephrased it since you are now allowing you to build on another special district slot
- mpo_pleasure_dome_barony_decision_tt_first: "#weak The holding must be the capital of its [county|E], not be [leased|E], not already have a [special_district|E], and be in the [the_great_steppe|E]#!\n@warning_icon! #weak #color_red You will not be able to change this location at a later time!#!\n@warning_icon! #weak #color_red If the province has a special district slot, it will be used!#!"
+ mpo_pleasure_dome_barony_decision_tt_first: "#weak The holding must be the capital of its [county|E], not be [leased|E], not already have a [special_district|E], and be in the [GetGeographicalRegion('world_steppe').GetName] [region|E]#!\n@warning_icon! #weak #color_red You will not be able to change this location at a later time!#!\n@warning_icon! #weak #color_red If the province has a special district slot, it will be used!#!"
  #Replace hardcoded his with [famous_dead_parent.GetHerHis]
  bp2_yearly.4022.desc: "The light of [ROOT.Char.GetFaith.HighGodName] guides me in my holy quest, as it once guided my [pious_dead_parent.GetMotherFather], the great [pious_dead_parent.GetTitledFirstName]. The life of [ROOT.Char.GetFaith.HighGodNamePossessive] pious servant is not an easy one, yet I feel compelled to become even greater than my [pious_dead_parent.GetMotherFather].\n\nShould a good [ROOT.Char.GetFaith.GetAdherentNameNoTooltip] always relentlessly pursue the recognition of both [pious_dead_parent.GetHerHis] peers and [ROOT.Char.GetFaith.HighGodName]? Is a [pious_dead_parent.GetMotherFather]'s example a beacon to follow or a goal to achieve and surpass?"
  # triump and glory > triumph and glory
@@ -169,3 +169,31 @@
 
  #Unop: Show how many children take part in the Kurultai succession (KURULTAI_SUCCESSION_CHILD_ELECTORS_DOMINANCE_N defines), not inherited by higher dominance levels
  nomadic_authority_1_effects_not_in_prev:1 "$EFFECT_LIST_BULLET$[characters|E] #N cannot#! be [imprisoned|E]#!\n$EFFECT_LIST_BULLET$[titles|E] can be revoked\n$EFFECT_LIST_BULLET$Can establish [tributaries|E]\n$EFFECT_LIST_BULLET$[migration|E] can only target [de_jure|E] [county|E] [titles|E]\n$EFFECT_LIST_BULLET$Your [GetDefine('NKurultai', 'KURULTAI_SUCCESSION_CHILD_ELECTORS_DOMINANCE_1')|0] oldest [children|E] aged [GetDefine('NKurultai', 'KURULTAI_SUCCESSION_CHILD_MINIMUM_AGE')|0] or more take part in the [kurultai|E] [succession|E]"
+ # legal_codes_1 no longer exists; the fourth building with this parameter is guild_court_of_law_1
+ culture_parameter_equitable_court_buildings_popular_opinion: "#V [GetBuildingType('court_of_law_1').GetName]#!, #V [GetBuildingType('market_court_1').GetName]#!, #V [GetBuildingType('ecclesiastical_courts_1').GetName]#!, and #V [GetBuildingType('guild_court_of_law_1').GetName]#! [buildings|E] provide #P +1#! [popular_opinion|E] per [building|E] level"
+ # 1.21 made owner a game concept (market_owner), which wins as a bare argument, so the trait name was blank
+ OWNER_GOVERNOR_XP: "Your [GetTrait('governor').GetName( SCOPE.sC('owner') )] [trait_level_track_xp|E]: $VALUE|+0=$"
+ SCHEME_OWNER_LAZY: "You are [GetTrait('lazy').GetName( SCOPE.sC('owner') )]: $VALUE|+0=$"
+ SCHEME_OWNER_DILIGENT: "You are [GetTrait('diligent').GetName( SCOPE.sC('owner') )]: $VALUE|+0=$"
+ STUDY_SCRIPTURE_ZEALOUS: "You are [GetTrait('zealous').GetName( SCOPE.sC('owner') )]: $VALUE|+0=$"
+ STUDY_SCRIPTURE_CYNICAL: "You are [GetTrait('cynical').GetName( SCOPE.sC('owner') )]: $VALUE|+0=$"
+ SCHEME_OWNER_BURDENED: "You are [GetTrait('burdened').GetName( SCOPE.sC('owner') )]: $VALUE|+0=$"
+ became_incapable_due_to_age:0 "Became [GetTrait('incapable').GetName( SCOPE.sC('owner') )] due to advancing age"
+ became_incapable_due_to_battle_concussion:0 "Became [GetTrait('incapable').GetName( SCOPE.sC('owner') )] due to battle"
+ became_incapable_generic:0 "Became [GetTrait('incapable').GetName( SCOPE.sC('owner') )] due to an unfortunate accident"
+ SCHEME_OWNER_STUBBORN: "You are [GetTrait('stubborn').GetName( SCOPE.sC('owner') )]: $VALUE|+0=$"
+ SCHEME_OWNER_AMBITIOUS: "You are [GetTrait('ambitious').GetName( SCOPE.sC('owner') )]: $VALUE|+0=$"
+ SCHEME_OWNER_IMPATIENT: "You are [GetTrait('impatient').GetName( SCOPE.sC('owner') )]: $VALUE|+0=$"
+ # Nothing saves lender; the lender is the interaction's actor
+ DEMAND_REPAYMENT_FIRST_TIME_NOTIFICATION: "I trust that the loan was useful?"\n\n[actor.GetTitledFirstName] has come calling, asking for repayment of the gold [actor.GetSheHe] supplied me with."
+ DEMAND_REPAYMENT_SECOND_TIME_NOTIFICATION: "I do not enjoy this game. You owe me, and I trust that your promise of repayment was not a lie."\n\n[actor.GetTitledFirstName] [actor.Custom('quirk_neg_present')] as he stands before me for the second time."
+ # This is not a promote (THIS is); use the event's root, as the French text does
+ gdp_incite_unrest_scheme_event.0006.desc: "Whispers of discontent have taken hold in [ROOT.Char.GetCapitalLocation.GetCounty.GetTitle.GetNameNoTier]. Someone has been stirring up the common people against [ROOT.Char.GetHerHim], and their grievances are growing louder."
+ # The interaction saves the prisoner as idealist, not accolade_knight
+ accolade_idealist_unlock.t: "Prisoner Release Inspires [idealist.GetFirstNameNoTooltip]"
+ # Activity has no GetOwner; GetHost is the carnival's host
+ activity_carnival_name: "[ACTIVITY.GetHost.GetNamePossessiveOrMy|U] Carnival"
+ # Typo: carnival.1019 saves murderer_01
+ carnival.1019.tt.assassination_success_toast: "the would-be assassin [murderer_01.GetFirstNameNoTooltip] is dead"
+ # poi is a province, which has no GetNameNoTierNoTooltip
+ travelogue_name_10: "[poi.GetNameNoTooltip], [poi.GetTitle.Custom('BaronyTownType')|U] of Mystery"

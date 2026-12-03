@@ -1313,11 +1313,13 @@ pam_secular_faith_events.0011 = {
 	left_portrait = {
 		character = scope:lead_penitent
 		animation = self_flagellation
+		outfit_tags = { no_cloak }
 		camera = camera_event_very_right
 	}
 	right_portrait = {
 		character = scope:follower_penitent
 		animation = whipping
+		outfit_tags = { no_cloak }
 		camera = camera_event_very_right_fov35
 	}
 
@@ -2420,7 +2422,10 @@ pam_secular_faith_events.0018 = {
 		name = pam_secular_faith_events.0018.a
 		add_piety = major_piety_gain
 		scope:pious_child = {
-			change_spiritual_fulfillment = massive_spiritual_fulfillment_value
+			if = {
+				limit = { is_playable_character = yes }
+				change_spiritual_fulfillment = massive_spiritual_fulfillment_value
+			}
 			add_stress = major_stress_loss
 			add_trait = devoted
 			add_opinion = {
@@ -2458,7 +2463,7 @@ pam_secular_faith_events.0018 = {
 		}
 		scope:pious_child = {
 			if = {
-				limit = { is_playable_character = yes }	#Unop: change_spiritual_fulfillment errors on non-playable characters
+				limit = { is_playable_character = yes }
 				change_spiritual_fulfillment = massive_spiritual_fulfillment_value
 			}
 			add_stress = major_stress_loss
@@ -7922,6 +7927,7 @@ pam_secular_faith_events.0057 = {
 				limit = {
 					pam_sf_monastic_brewery_province_trigger = yes
 				}
+				save_scope_as = ale_church_province
 				barony = { save_scope_as = ale_church }
 				save_scope_as = holy_site_scope #Unop Moved from above
 			}
@@ -7932,10 +7938,7 @@ pam_secular_faith_events.0057 = {
 		name = pam_secular_faith_events.0057.a
 		flavor = pam_sf_church_ale_gamble_tt
 		scope:ale_county = {
-			add_county_modifier = {
-				modifier = pam_sf_church_ale_county_modifier
-				years = 10
-			}
+			add_popular_opinion = 10
 		}
 		hidden_effect = {
 			random = {
