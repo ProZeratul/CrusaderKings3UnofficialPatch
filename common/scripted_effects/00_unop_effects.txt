@@ -352,3 +352,91 @@ unop_restore_tenet_knowledge_effect = {
 		}
 	}
 }
+
+#Unop Copies of successful_befriend_potential_friend_effect, failed_befriend_opinion_change_effect and failed_befriend_opinion_critical_change_effect
+#with the scheme owner as $TARGET$ instead of root, so that befriend_outcome.0002 (root is the scheme target) can show them
+unop_successful_befriend_potential_friend_effect = {
+	$CHARACTER$ = {
+		if = { #Always leads to a potential friendship
+			limit = {
+				NOR = {
+					has_relation_potential_friend = $TARGET$
+					has_relation_friend = $TARGET$
+				}
+			}
+			if = { #Remove potential rival relation if you have it
+				limit = {
+					has_relation_potential_rival = $TARGET$
+				}
+				remove_relation_potential_rival = $TARGET$
+			}
+			set_relation_potential_friend = $TARGET$
+		}
+		if = {
+			limit = {
+				number_of_traits_in_common = {
+					target = $TARGET$
+					value >= 3
+				}
+			}
+			$CHARACTER$ = {
+				add_opinion = {
+					modifier = friendliness_opinion
+					target = $TARGET$
+					opinion = 30
+				}
+			}
+		}
+		else = {
+			$CHARACTER$ = {
+				add_opinion = {
+					modifier = friendliness_opinion
+					target = $TARGET$
+					opinion = 20
+				}
+			}
+		}
+	}
+}
+
+unop_failed_befriend_opinion_change_effect = {
+	$CHARACTER$ = {
+		add_opinion = {
+			modifier = refusal_opinion
+			target = $TARGET$
+			opinion = -5
+		}
+		hidden_effect = {
+			set_relation_potential_friend = $TARGET$
+		}
+	}
+}
+
+unop_failed_befriend_opinion_critical_change_effect = {
+	$CHARACTER$ = {
+		add_opinion = {
+			modifier = disastrous_befriend_attempt_opinion
+			target = $TARGET$
+		}
+		if = {
+			limit = {
+				NOR = {
+					has_relation_potential_rival = $TARGET$
+					has_relation_rival = $TARGET$
+				}
+			}
+			hidden_effect = { set_relation_potential_rival = $TARGET$ }
+		}
+		else_if = { #If you already are potential rivals, you have a chance of becoming Rivals
+			limit = {
+				has_relation_potential_rival = $TARGET$
+				NOT = { has_relation_rival = $TARGET$ }
+			}
+			hidden_effect = { remove_relation_potential_rival = $TARGET$ }
+			set_relation_rival_effect = {
+				TARGET = $TARGET$
+				REASON = rival_disastrous_befriend_attempt
+			}
+		}
+	}
+}
