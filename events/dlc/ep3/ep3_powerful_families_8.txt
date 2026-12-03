@@ -1996,7 +1996,13 @@ ep3_powerful_families.8100 = {
 				ep3_relative_valid_for_court_position_trigger = yes
 			}
 		}
-		liege = { is_ai = yes }
+		liege = {
+			is_ai = yes
+			OR = {
+				can_employ_court_position_type = court_poet_court_position
+				employs_court_position = court_poet_court_position
+			}
+		}
 		scope:activity = {
 			any_attending_character = {
 				this = root.liege
@@ -2017,10 +2023,8 @@ ep3_powerful_families.8100 = {
 			}
 			liege = {
 				save_scope_as = liege
-				if = { #Unop The family member may already be in the liege's court
-					limit = {
-						NOT = { scope:cp_fam = { is_courtier_of = scope:liege } }
-					}
+				if = {
+					limit = { scope:cp_fam.liege != scope:liege }
 					add_courtier = scope:cp_fam
 				}
 			}

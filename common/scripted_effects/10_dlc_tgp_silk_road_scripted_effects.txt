@@ -246,16 +246,31 @@ tgp_silk_road_innovation_setup_effect = {
 		# JAPAN
 		culture:japanese = {
 			tgp_silk_road_innovation_setup_add_effect = { INNOVATION = lacquered_armor }
+			tgp_silk_road_innovation_setup_add_effect = { INNOVATION = tea_culture }
 		}
 		# KOREA
 		culture:baekje = {
 			tgp_silk_road_innovation_setup_add_effect = { INNOVATION = lacquered_armor }
+			# Buyeo heritage only reaches the Early Medieval era in 950
+			if = {
+				limit = {
+					game_start_date >= 1066.1.1
+				}
+				tgp_silk_road_innovation_setup_add_effect = { INNOVATION = tea_culture }
+			}
 		}
 		culture:goguryeo = {
 			tgp_silk_road_innovation_setup_add_effect = { INNOVATION = lacquered_armor }
+			if = {
+				limit = {
+					game_start_date >= 1066.1.1
+				}
+				tgp_silk_road_innovation_setup_add_effect = { INNOVATION = tea_culture }
+			}
 		}
 		culture:silla = {
 			tgp_silk_road_innovation_setup_add_effect = { INNOVATION = lacquered_armor }
+			tgp_silk_road_innovation_setup_add_effect = { INNOVATION = tea_culture }
 		}
 		culture:goryeo = {
 			if = {
@@ -263,6 +278,7 @@ tgp_silk_road_innovation_setup_effect = {
 					game_start_date >= 1066.1.1
 				}
 				tgp_silk_road_innovation_setup_add_effect = { INNOVATION = lacquered_armor }
+				tgp_silk_road_innovation_setup_add_effect = { INNOVATION = tea_culture }
 			}
 		}
 		# CHINA

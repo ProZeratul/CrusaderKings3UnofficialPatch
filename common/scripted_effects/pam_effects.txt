@@ -6845,9 +6845,7 @@ rite_yearly_hor_divergence_drift_notify_effect = {
 pam_declare_rite_heresy_effect = {
 	custom_tooltip = {
 		text = pam_declare_rite_heresy_effect_tt
-		detach_rite_to_new_faith = {
-			target = scope:heresy_rite
-		}
+		detach_rite_to_new_faith_effect = { RITE = scope:heresy_rite }
 	}
 	# Heresy rite types ship convert = no so they cannot be joined before the bull; branding has to flip it or nothing can convert in.
 	scope:heresy_rite = {
@@ -7368,6 +7366,28 @@ pam_apply_great_schism_creation_effect = {
 		faith:orthodox = { save_scope_as = schism_mainline_faith }
 		faith:catholic = { save_scope_as = schism_competitor_faith }
 	}
+	# pope and ecumenical patriarch are blocked from changing faiths so we must give them a Catholic/Orthodox rite
+	# before the rites split off from Chalcedonian
+	hidden_effect = {
+		title:k_papal_state.holder ?= {
+			if = {
+				limit = {
+					faith = faith:christian_faith
+					rite != rite:roman_rite
+				}
+				set_character_rite = rite:roman_rite
+			}
+		}
+		title:k_orthodox.holder ?= {
+			if = {
+				limit = {
+					faith = faith:christian_faith
+					rite != rite:byzantine_rite
+				}
+				set_character_rite = rite:byzantine_rite
+			}
+		}
+	}
 	custom_tooltip = {
 		text = pam_create_great_schism_effect_tt
 		faith:christian_faith = {
@@ -7528,12 +7548,6 @@ pam_apply_great_schism_creation_effect = {
 					}
 					set_character_faith = scope:schism_competitor_faith
 				}
-			}
-		}
-		title:k_papal_state.holder ?= {
-			if = {
-				limit = { NOT = { faith = faith:catholic } }
-				set_character_faith = faith:catholic
 			}
 		}
 		faith:christian_faith = {
@@ -14912,3 +14926,25 @@ pam_reform_order_effect = {
 	}
 }
 
+detach_rite_to_new_faith_effect = { # handled in one place so we don't repeat this script
+	if = { # Iberian Struggle
+		limit = { struggle:iberian_struggle ?= { is_faith_involved_in_struggle = $RITE$.faith } }
+		save_scope_as = involved_iberian_struggle
+	}
+	if = { # Iranian Intermezzo
+		limit = { struggle:persian_struggle ?= { is_faith_involved_in_struggle = $RITE$.faith } }
+		save_scope_as = involved_persian_struggle
+	}
+	detach_rite_to_new_faith = {
+		target = $RITE$
+		save_scope_as = faith
+	}
+	if = { # Iberian Struggle
+		limit = { exists = scope:involved_iberian_struggle }
+		hidden_effect = { struggle:iberian_struggle = { set_faith_as_involved = scope:faith } }
+	}
+	if = { # Iranian Intermezzo
+		limit = { exists = scope:involved_persian_struggle }
+		hidden_effect = { struggle:persian_struggle = { set_faith_as_involved = scope:faith } }
+	}
+}

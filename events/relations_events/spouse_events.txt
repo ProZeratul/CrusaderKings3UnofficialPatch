@@ -1725,12 +1725,15 @@ spouse.2014 = {
 			}
 
 			#Pick out the scheme in question to make it easier for the spouse to not reveal their own scheme
-			scope:spouse = {
-				random_targeting_scheme = {
-					limit = {
-						spouse_2014_base_scheme_trigger = yes
+			scope:agent ?= {
+				save_temporary_scope_as = agent_check
+				scope:spouse = {
+					random_targeting_scheme = {
+						limit = {
+							spouse_2014_base_scheme_trigger = yes
+						}
+						save_scope_as = scheme_in_question
 					}
-					save_scope_as = scheme_in_question
 				}
 			}
 		}

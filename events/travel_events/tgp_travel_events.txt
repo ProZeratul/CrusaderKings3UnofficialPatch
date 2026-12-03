@@ -732,6 +732,12 @@ tgp_travel_events.0040 = {
 		is_location_valid_for_travel_event_on_land = yes
 		exists = location.county.holder
 		location.county.holder = root
+		location.county = {
+			NOR = {
+				has_county_modifier = tgp_disciplined_farmers_modifier
+				has_county_modifier = tgp_courtly_influence_modifier
+			}
+		}
 		highest_held_title_tier <= tier_kingdom
 		is_independent_ruler = no
 		location = {
@@ -1083,6 +1089,7 @@ tgp_travel_events.0041 = {
 							root = {
 								highest_held_title_tier = tier_kingdom
 								NOT = { employs_court_position = master_of_horse_court_position }
+								can_employ_court_position_type = master_of_horse_court_position
 							}
 						}
 						add_martial_skill = { 6 8 }
@@ -1093,6 +1100,7 @@ tgp_travel_events.0041 = {
 							root = {
 								highest_held_title_tier = tier_kingdom
 								NOT = { employs_court_position = cupbearer_court_position }
+								can_employ_court_position_type = cupbearer_court_position
 							}
 						}
 						add_diplomacy_skill = { 6 8 }
@@ -1103,6 +1111,7 @@ tgp_travel_events.0041 = {
 							root = {
 								highest_held_title_tier = tier_kingdom
 								NOT = { employs_court_position = court_poet_court_position }
+								can_employ_court_position_type = court_poet_court_position
 							}
 						}
 						add_learning_skill = { 6 8 }
@@ -1113,6 +1122,7 @@ tgp_travel_events.0041 = {
 							root = {
 								highest_held_title_tier < tier_kingdom
 								NOT = { employs_court_position = court_tutor_court_position }
+								can_employ_court_position_type = court_tutor_court_position
 							}
 						}
 						add_learning_skill = { 6 8 }
@@ -1143,7 +1153,7 @@ tgp_travel_events.0041 = {
 					LIEGE = scope:liege
 				}
 			}
-			move_to_pool_at = scope:thieving_county.title_province #Unop Takes a province, not a county
+			move_to_pool_at = scope:thieving_county.title_province
 			add_opinion = {
 				modifier = grateful_opinion
 				target = root
@@ -1153,6 +1163,7 @@ tgp_travel_events.0041 = {
 
 		#Incentivize releasing Courtier.
 		scope:thieving_county = {
+			add_popular_opinion = 10
 			add_county_modifier = {
 				modifier = tgp_courtly_influence_modifier
 				years = 12
@@ -1186,7 +1197,7 @@ tgp_travel_events.0041 = {
 			}
 			remove_treasury_or_gold = tiny_treasury_or_gold_value
 			stress_and_fulfillment_impact = { greedy = minor_stress_impact_gain }
-			custom_description_no_bullet = { text = tgp_travel_events.0041.tt_pay }
+			custom_description_no_bullet = { text = tgp_travel_events.0041.tt_pay_first }
 		}
 
 		scope:farmer_child = {
@@ -1227,7 +1238,7 @@ tgp_travel_events.0041 = {
 			}
 			remove_treasury_or_gold = tiny_treasury_or_gold_value
 			stress_and_fulfillment_impact = { greedy = minor_stress_impact_gain }
-			custom_description_no_bullet = { text = tgp_travel_events.0041.tt_pay }
+			custom_description_no_bullet = { text = tgp_travel_events.0041.tt_pay_first }
 		}
 
 		scope:farmer_child = {
@@ -1268,7 +1279,7 @@ tgp_travel_events.0041 = {
 			}
 			remove_treasury_or_gold = tiny_treasury_or_gold_value
 			stress_and_fulfillment_impact = { greedy = minor_stress_impact_gain }
-			custom_description_no_bullet = { text = tgp_travel_events.0041.tt_pay }
+			custom_description_no_bullet = { text = tgp_travel_events.0041.tt_pay_first }
 		}
 
 		scope:farmer_child = {
@@ -1305,7 +1316,7 @@ tgp_travel_events.0041 = {
 			}
 			remove_treasury_or_gold = tiny_treasury_or_gold_value
 			stress_and_fulfillment_impact = { greedy = minor_stress_impact_gain }
-			custom_description_no_bullet = { text = tgp_travel_events.0041.tt_pay }
+			custom_description_no_bullet = { text = tgp_travel_events.0041.tt_pay_first }
 		}
 
 		scope:farmer_child = {
@@ -1367,7 +1378,7 @@ tgp_travel_events.0041 = {
 	}
 	after = {
 		remove_variable ?= penalized_position
-		remove_character_flag = no_revoke_opinion_loss
+		scope:farmer_child = { remove_character_flag = no_revoke_opinion_loss }
 	}
 }
 

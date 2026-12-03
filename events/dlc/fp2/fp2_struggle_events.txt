@@ -3976,6 +3976,7 @@ fp2_struggle.1020 = {
 				any_powerful_vassal = {
 					is_ai = yes 
 					is_close_or_extended_family_of = scope:minority_councillor 
+					this != scope:minority_councillor
 					is_powerful_vassal = yes
 				} 
 			}
@@ -3983,6 +3984,7 @@ fp2_struggle.1020 = {
 				limit = {
 					is_ai = yes 
 					is_close_or_extended_family_of = scope:minority_councillor 
+					this != scope:minority_councillor
 					is_powerful_vassal = yes 
 				}
 				save_scope_as = councillor_executor
@@ -4014,12 +4016,14 @@ fp2_struggle.1020 = {
 				any_powerful_vassal = {
 					is_ai = yes 
 					is_close_or_extended_family_of = scope:minority_councillor 
+					this != scope:minority_councillor
 				} 
 			}
 			random_powerful_vassal = {
 				limit = {
 					is_ai = yes 
 					is_close_or_extended_family_of = scope:minority_councillor 
+					this != scope:minority_councillor
 				}
 				save_scope_as = councillor_executor
 				set_variable = relative_created 
@@ -4163,9 +4167,9 @@ fp2_struggle.1020 = {
 			every_close_or_extended_family_member = {
 				custom = all_family_members
 				if = {
-					limit = { #Unop
+					limit = {
 						is_ai = yes
-						NOT = { this = root }
+						this != root
 					}
 					add_opinion = {
 						target = root

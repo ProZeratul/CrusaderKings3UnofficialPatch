@@ -3158,6 +3158,7 @@ tgp_east_asia_mandala_task_contract_events.2300 = {
 					province = scope:ritual_location
 					is_available_healthy_ai_adult = yes
 					has_no_particular_noble_roots_trigger = yes
+					can_marry_trigger = yes
 					this != scope:local_character
 					is_female = yes
 					NOR = {
@@ -3172,6 +3173,7 @@ tgp_east_asia_mandala_task_contract_events.2300 = {
 				limit = {
 					is_available_healthy_ai_adult = yes
 					has_no_particular_noble_roots_trigger = yes
+					can_marry_trigger = yes
 					this != scope:local_character
 					is_female = yes
 					NOR = {
@@ -4221,7 +4223,7 @@ tgp_east_asia_mandala_task_contract_events.2800 = {
 		mandala_piety_reward_effect = yes
 		small_mandala_legitimacy_reward_effect = yes
 		scope:ritual_location.county = {
-			add_popular_opinion = -25
+			add_popular_opinion = -15
 		}
 
 		ai_chance = {
@@ -4233,6 +4235,7 @@ tgp_east_asia_mandala_task_contract_events.2800 = {
 		
 		small_mandala_piety_reward_effect = yes
 		scope:ritual_location.county = {
+			add_popular_opinion = -10
 			add_county_modifier = {
 				modifier = well_armed_peasants_modifier
 				years = 10
@@ -4533,6 +4536,7 @@ tgp_east_asia_mandala_task_contract_events.3000 = {
 		
 		scope:ritual_location.county = {
 			change_prosperity_progress_with_overflow = -50
+			add_popular_opinion = -5
 			add_county_modifier = {
 				modifier = fearful_population_modifier
 				years = 10
@@ -8816,11 +8820,21 @@ tgp_east_asia_mandala_task_contract_events.5000 = {
 		
 		hidden_effect = {
 			scope:local_character = {
-				move_to_pool_at = root.capital_province
+				if = {
+					limit = {
+						NOT = { location ?= root.capital_province }
+					}
+					move_to_pool_at = root.capital_province
+				}
 			}
 			
 			scope:local_character_2 = {
-				move_to_pool_at = root.capital_province
+				if = {
+					limit = {
+						NOT = { location ?= root.capital_province }
+					}
+					move_to_pool_at = root.capital_province
+				}
 			}
 		}
 		

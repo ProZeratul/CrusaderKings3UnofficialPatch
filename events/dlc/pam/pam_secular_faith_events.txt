@@ -2422,7 +2422,10 @@ pam_secular_faith_events.0018 = {
 		name = pam_secular_faith_events.0018.a
 		add_piety = major_piety_gain
 		scope:pious_child = {
-			change_spiritual_fulfillment = massive_spiritual_fulfillment_value
+			if = {
+				limit = { is_playable_character = yes }
+				change_spiritual_fulfillment = massive_spiritual_fulfillment_value
+			}
 			add_stress = major_stress_loss
 			add_trait = devoted
 			add_opinion = {
@@ -2460,7 +2463,7 @@ pam_secular_faith_events.0018 = {
 		}
 		scope:pious_child = {
 			if = {
-				limit = { is_playable_character = yes }	#Unop: change_spiritual_fulfillment errors on non-playable characters
+				limit = { is_playable_character = yes }
 				change_spiritual_fulfillment = massive_spiritual_fulfillment_value
 			}
 			add_stress = major_stress_loss

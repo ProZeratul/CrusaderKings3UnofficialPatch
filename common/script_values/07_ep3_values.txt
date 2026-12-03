@@ -3662,8 +3662,10 @@ provision_refill_value_tt = {
 	}
 }
 
+gold_refill_base_value = 6
+
 gold_refill_value = {
-	value = 3
+	value = gold_refill_base_value
 	if = {
 		limit = {
 			scope:laamp_temp = { has_perk = cutting_corners_perk }
@@ -3685,7 +3687,7 @@ gold_refill_value = {
 				government_has_flag = government_is_nomadic
 			}
 		}
-		multiply = 1.5
+		multiply = 0.75
 	}
 	if = {
 		limit = {
@@ -3723,7 +3725,7 @@ gold_refill_value = {
 }
 
 gold_refill_value_tt = {
-	value = 2
+	value = gold_refill_base_value
 	if = {
 		limit = {
 			has_perk = cutting_corners_perk
@@ -3741,7 +3743,7 @@ gold_refill_value_tt = {
 		limit = {
 			government_has_flag = government_is_nomadic
 		}
-		multiply = 1.5
+		multiply = 0.75
 	}
 	if = {
 		limit = {

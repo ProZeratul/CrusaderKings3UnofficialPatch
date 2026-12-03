@@ -3357,6 +3357,8 @@ de_jure_cb_nomadic = {
 
 	valid_to_start = {
 		scope:target = {
+			# Cheap check first, so most targets skip the situation scans
+			tier = scope:attacker.mpo_de_jure_title_value
 			trigger_if = {
 				limit = {
 					tier = tier_county
@@ -3376,7 +3378,6 @@ de_jure_cb_nomadic = {
 					}
 				}
 			}
-			tier = scope:attacker.mpo_de_jure_title_value
 			OR = {
 				# Internal
 				any_this_title_or_de_jure_above = {
