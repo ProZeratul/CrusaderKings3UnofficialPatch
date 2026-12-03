@@ -1377,18 +1377,7 @@ ep2_wedding.0915 = {
 		# The wedding is invalidated: get a refund
 		custom_tooltip = {
 			text = ep2_wedding.9015.tt
-			if = { #Unop: Try to cover all cases to actually get your refund
-				limit = { scope:previous_host = { has_variable = gwedding_gold_recoup_value } }
-				add_gold = scope:previous_host.var:gwedding_gold_recoup_value
-			}
-			else_if = {
-				limit = { has_variable = gwedding_gold_recoup_value }
-				add_gold = var:gwedding_gold_recoup_value
-			}
-			else = {
-				debug_log = "Unop: ep2_wedding.0915 gwedding_gold_recoup_value was never set"
-				add_gold = scope:previous_host.var:gwedding_gold_recoup_value #<= This is made on purpose to keep a failure in error log
-			}
+			add_gold = var:gwedding_gold_recoup_value
 		}
 	}
 

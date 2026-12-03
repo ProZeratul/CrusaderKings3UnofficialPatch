@@ -8543,7 +8543,7 @@ gdp_merchant.8020 = {
 						variable = laamps_tally
 						holder ?= {
 							gdp_merchant_8020_visitor_trigger = yes
-							ep3_laamp_diplo_range_trigger = { TARGET = root LAAMP = this }
+							ep3_laamp_diplo_range_trigger = { TARGET = root LAAMP = scope:visitor_temp } #Unop Was LAAMP = this, which the trigger reads inside the target's province scopes
 						}
 					}
 				}
@@ -8552,7 +8552,7 @@ gdp_merchant.8020 = {
 					limit = {
 						holder ?= {
 							gdp_merchant_8020_visitor_trigger = yes
-							ep3_laamp_diplo_range_trigger = { TARGET = root LAAMP = this }
+							ep3_laamp_diplo_range_trigger = { TARGET = root LAAMP = scope:visitor_temp } #Unop Was LAAMP = this, which the trigger reads inside the target's province scopes
 						}
 					}
 					holder = { save_scope_as = visitor }
