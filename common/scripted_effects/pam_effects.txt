@@ -14941,10 +14941,10 @@ detach_rite_to_new_faith_effect = { # handled in one place so we don't repeat th
 	}
 	if = { # Iberian Struggle
 		limit = { exists = scope:involved_iberian_struggle }
-		hidden_effect = { struggle:iberian_struggle = { set_faith_as_involved = scope:faith } }
+		hidden_effect = { struggle:iberian_struggle = { set_faith_as_involved = $RITE$.faith } } #Unop: stop error log spam
 	}
 	if = { # Iranian Intermezzo
 		limit = { exists = scope:involved_persian_struggle }
-		hidden_effect = { struggle:persian_struggle = { set_faith_as_involved = scope:faith } }
+		hidden_effect = { struggle:persian_struggle = { set_faith_as_involved = $RITE$.faith } } #Unop: stop error log spam
 	}
 }
