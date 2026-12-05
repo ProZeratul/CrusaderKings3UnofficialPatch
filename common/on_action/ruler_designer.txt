@@ -168,6 +168,7 @@ on_ruler_designer_finished = {
 		#Unop: To ensure good gov is set
 		if = {
 			limit = { 
+				is_landed = yes #Unop Skip landless rulers, e.g. merchants
 				NOR = { 
 					government_has_flag = government_is_landless_adventurer
 					government_has_flag = government_is_administrative
@@ -190,7 +191,7 @@ on_ruler_designer_finished = {
 			else_if = {
 				limit = {
 					government_has_flag = government_is_clan
-					NOT = { faith.religion = religion:islam_religion }
+					ep3_is_clan_inclined_trigger = no #Unop Also keep clan for clan-inclined heritages, as vanilla does
 				}
 				change_government = feudal_government
 			}
