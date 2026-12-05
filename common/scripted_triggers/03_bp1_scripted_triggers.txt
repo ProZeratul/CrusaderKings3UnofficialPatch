@@ -11,8 +11,9 @@ house_relation_feud_flag_trigger = {
 # Feud relation targeting a specified House
 house_has_feud_relation_with_trigger = {
 	exists = $TARGET$.house
+	$TARGET$.house = { save_temporary_scope_as = temp_target_house } #Unop Use saved scope to avoid issues with relative links
 	house ?= {
-		NOT = { this = $TARGET$.house }
+		NOT = { this = scope:temp_target_house } #Unop Use saved scope to avoid issues with relative links
 	}
 	# To avoid runtime errors
 	custom_tooltip = {
@@ -21,7 +22,7 @@ house_has_feud_relation_with_trigger = {
 			house ?= {
 				any_house_relation = {
 					has_house_relation_level = feud
-					any_relation_house = { $TARGET$.house ?= this }
+					any_relation_house = { scope:temp_target_house = this } #Unop Use saved scope to avoid issues with relative links
 				}
 			}
 			exists = scope:return_feud_as_true_for_debug
