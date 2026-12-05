@@ -859,7 +859,7 @@ pam_clergy_events.0051 = {
 			if = {
 				limit = {
 					has_playable_adventurer_dlc_trigger = yes
-					NOT = { any_held_title = { tier >= tier_county } } #Unop A secular holder keeps his realm
+					NOT = { any_held_title = { tier >= tier_county pam_title_is_clerical_elector_trigger = no } } #Unop A secular holder keeps his realm
 				}
 				create_landless_adventurer_title_effect = {
 					REASON = flag:wanderer
@@ -912,7 +912,7 @@ pam_clergy_events.0052 = {
 			if = {
 				limit = {
 					has_playable_adventurer_dlc_trigger = yes
-					NOT = { any_held_title = { tier >= tier_county } } #Unop A secular holder keeps his realm
+					NOT = { any_held_title = { tier >= tier_county pam_title_is_clerical_elector_trigger = no } } #Unop A secular holder keeps his realm
 				}
 				create_landless_adventurer_title_effect = {
 					REASON = flag:wanderer
