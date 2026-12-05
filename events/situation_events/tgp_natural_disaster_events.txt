@@ -840,7 +840,7 @@ natural_disaster.5101 = { # You May Die. Players only, AI always dies
 		}
 		else_if = {
 			limit = { exists = involved_activity }
-			save_scope_as = activity
+			involved_activity = { save_scope_as = activity } #Unop Save the activity, not the character
 		}
 
 		ordered_courtier = {
@@ -1224,7 +1224,7 @@ natural_disaster.5102 = { # Deaths in travel/army/activity/court/remote in realm
 		}
 		else_if = {
 			limit = { exists = involved_activity }
-			save_scope_as = activity
+			involved_activity = { save_scope_as = activity } #Unop Save the activity, not the character
 		}
 		ordered_in_list = {
 			list = killed_characters

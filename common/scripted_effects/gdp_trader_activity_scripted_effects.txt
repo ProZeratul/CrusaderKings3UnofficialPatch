@@ -284,8 +284,8 @@ gdp_trader_scheme_invalidated_effect = {
 			}
 		}
 		else_if = {
-			limit = { NOT = { exists = assigned_trade_route } }
-			remove_variable = gdp_trader_return_request_grace
+			#limit = { NOT = { exists = assigned_trade_route } } #Unop Moved to a separate if below, as a second limit overrides the first
+			#remove_variable = gdp_trader_return_request_grace
 			limit = {
 				current_travel_plan ?= {
 					travel_plan_owner = prev
@@ -294,6 +294,10 @@ gdp_trader_scheme_invalidated_effect = {
 				}
 			}
 			gdp_trader_cancel_owned_travel_effect = yes
+		}
+		if = { #Unop Moved from above
+			limit = { NOT = { exists = assigned_trade_route } }
+			remove_variable = gdp_trader_return_request_grace
 		}
 	}
 }
