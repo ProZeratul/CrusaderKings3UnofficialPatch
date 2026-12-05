@@ -14207,7 +14207,10 @@ ep3_laamp_decision_event.1041 = {
 		}
 		name = {
 			text = ep3_laamp_decision_event.1041.d.partner
-			trigger = { exists = scope:visiting_partner }
+			trigger = {
+				exists = scope:visiting_partner
+				NOT = { exists = scope:1040_sickly_minor } #Unop Name the partner only when the effect treats them
+			}
 		}
 		trigger = {
 			OR = {
