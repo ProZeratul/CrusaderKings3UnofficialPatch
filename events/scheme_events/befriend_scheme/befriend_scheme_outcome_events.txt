@@ -943,7 +943,13 @@ befriend_outcome.2007 = {
 			}
 			desc = befriend_outcome.2007.opening_no_travel
 		}
-		desc = befriend_outcome.2007.desc
+		first_valid = { #Unop Describe a potential friendship on a regular success
+			triggered_desc = {
+				trigger = { scope:scheme_successful ?= flag:friends }
+				desc = befriend_outcome.2007.desc
+			}
+			desc = befriend_outcome.2007.desc_potential
+		}
 	}
 
 	theme = befriend_scheme
@@ -971,9 +977,15 @@ befriend_outcome.2007 = {
 	}
 
 	immediate = {
-		successful_befriend_critical_change_effect = {
-			REASON = friend_common_ground
-			CHARACTER = scope:target
+		if = { #Unop Apply the friend outcome only on a critical success, as the event is also in befriend_success
+			limit = { scope:scheme_successful ?= flag:friends }
+			successful_befriend_critical_change_effect = {
+				REASON = friend_common_ground
+				CHARACTER = scope:target
+			}
+		}
+		else = {
+			successful_befriend_potential_friend_effect = { CHARACTER = scope:target }
 		}
 		# Grab travel scopes for loc
 		current_travel_plan ?= {
