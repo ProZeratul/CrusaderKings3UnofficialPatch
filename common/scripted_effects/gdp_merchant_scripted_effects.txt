@@ -4806,7 +4806,7 @@ trade_opportunity_partner_invalidated_effect = {
 			scope:task_contract.var:contract_partner ?= { save_scope_as = contract_partner }
 			scope:task_contract.task_contract_taker ?= { save_scope_as = task_contract_taker }
 			if = {
-				limit = { scope:contract_partner ?= scope:employee }
+				limit = { scope:contract_partner ?= this } #Unop Compare with the partner, scope:employee isn't set in on_imprison
 				save_scope_as = partner
 				scope:task_contract.task_contract_taker = { trigger_event = gdp_merchant_trade_opportunity.9021 }
 			}
