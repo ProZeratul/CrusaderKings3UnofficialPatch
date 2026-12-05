@@ -52,7 +52,7 @@ on_government_change = {
 				   }
 				   title_province = {
 							# Remove Wanua-only resource buildings so they do not become worthless if you stop being a Wanua.
-							remove_wanua_resource_barter_buildings_effect = yes
+							resource_district ?= { remove_wanua_resource_barter_buildings_effect = yes } #Unop The barter buildings are in the resource district, remove_building doesn't work in province scope
 				   }
 			}
 		}

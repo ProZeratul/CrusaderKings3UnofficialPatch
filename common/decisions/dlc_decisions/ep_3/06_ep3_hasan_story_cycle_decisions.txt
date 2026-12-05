@@ -382,10 +382,12 @@ hasan_found_the_assassins = {
 				limit = {
 					has_building_or_higher = alamut_castle_01
 				}
-				hidden_effect = {
-					remove_building = alamut_castle_01
+				special_district = { #Unop Upgrade Alamut in its special district, remove_building no longer works in province scope and Alamut already has alamut_castle_01_district
+					random_district_building = {
+						limit = { is_building = alamut_castle_01 }
+						upgrade_this_building = yes
+					}
 				}
-				add_special_district = alamut_castle_01_district
 			}
 		}
 		add_character_modifier = construct_assassin_castle_modifier
