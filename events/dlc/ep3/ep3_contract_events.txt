@@ -2483,6 +2483,12 @@ ep3_contract_event.0011 = {
 								STORY = scope:escorted_story
 							}
 						}
+						scope:escorted_story = { #Unop Mark a gifted dog too, as for a cat, so it can't be offered in another A Living Gift contract
+							set_variable = {
+								name = gifted_pet_story
+								value = scope:task_contract_employer
+							}
+						}
 					}
 					else = {
 						root = {
