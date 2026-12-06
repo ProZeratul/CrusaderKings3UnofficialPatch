@@ -13252,7 +13252,7 @@ hunt.4003 = {
 #######################
 
 scripted_trigger can_eat_boar_trigger = {
-	NOT = { culture = { has_cultural_tradition = tradition_vegetarianism } }
+	is_vegetarian_trigger = no #Unop: Also exclude faiths that forbid meat
 	NAND = {
 		scope:activity.var:animal_type = flag:boar
 		faith = {

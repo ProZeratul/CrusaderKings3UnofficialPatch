@@ -8955,10 +8955,11 @@ travel_events.2026 = {
 			triggered_desc = {
 				trigger = {
 					scope:estate_owner = {
-						OR = {
-							faith = { religion_tag = buddhism_religion }
-							culture = { has_cultural_tradition = tradition_vegetarianism }
-						}
+						is_vegetarian_trigger = yes #Unop: Use the faith's and culture's actual diet
+						#OR = {
+						#	faith = { religion_tag = buddhism_religion }
+						#	culture = { has_cultural_tradition = tradition_vegetarianism }
+						#}
 					}
 				}
 				desc = travel_events.2026.desc_vegetarians

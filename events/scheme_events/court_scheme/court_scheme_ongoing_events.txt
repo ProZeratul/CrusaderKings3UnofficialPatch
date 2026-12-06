@@ -2639,12 +2639,13 @@ court_ongoing.1050 = { #by Mathilda Bjarnehed
 			triggered_desc = {
 				trigger = {
 					scope:target_host.faith = {
-						OR = {
-							religion = religion:christianity_religion
-							religion = religion:buddhism_religion
-							religion = religion:hinduism_religion
-							religion = religion:jainism_religion
-						}
+						faith_has_monasticism_trigger = yes #Unop: Use the faith's monasticism doctrine
+						#OR = {
+						#	religion = religion:christianity_religion
+						#	religion = religion:buddhism_religion
+						#	religion = religion:hinduism_religion
+						#	religion = religion:jainism_religion
+						#}
 					}
 				}
 				desc = court_ongoing.1050.monastery.desc

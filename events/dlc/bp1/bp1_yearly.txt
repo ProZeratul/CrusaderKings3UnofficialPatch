@@ -2912,8 +2912,9 @@ bp1_yearly.5602 = {
 		name = bp1_yearly.5602.b
 
 		trigger = { #Unavailable for Muslims
-			NOT = {
+			NOR = { #Unop: Also exclude Jews, as other pork and pig checks do
 				root.religion = religion:islam_religion
+				root.religion = religion:judaism_religion
 			}
 		}
 
