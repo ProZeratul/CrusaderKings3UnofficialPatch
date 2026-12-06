@@ -2638,8 +2638,11 @@ court_ongoing.1050 = { #by Mathilda Bjarnehed
 		first_valid = {
 			triggered_desc = {
 				trigger = {
-					scope:target_host.faith = {
-						faith_has_monasticism_trigger = yes #Unop: Use the faith's monasticism doctrine
+					scope:target_host.rite = { #Unop: Use the host's rite monasticism doctrine
+						OR = {
+							rite_has_doctrine = doctrine_monasticism_encouraged
+							rite_has_doctrine = doctrine_monasticism_accepted
+						}
 						#OR = {
 						#	religion = religion:christianity_religion
 						#	religion = religion:buddhism_religion
