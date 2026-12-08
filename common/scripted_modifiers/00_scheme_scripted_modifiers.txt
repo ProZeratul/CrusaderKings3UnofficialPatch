@@ -1898,6 +1898,7 @@ ai_agent_join_chance_hostile_taboo_modifier = {
 	### Shunned.
 	modifier = {
 		trigger = {
+			exists = scope:owner #Unop Not always set when agent join chance is checked
 			NOR = {
 				has_trait = cynical
 				scope:owner = { is_spouse_of = scope:target }
@@ -1908,7 +1909,7 @@ ai_agent_join_chance_hostile_taboo_modifier = {
 						scope:target = { is_concubine_of = scope:owner }
 					}
 				}
-				scope:scheme = { scheme_type = fabricate_hook } #Unop Adultery makes no sense for fabricate hook
+				scope:scheme = { OR = { scheme_type = fabricate_hook scheme_type = patrician_find_secrets } } #Unop Adultery makes no sense for fabricate hook / find secrets
 			}
 			trait_is_shunned_in_rite_trigger = {
 				RITE = rite
@@ -1922,6 +1923,7 @@ ai_agent_join_chance_hostile_taboo_modifier = {
 	### Criminal.
 	modifier = {
 		trigger = {
+			exists = scope:owner #Unop Not always set when agent join chance is checked
 			NOR = {
 				has_trait = cynical
 				scope:owner = { is_spouse_of = scope:target }
@@ -1932,7 +1934,7 @@ ai_agent_join_chance_hostile_taboo_modifier = {
 						scope:target = { is_concubine_of = scope:owner }
 					}
 				}
-				scope:scheme = { scheme_type = fabricate_hook } #Unop Adultery makes no sense for fabricate hook
+				scope:scheme = { OR = { scheme_type = fabricate_hook scheme_type = patrician_find_secrets } } #Unop Adultery makes no sense for fabricate hook / find secrets
 			}
 			trait_is_criminal_in_rite_trigger = {
 				RITE = rite
@@ -1947,6 +1949,7 @@ ai_agent_join_chance_hostile_taboo_modifier = {
 	### Shunned.
 	modifier = {
 		trigger = {
+			exists = scope:owner #Unop Not always set when agent join chance is checked
 			NOR = {
 				has_trait = cynical
 				scope:owner = { is_spouse_of = scope:target }
@@ -1957,7 +1960,7 @@ ai_agent_join_chance_hostile_taboo_modifier = {
 						scope:target = { is_concubine_of = scope:owner }
 					}
 				}
-				scope:scheme = { scheme_type = fabricate_hook } #Unop Adultery makes no sense for fabricate hook
+				scope:scheme = { OR = { scheme_type = fabricate_hook scheme_type = patrician_find_secrets } } #Unop Adultery makes no sense for fabricate hook / find secrets
 			}
 			trait_is_shunned_in_rite_trigger = {
 				RITE = rite
@@ -1971,6 +1974,7 @@ ai_agent_join_chance_hostile_taboo_modifier = {
 	### Criminal.
 	modifier = {
 		trigger = {
+			exists = scope:owner #Unop Not always set when agent join chance is checked
 			NOR = {
 				has_trait = cynical
 				scope:owner = { is_spouse_of = scope:target }
@@ -1981,7 +1985,7 @@ ai_agent_join_chance_hostile_taboo_modifier = {
 						scope:target = { is_concubine_of = scope:owner }
 					}
 				}
-				scope:scheme = { scheme_type = fabricate_hook } #Unop Adultery makes no sense for fabricate hook
+				scope:scheme = { OR = { scheme_type = fabricate_hook scheme_type = patrician_find_secrets } } #Unop Adultery makes no sense for fabricate hook / find secrets
 			}
 			trait_is_criminal_in_rite_trigger = {
 				RITE = rite
@@ -1995,7 +1999,7 @@ ai_agent_join_chance_hostile_taboo_modifier = {
 	## Lust is a sin.
 	modifier = {
 		trigger = {
-			NOT = { scope:scheme = { scheme_type = fabricate_hook } } #Unop Lustful / chaste makes no sense for fabricate hook
+			scope:scheme = { NOR = { scheme_type = fabricate_hook scheme_type = patrician_find_secrets } } #Unop Lustful / chaste makes no sense for fabricate hook / find secrets
 			rite = { trait_is_sin_rite = lustful }
 		}
 		add = -5
@@ -2004,7 +2008,7 @@ ai_agent_join_chance_hostile_taboo_modifier = {
 	## Lust is a virtue.
 	modifier = {
 		trigger = {
-			NOT = { scope:scheme = { scheme_type = fabricate_hook } } #Unop Lustful / chaste makes no sense for fabricate hook
+			scope:scheme = { NOR = { scheme_type = fabricate_hook scheme_type = patrician_find_secrets } } #Unop Lustful / chaste makes no sense for fabricate hook / find secrets
 			rite = { trait_is_virtue_rite = lustful }
 		}
 		add = 10
@@ -2013,7 +2017,7 @@ ai_agent_join_chance_hostile_taboo_modifier = {
 	## Chaste is a sin.
 	modifier = {
 		trigger = {
-			NOT = { scope:scheme = { scheme_type = fabricate_hook } } #Unop Lustful / chaste makes no sense for fabricate hook
+			scope:scheme = { NOR = { scheme_type = fabricate_hook scheme_type = patrician_find_secrets } } #Unop Lustful / chaste makes no sense for fabricate hook / find secrets
 			rite = { trait_is_sin_rite = chaste }
 		}
 		add = 10
@@ -2022,7 +2026,7 @@ ai_agent_join_chance_hostile_taboo_modifier = {
 	## Chaste is a virtue.
 	modifier = {
 		trigger = {
-			NOT = { scope:scheme = { scheme_type = fabricate_hook } } #Unop Lustful / chaste makes no sense for fabricate hook
+			scope:scheme = { NOR = { scheme_type = fabricate_hook scheme_type = patrician_find_secrets } } #Unop Lustful / chaste makes no sense for fabricate hook / find secrets
 			rite = { trait_is_virtue_rite = chaste }
 		}
 		add = -5
