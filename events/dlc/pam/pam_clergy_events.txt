@@ -556,6 +556,12 @@ scripted_effect pam_strip_personal_landed_titles_effect = {
 					has_clerical_region = no
 					pam_title_is_clerical_elector_trigger = no
 				}
+				trigger_if = { #Unop A secular holder only loses his clerical regions, not his realm
+					limit = {
+						root = { NOT = { government_has_flag = government_is_theocracy } }
+					}
+					has_clerical_region = yes
+				}
 			}
 		}
 		create_title_and_vassal_change = {
@@ -580,6 +586,7 @@ scripted_effect pam_strip_personal_landed_titles_effect = {
 			}
 			if = {
 				limit = {
+					government_has_flag = government_is_theocracy #Unop A secular holder's heir is not his successor in the see
 					exists = primary_heir
 					primary_heir = {
 						rite ?= scope:pam_strip_see_rite
@@ -593,6 +600,7 @@ scripted_effect pam_strip_personal_landed_titles_effect = {
 			}
 			else_if = {
 				limit = {
+					government_has_flag = government_is_theocracy #Unop A secular holder's heir is not his successor in the see
 					exists = player_heir
 					player_heir = {
 						rite ?= scope:pam_strip_see_rite
@@ -609,6 +617,19 @@ scripted_effect pam_strip_personal_landed_titles_effect = {
 				create_character = {
 					template = monk_character_template
 					employer = root
+					gender_female_chance = { #Unop Clergy gender of the see's rite, not of the one root just converted to
+						if = {
+							limit = { scope:pam_strip_see_rite = { rite_has_parameter = clergy_must_be_male } }
+							add = 0
+						}
+						else_if = {
+							limit = { scope:pam_strip_see_rite = { rite_has_parameter = clergy_must_be_female } }
+							add = 100
+						}
+						else = {
+							add = 50
+						}
+					}
 					save_scope_as = heir
 				}
 			}
@@ -654,6 +675,12 @@ scripted_effect pam_strip_personal_landed_titles_effect = {
 					has_clerical_region = no
 					pam_title_is_clerical_elector_trigger = no
 				}
+				trigger_if = { #Unop A secular holder only loses his clerical regions, not his realm
+					limit = {
+						root = { NOT = { government_has_flag = government_is_theocracy } }
+					}
+					has_clerical_region = yes
+				}
 			}
 			change_title_holder_include_vassals = {
 				holder = scope:heir
@@ -669,10 +696,13 @@ scripted_effect pam_strip_personal_landed_titles_effect = {
 			scope:heir = {
 				change_government = faith.faith_theocratic_goverment_type
 				rite = { force_refresh_head_of_rite = yes }
-				if = {
-					limit = { should_use_theocratic_elective_succession_law_trigger = yes }
-					add_realm_law_skip_effects = theocratic_elective_succession_law
+			}
+			if = { #Unop Check the heir from outside his scope, as a new heir is not created yet when building the tooltip
+				limit = {
+					exists = scope:heir
+					scope:heir = { should_use_theocratic_elective_succession_law_trigger = yes }
 				}
+				scope:heir = { add_realm_law_skip_effects = theocratic_elective_succession_law }
 			}
 		}
 	}
@@ -785,7 +815,10 @@ pam_clergy_events.0051 = {
 	option = {
 		name = pam_clergy_events.0051.b
 		trigger = { exists = scope:translation_see }
-		custom_tooltip = pam_clergy_events.0051.b.tt
+		if = { #Unop A secular holder keeps his realm
+			limit = { government_has_flag = government_is_theocracy }
+			custom_tooltip = pam_clergy_events.0051.b.tt
+		}
 
 		create_title_and_vassal_change = {
 			type = granted
@@ -813,7 +846,10 @@ pam_clergy_events.0051 = {
 	option = {
 		name = pam_clergy_events.0051.c
 		add_internal_flag = dangerous
-		custom_tooltip = pam_clergy_events.0051.c.tt
+		if = { #Unop A secular holder keeps his realm
+			limit = { government_has_flag = government_is_theocracy }
+			custom_tooltip = pam_clergy_events.0051.c.tt
+		}
 
 		unop_save_tenet_knowledge_effect = yes #Unop Keep learned and personal tenets through the titleless gap
 		pam_strip_personal_landed_titles_effect = yes
@@ -821,7 +857,10 @@ pam_clergy_events.0051 = {
 		destroy_title = scope:title
 		hidden_effect = {
 			if = {
-				limit = { has_playable_adventurer_dlc_trigger = yes }
+				limit = {
+					has_playable_adventurer_dlc_trigger = yes
+					NOT = { any_held_title = { tier >= tier_county pam_title_is_clerical_elector_trigger = no } } #Unop A secular holder keeps his realm
+				}
 				create_landless_adventurer_title_effect = {
 					REASON = flag:wanderer
 					FLAVOR_CHAR = root
@@ -857,7 +896,10 @@ pam_clergy_events.0052 = {
 	option = {
 		name = pam_clergy_events.0052.a
 		add_internal_flag = dangerous
-		custom_tooltip = pam_clergy_events.0051.c.tt
+		if = { #Unop A secular holder keeps his realm
+			limit = { government_has_flag = government_is_theocracy }
+			custom_tooltip = pam_clergy_events.0051.c.tt
+		}
 
 		unop_save_tenet_knowledge_effect = yes #Unop Keep learned and personal tenets through the titleless gap
 		pam_strip_personal_landed_titles_effect = yes
@@ -868,7 +910,10 @@ pam_clergy_events.0052 = {
 		}
 		hidden_effect = {
 			if = {
-				limit = { has_playable_adventurer_dlc_trigger = yes }
+				limit = {
+					has_playable_adventurer_dlc_trigger = yes
+					NOT = { any_held_title = { tier >= tier_county pam_title_is_clerical_elector_trigger = no } } #Unop A secular holder keeps his realm
+				}
 				create_landless_adventurer_title_effect = {
 					REASON = flag:wanderer
 					FLAVOR_CHAR = root
