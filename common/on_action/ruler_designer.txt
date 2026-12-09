@@ -164,41 +164,10 @@ on_ruler_designer_finished = {
 				multiply = highest_held_title_tier
 			}
 		}
-
-		#Unop: To ensure good gov is set
-		if = {
-			limit = { 
-				NOR = { 
-					government_has_flag = government_is_landless_adventurer
-					government_has_flag = government_is_administrative
-				} 
-			}
-			if = {
-				limit = {
-					capital_province = { has_holding_type = tribal_holding }
-					NOT = { government_has_flag = government_is_tribal }
-				}
-				change_government = tribal_government
-			}
-			else_if = {
-				limit = {
-					government_has_flag = government_is_feudal
-					faith = { religion_tag = islam_religion }
-				}
-				change_government = clan_government
-			}
-			else_if = {
-				limit = {
-					government_has_flag = government_is_clan
-					NOT = { faith.religion = religion:islam_religion }
-				}
-				change_government = feudal_government
-			}
-		}
-
+		
 		if = {
 			limit = {
-				liege = this
+				#liege = this #Unop Also fix the government of designed vassals
 				is_landed = yes
 			}
 			if = {
