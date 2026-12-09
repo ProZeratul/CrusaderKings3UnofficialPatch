@@ -1988,7 +1988,7 @@ gdp_republic_patrician_decision.1040 = {
 		name = gdp_republic_patrician_decision.1040.b
 		trigger = { scope:liege_scope != scope:actual_contributor }
 		scope:liege_scope = {
-			add_popular_opinion = 10
+			capital_county = { add_popular_opinion = 10 } #Unop add_popular_opinion is for a county, not a character
 		 	fund_great_project_contribution = {
 		 		contribution = scope:contribution_to_fund
 		 		cost = no
