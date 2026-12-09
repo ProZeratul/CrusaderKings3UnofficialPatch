@@ -34,7 +34,7 @@
 on_title_destroyed = {
 	effect = {
 		scope:landed_title.var:administrative_ui_special_title ?= {
-			owner = { destroy_title = prev }
+			holder ?= { destroy_title = prev } #Unop: Was owner, which is for domiciles only, so the special title was never destroyed
 		}
 		# If the title of an independent admin ruler is destroyed, let's make sure we handle any stray admin vassals
 		if = {

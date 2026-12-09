@@ -2513,7 +2513,12 @@ request_realm_priest_replacement_interaction = {
 		NOT = { faith = { has_doctrine_parameter = clerical_appointment_ruler_can_replace_ecc } }
 		government_allows = council
 		# Nomads have no Court Chaplain position to replace, so they cannot request a new Realm Priest
-		NOT = { government_has_flag = government_is_nomadic }
+		NOR = { #Unop Neither do adventurers, merchants and patrician councils, as in councillor_court_chaplain
+			government_has_flag = government_is_nomadic
+			government_has_flag = government_is_landless_adventurer
+			government_has_flag = government_is_merchant
+			gdp_use_patrician_council_trigger = yes
+		}
 		# The Minister of Rites is appointed through the ministry, not by petitioning the clergy
 		tgp_has_access_to_ministry_trigger = no
 		has_pam_dlc_trigger = yes
