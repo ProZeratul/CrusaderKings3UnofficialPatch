@@ -379,7 +379,7 @@ ai_budget_manipulation_effect = {
 							limit = {
 								has_treasury = yes
 							}
-							move_budget_treasury = { treasury = excess_over_a_quarter_ai_war_chest_gold from = budget_war_chest to = budget_short_term }
+							move_budget_treasury = { treasury = excess_over_a_quarter_ai_war_chest_treasury from = budget_war_chest to = budget_short_term } #Unop Use the treasury excess, not the gold one
 						}
 					}
 					# If no personality archetype is present, AI's with the ai_boom flag, appropriate traits, or decent boldness will boom
@@ -643,7 +643,7 @@ ai_budget_manipulation_effect = {
 							limit = {
 								has_treasury = yes
 							}
-							move_budget_gold = { gold = war_chest_treasury from = budget_war_chest to = budget_short_term }
+							move_budget_treasury = { treasury = war_chest_treasury from = budget_war_chest to = budget_short_term } #Unop Move treasury, not gold
 						}
 					}
 				}
