@@ -1,0 +1,107 @@
+﻿# Unop: Fake placeholder characters.
+#
+# Why: Unop comments out vanilla characters that it removes as duplicates (e.g. 12300-12441
+# in nepali.txt). Some vanilla dynasties then have no member left, while they are still
+# defined in common/dynasties/00_dynasties.txt. The engine then logs, for each of them:
+#   "Dynasty '<name>' had no founder for coat of arms generation, it should have a
+#   pre-scripted coat of arms instead"
+#
+# What: each character below is the only member, and so the founder, of one such dynasty.
+# They have no parents, spouse or children, and they are born and dead long before the
+# earliest start date (867), so they never appear alive in game. Their names are taken
+# from the vanilla founders of these dynasties.
+#
+# Remove a character when vanilla gives its dynasty a member again or drops the dynasty.
+
+# nepali.txt: duplicate lineages 12300-12439 and fictional 12440/12441
+
+unop_fake_19116 = { # Licchavi dynasty
+	name = "Sankaradeva"
+	dynasty = 19116 # Licchavi
+	rite = shaivism
+	culture = nepali
+	700.1.1 = {
+		birth = yes
+	}
+	750.1.1 = {
+		death = yes
+	}
+}
+
+unop_fake_19117 = { # Thakuri dynasty
+	name = "Raghadeva"
+	dynasty = 19117 # Thakuri
+	rite = shaivism
+	culture = nepali
+	700.1.1 = {
+		birth = yes
+	}
+	750.1.1 = {
+		death = yes
+	}
+}
+
+unop_fake_19118 = { # Nuwakot Thakuri dynasty
+	name = "Bhaskaradeva"
+	dynasty = 19118 # Nuwakot Thakuri
+	rite = shaivism
+	culture = nepali
+	700.1.1 = {
+		birth = yes
+	}
+	750.1.1 = {
+		death = yes
+	}
+}
+
+unop_fake_19119 = { # Suryavamsa dynasty
+	name = "Vamadeva"
+	dynasty = 19119 # Suryavamsa
+	rite = shaivism
+	culture = nepali
+	700.1.1 = {
+		birth = yes
+	}
+	750.1.1 = {
+		death = yes
+	}
+}
+
+unop_fake_19120 = { # Malla dynasty
+	name = "Arideva"
+	dynasty = 19120 # Malla
+	rite = shaivism
+	culture = nepali
+	700.1.1 = {
+		birth = yes
+	}
+	750.1.1 = {
+		death = yes
+	}
+}
+
+unop_fake_19136 = { # Gangdoz dynasty
+	name = "Tiray"
+	dynasty = 19136 # Gangdoz
+	rite = vajrayana
+	culture = nepali
+	700.1.1 = {
+		birth = yes
+	}
+	750.1.1 = {
+		death = yes
+	}
+}
+
+unop_fake_19137 = { # Mangan dynasty
+	name = "Vishal"
+	dynasty = 19137 # Mangan
+	rite = vajrayana
+	culture = nepali
+	700.1.1 = {
+		birth = yes
+	}
+	750.1.1 = {
+		death = yes
+	}
+}
