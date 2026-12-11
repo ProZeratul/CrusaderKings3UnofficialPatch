@@ -14939,12 +14939,21 @@ detach_rite_to_new_faith_effect = { # handled in one place so we don't repeat th
 		target = $RITE$
 		save_scope_as = faith
 	}
-	if = { # Iberian Struggle
-		limit = { exists = scope:involved_iberian_struggle }
-		hidden_effect = { struggle:iberian_struggle = { set_faith_as_involved = $RITE$.faith } } #Unop: stop error log spam
-	}
-	if = { # Iranian Intermezzo
-		limit = { exists = scope:involved_persian_struggle }
-		hidden_effect = { struggle:persian_struggle = { set_faith_as_involved = $RITE$.faith } } #Unop: stop error log spam
+	if = { #Unop The new faith doesn't exist yet while building tooltips
+		limit = { exists = scope:faith }
+		if = { # Iberian Struggle
+			limit = {
+				exists = scope:involved_iberian_struggle
+				NOT = { struggle:iberian_struggle = { is_faith_involved_in_struggle = scope:faith } } #Unop ensure we don't duplicate faith as involved
+			}
+			hidden_effect = { struggle:iberian_struggle = { set_faith_as_involved = scope:faith } }
+		}
+		if = { # Iranian Intermezzo
+			limit = {
+				exists = scope:involved_persian_struggle
+				NOT = { struggle:persian_struggle = { is_faith_involved_in_struggle = scope:faith } } #Unop ensure we don't duplicate faith as involved
+			}
+			hidden_effect = { struggle:persian_struggle = { set_faith_as_involved = scope:faith } }
+		}
 	}
 }
