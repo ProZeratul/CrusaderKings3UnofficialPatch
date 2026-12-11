@@ -2503,7 +2503,10 @@ gdp_visit_holding_decision_event.1501 = {
 		}
 		name = {
 			text = gdp_visit_holding_decision_event.1501.d.partner
-			trigger = { exists = scope:visiting_partner }
+			trigger = {
+				exists = scope:visiting_partner
+				NOT = { exists = scope:1500_sickly_minor } #Unop Name the partner only when the effect treats them
+			}
 		}
 		trigger = {
 			OR = {
