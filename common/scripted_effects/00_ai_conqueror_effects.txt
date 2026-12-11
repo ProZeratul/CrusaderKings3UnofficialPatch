@@ -106,7 +106,13 @@
 			if = {
 				limit = {
 					is_at_war = no
-					war_chest_gold < war_chest_gold_maximum
+					trigger_if = { #Unop Check the treasury war chest for treasury rulers
+						limit = { has_treasury = yes }
+						war_chest_treasury < war_chest_treasury_maximum
+					}
+					trigger_else = {
+						war_chest_gold < war_chest_gold_maximum
+					}
 					NOT = { has_focus = stewardship_wealth_focus }
 				}
 				set_focus = stewardship_wealth_focus
@@ -561,7 +567,13 @@
 		else_if = {
 			limit = {
 				is_at_war = no
-				war_chest_gold >= war_chest_gold_maximum
+				trigger_if = { #Unop Check the treasury war chest for treasury rulers
+					limit = { has_treasury = yes }
+					war_chest_treasury >= war_chest_treasury_maximum
+				}
+				trigger_else = {
+					war_chest_gold >= war_chest_gold_maximum
+				}
 				NOR = {
 					has_character_flag = conqueror_pacing_flag
 					any_owned_story = { story_type = story_greatest_of_khans }
@@ -814,7 +826,13 @@
 				is_ai = yes
 				highest_held_title_tier >= tier_duchy
 				is_at_war = no
-				war_chest_gold >= war_chest_gold_maximum
+				trigger_if = { #Unop Check the treasury war chest for treasury rulers
+					limit = { has_treasury = yes }
+					war_chest_treasury >= war_chest_treasury_maximum
+				}
+				trigger_else = {
+					war_chest_gold >= war_chest_gold_maximum
+				}
 				NOT = {
 					has_character_flag = conqueror_pacing_flag
 				}
