@@ -1207,6 +1207,7 @@ rite_growth_convert_court_to_new_rite_effect = {
 			is_physically_able_ai = yes
 			rite = scope:source_rite
 			NOT = { has_character_flag = ai_will_not_convert }
+			NOT = { faith.religious_head ?= this } #Unop The Head of Faith keeps the mainline rite
 		}
 		set_character_rite = scope:new_rite
 	}
@@ -1215,6 +1216,7 @@ rite_growth_convert_court_to_new_rite_effect = {
 			is_physically_able_ai = yes
 			rite = scope:source_rite
 			NOT = { has_character_flag = ai_will_not_convert }
+			NOT = { faith.religious_head ?= this } #Unop The Head of Faith keeps the mainline rite
 		}
 		set_character_rite = scope:new_rite
 	}

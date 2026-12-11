@@ -1586,6 +1586,14 @@ on_title_gain = {
 				}
 				give_nickname = nick_lackland_ironic
 			}
+
+			#Unop A new Head of Faith mainlines their rite, as for king+ tier titles
+			if = {
+				limit = {
+					faith.religious_head_title ?= scope:title
+				}
+				pam_set_pope_rite_mainline_effect = yes
+			}
 		}
 		#####################
 		# KING+ TIER TITLES #

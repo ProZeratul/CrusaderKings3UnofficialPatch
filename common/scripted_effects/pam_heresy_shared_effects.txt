@@ -401,6 +401,7 @@ pam_heresy_finalise_founder_effect = {
 				faith = scope:new_rite.faith
 				rite != scope:new_rite
 				NOT = { has_character_flag = ai_will_not_convert }
+				NOT = { faith.religious_head ?= this } #Unop The Head of Faith keeps the mainline rite
 			}
 			set_character_rite = scope:new_rite
 		}
