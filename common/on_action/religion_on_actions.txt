@@ -1071,6 +1071,11 @@ on_rite_change = {
 		christian_clergy_learn_liturgical_language_effect = yes
 		pam_remove_forbidden_personal_tenet_secret_if_invalid_effect = yes
 		check_for_equal_doctrine_effect = yes
+		#Unop The Head of Faith's new rite becomes the mainline rite
+		if = {
+			limit = { faith.religious_head ?= root }
+			pam_set_pope_rite_mainline_effect = yes
+		}
 		every_held_title = {
 			update_dynamic_coa = yes
 		}
