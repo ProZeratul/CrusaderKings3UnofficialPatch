@@ -12160,6 +12160,7 @@ pam_convert_court_to_rite_effect = {
 			faith = $RITE$.faith
 			rite != $RITE$
 			NOT = { has_character_flag = ai_will_not_convert }
+			NOT = { faith.religious_head ?= this } #Unop The Head of Faith keeps the mainline rite
 		}
 		set_character_rite = $RITE$
 	}
@@ -12169,6 +12170,7 @@ pam_convert_court_to_rite_effect = {
 			faith = $RITE$.faith
 			rite != $RITE$
 			NOT = { has_character_flag = ai_will_not_convert }
+			NOT = { faith.religious_head ?= this } #Unop The Head of Faith keeps the mainline rite
 		}
 		set_character_rite = $RITE$
 	}
