@@ -75,10 +75,8 @@ activity_is_valid_tournament_contestant = {
 		}
 	}
 	trigger_if = { # Blind and maimed people don't do archery
-	    limit = {
-	        NOT = {
-	            involved_activity = { has_current_phase = tournament_phase_archery }
-	        }
+	    limit = { #Unop Apply only in archery, as the comment says, not in every other phase
+	        involved_activity = { has_current_phase = tournament_phase_archery }
 	    }
 	    NOR = {
 	        has_trait = blind
