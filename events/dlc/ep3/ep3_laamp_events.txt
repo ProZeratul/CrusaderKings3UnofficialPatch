@@ -1371,7 +1371,10 @@ ep3_laamps.0040 = {
 		name = ep3_laamps.0040.a
 		create_landless_adventurer_title_tooltip_effect = yes
 		add_internal_flag = special
-		scope:actor = { trigger_event = ep3_laamps.0042 }
+		if = { #Unop Send the confiscation letter only after a revocation, not after the noble family failsafe
+			limit = { exists = scope:landed_title }
+			scope:actor = { trigger_event = ep3_laamps.0042 }
+		}
 	}
 
 	option = {
