@@ -3120,6 +3120,15 @@ expand_duchy_decision = {
 				}
 			}
 		}
+		if = { #Unop Keep a duchy without a de jure kingdom, e.g. a titular one, in the county's kingdom
+			limit = {
+				exists = scope:barony.county.kingdom
+				NOT = { exists = scope:duchy_title_scope.de_jure_liege }
+			}
+			scope:duchy_title_scope = {
+				set_de_jure_liege_title = scope:barony.county.kingdom
+			}
+		}
 		scope:barony.county ?= {
 			set_de_jure_liege_title = scope:duchy_title_scope
 		}
