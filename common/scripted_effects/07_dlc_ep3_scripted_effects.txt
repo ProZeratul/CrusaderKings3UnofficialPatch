@@ -3795,7 +3795,10 @@ give_noble_family_title_effect = {
 						change_government = republic_government
 					}
 					if = {
-						limit = { is_lowborn = no }
+						limit = {
+							is_lowborn = no
+							NOT = { scope:new_house ?= house } #Unop Don't move lowborn kin into a cadet house just formed, which the dynastic kin don't join
+						}
 						house = { save_temporary_scope_as = patrician_title_house }
 						every_close_family_member = {
 							limit = {

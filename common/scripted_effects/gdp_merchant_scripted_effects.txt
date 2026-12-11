@@ -1611,13 +1611,13 @@ create_merchant_title_effect = {
 			}
 			scope:new_house ?= { generate_coa = yes }
 			# House titles require every potential successor to share the holder's house.
-			every_close_family_member = {
-				limit = {
-					is_alive = yes
-					NOT = { exists = house }
-				}
-				set_house = scope:new_house
-			}
+			#every_close_family_member = { #Unop Don't move lowborn kin into a new cadet house that the dynastic kin don't join; descendants already move with create_cadet_branch
+			#	limit = {
+			#		is_alive = yes
+			#		NOT = { exists = house }
+			#	}
+			#	set_house = scope:new_house
+			#}
 			# Create a new title
 			create_dynamic_title = {
 				name = merchant_name_001
