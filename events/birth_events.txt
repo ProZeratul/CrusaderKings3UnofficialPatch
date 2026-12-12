@@ -3113,11 +3113,11 @@ birth.3022 = {
 
 	option = {
 		name = {
-			trigger = { NOT = { faith = { religion_tag = buddhism_religion } } }
+			trigger = { faith = { fertilitygod_is_active_trigger = yes } } #Unop: Invoke the fertility god only where it's active
 			text = birth.3022.a
 		}
 		name = {
-			trigger = { faith = { religion_tag = buddhism_religion } }
+			trigger = { faith = { fertilitygod_is_active_trigger = no } } #Unop: All faiths without an active fertility god
 			text = birth.3022.a.buddhism
 		}
 		add_stress = medium_stress_gain
