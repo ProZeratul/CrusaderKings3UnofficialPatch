@@ -3566,14 +3566,17 @@ ach_cultural_acceptance_host_reward_effect = {
 				limit = {
 					NOT = { exists = scope:fourth_reward_target }
 				}
-				random_culture_global = {
+				ordered_culture_global = { #Unop Pick deterministically, since the event window resolves a random pick separately and names a different culture
 					limit = {
 						this != scope:activity.activity_host.culture
 						has_same_culture_heritage = scope:activity.activity_host.culture
+						NOT = { is_in_list = culture_rewards } #Unop Don't pick an already rewarded culture
 					}
 					alternative_limit = {
 						this != scope:activity.activity_host.culture
+						NOT = { is_in_list = culture_rewards } #Unop Don't pick an already rewarded culture
 					}
+					order_by = culture_number_of_counties #Unop
 					save_scope_as = fourth_reward_target
 					add_to_list = culture_rewards
 				}
@@ -3631,14 +3634,17 @@ ach_cultural_acceptance_host_reward_effect = {
 				limit = {
 					NOT = { exists = scope:fourth_reward_target }
 				}
-				random_culture_global = {
+				ordered_culture_global = { #Unop Pick deterministically, since the event window resolves a random pick separately and names a different culture
 					limit = {
 						this != scope:activity.activity_host.culture
 						has_same_culture_heritage = scope:activity.activity_host.culture
+						NOT = { is_in_list = culture_rewards } #Unop Don't pick an already rewarded culture
 					}
 					alternative_limit = {
 						this != scope:activity.activity_host.culture
+						NOT = { is_in_list = culture_rewards } #Unop Don't pick an already rewarded culture
 					}
+					order_by = culture_number_of_counties #Unop
 					save_scope_as = fourth_reward_target
 					add_to_list = culture_rewards
 				}
@@ -3647,16 +3653,17 @@ ach_cultural_acceptance_host_reward_effect = {
 				limit = {
 					NOT = { exists = scope:fifth_reward_target }
 				}
-				random_culture_global = {
+				ordered_culture_global = { #Unop Pick deterministically, since the event window resolves a random pick separately and names a different culture
 					limit = {
 						this != scope:activity.activity_host.culture
 						has_same_culture_heritage = scope:activity.activity_host.culture
-						this != scope:fourth_reward_target
+						NOT = { is_in_list = culture_rewards } #Unop Don't pick an already rewarded culture, not only the fourth
 					}
 					alternative_limit = {
 						this != scope:activity.activity_host.culture
-						this != scope:fourth_reward_target
+						NOT = { is_in_list = culture_rewards } #Unop Don't pick an already rewarded culture, not only the fourth
 					}
+					order_by = culture_number_of_counties #Unop
 					save_scope_as = fifth_reward_target
 					add_to_list = culture_rewards
 				}
