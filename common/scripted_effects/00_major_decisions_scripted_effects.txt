@@ -1195,6 +1195,7 @@ form_switzerland_scripted_effect = {
 	title:e_hre.holder = { save_scope_as = scoped_emperor }
 	title:d_savoie = { save_scope_as = savoy }
 	title:k_switzerland = { save_scope_as = switzerland }
+	primary_title ?= { save_scope_as = old_primary_title }
 	#De jure shifts.
 	title:d_currezia = { set_de_jure_liege_title = title:k_switzerland }
 	title:d_transjurania = { set_de_jure_liege_title = title:k_switzerland }
@@ -1227,6 +1228,46 @@ form_switzerland_scripted_effect = {
 			}
 		}
 		add_realm_law_skip_effects = crown_authority_3
+	}
+
+	# If we are a republic
+	if = {
+		limit = { government_has_flag = government_is_republic }
+		hidden_effect = {
+			# Move Title MaAs to new title
+			if = {
+				limit = {
+					scope:old_primary_title = {
+						any_title_maa_regiment = { }
+					}
+				}
+				scope:old_primary_title = { transfer_title_maa_ownership = title:k_switzerland }
+			}
+			# Update Trade League member/leader if relevant
+			scope:old_primary_title = {
+				title_confederation ?= {
+					if = {
+						limit = { confederation_type = confederation_type:trade_league }
+						gdp_update_trade_league_membership_effect = {
+							OLD_LEAGUE_TITLE = scope:old_primary_title
+							NEW_LEAGUE_TITLE = title:k_switzerland
+							OLD_LEAGUE_TITLE_HOLDER = scope:scoped_ruler
+						}
+					}
+				}
+			}
+			# Transfer existing monopolies to the new title
+			gdp_transfer_title_monopoly_effect = {
+				OLD_MONOPOLY_TITLE = scope:old_primary_title
+				NEW_MONOPOLY_TITLE = title:k_switzerland
+				TITLE_HOLDER = scope:scoped_ruler
+			}
+			# Destroy old title if needed
+			if = {
+				limit = { scope:old_primary_title.tier > tier_county }
+				scope:scoped_ruler = { destroy_title = scope:old_primary_title }
+			}
+		}
 	}
 }
 

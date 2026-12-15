@@ -6142,12 +6142,7 @@ bp2_yearly.1065 = {
 						NOT = { has_building_or_higher = temple_04 }
 						OR = {
 							NOT = { has_building_or_higher = temple_01 }
-							holding_district ?= {
-								any_district_building = {
-									is_primary_building = yes
-									can_building_be_upgraded = yes
-								}
-							}
+							holding_primary_building_can_be_upgraded_trigger = yes
 						}
 					}
 					add_next_temple_tier_effect = yes

@@ -569,6 +569,10 @@ on_game_start = {
 			}
 			#always exists
 	        title:b_kathmandu.title_province = { add_special_district = boudhanath_01_district } #9116
+	        title:b_indraprastha.title_province = { #1365
+				remove_district_type = iron_pillar_of_delhi_01_district
+				add_special_district = qutb_minar_01_district
+			}
 	        title:b_sanchi.title_province = { add_special_district = sanchi_stupa_01_district } #3323
 			title:b_avranches.title_province = { add_special_district = mont_st_michel_01_district } #2167
 
@@ -2697,7 +2701,6 @@ on_game_start_after_lobby = {
 			title:c_frontenhausen = { set_de_jure_liege_title = title:d_bavaria }
 			title:c_geisenhausen = { set_de_jure_liege_title = title:d_bavaria }
 			title:c_falkenstein = { set_de_jure_liege_title = title:d_bavaria }
-			title:c_burghausen = { set_de_jure_liege_title = title:d_bavaria }
 		}
 
 		# To prevent the Season Changes event from triggering on game start

@@ -893,7 +893,8 @@ merchant_travel_logs_danger_xp_effect = {
 	}
 }
 
-trade_opportunities_competitive_pressure_success_effect = {
+trade_opportunities_additional_rewards_success_effect = {
+	dynasty ?= { add_dynasty_prestige = gdp_merchant_contract_dynasty_prestige_standard_value }
 	if = {
 		limit = {
 			government_has_flag = government_is_merchant
@@ -921,7 +922,8 @@ trade_opportunities_competitive_pressure_success_effect = {
 	}
 }
 
-trade_opportunities_competitive_pressure_critical_success_effect = {
+trade_opportunities_additional_rewards_critical_success_effect = {
+	dynasty ?= { add_dynasty_prestige = gdp_merchant_contract_dynasty_prestige_critical_value }
 	add_merchant_competitive_pressure_effect = {
 		VALUE = 1
 		TOOLTIP = merchant_competitive_pressure_gain_1_tt
@@ -1063,6 +1065,30 @@ spend_merchant_competitive_pressure_merge_company_effect = {
 			change_variable = {
 				name = merchant_competitive_pressure
 				subtract = merchant_competitive_pressure_merge_company_cost_value
+			}
+			if = {
+				limit = { var:merchant_competitive_pressure < 0 }
+				set_variable = {
+					name = merchant_competitive_pressure
+					value = 0
+				}
+			}
+		}
+	}
+	merchant_corner_the_market_effect = yes
+}
+
+spend_merchant_competitive_pressure_break_monopoly_effect = {
+	save_temporary_scope_value_as = {
+		name = break_monopoly_pressure_cost
+		value = scope:target.break_monopoly_competitive_pressure_cost_value
+	}
+	custom_tooltip = {
+		text = merchant_competitive_pressure_break_monopoly_spend_tt
+		hidden_effect = {
+			change_variable = {
+				name = merchant_competitive_pressure
+				subtract = scope:break_monopoly_pressure_cost
 			}
 			if = {
 				limit = { var:merchant_competitive_pressure < 0 }
@@ -1747,8 +1773,11 @@ create_merchant_title_effect = {
 					martial = { add_realm_law_skip_effects = company_purpose_creditor }
 					intrigue = { add_realm_law_skip_effects = company_purpose_creditor }
 				}
-				set_starting_company_size_effect = yes
-				set_starting_company_acumen_effect = yes
+				if = {
+					limit = { is_from_ruler_designer = no }
+					set_starting_company_size_effect = yes
+					set_starting_company_acumen_effect = yes
+				}
 
 				# Populate conditional buildings, the domicile type already gives the standard ones
 				# Merchants made at game start keep the level 1 buildings their domicile type gives them
@@ -1928,6 +1957,22 @@ create_merchant_title_effect = {
 					}
 				}
 				move_to_pool = yes
+			}
+			if = {
+				limit = {
+					exists = domicile.domicile_location
+					location != domicile.domicile_location
+					should_in_default_location_trigger = yes
+				}
+				every_courtier = {
+					limit = {
+						exists = scope:new_merchant_location
+						location = scope:new_merchant_location
+						should_in_default_location_trigger = yes
+					}
+					set_location = scope:new_merchant.domicile.domicile_location
+				}
+				set_location = domicile.domicile_location
 			}
 			trigger_event = gdp_merchant.1001
 		}
@@ -2672,6 +2717,10 @@ destroy_merchant_effect = {
 			every_character_artifact = {
 				limit = { artifact_type = curio }
 				reforge_artifact = { type = pedestal }
+				if = {
+					limit = { scope:the_merchant = { NOT = { has_dlc_feature = royal_court } } }
+					remove_court_grandeur_artifact_modifiers_effect = yes
+				}
 			}
 		}
 		if = {
@@ -4845,7 +4894,6 @@ commission_merchant_effect = {
 			scope:new_commission_route = {
 				add_trade_route_modifier = {
 					modifier = gdp_commission_merchant_route_modifier
-					years = $YEARS$
 				}
 			}
 		}
@@ -4860,7 +4908,6 @@ commission_merchant_effect = {
 	add_to_variable_list = {
 		name = commission_routes
 		target = scope:new_commission_route
-		years = $YEARS$
 	}
 }
 
@@ -4876,6 +4923,14 @@ merchant_broke_commission_fallout_effect = {
 	reverse_add_opinion = {
 		modifier = broke_deal_opinion
 		target = scope:old_commissioner
+	}
+}
+
+# Trade monopoly scope: a newly created monopoly can't be broken while this variable lasts
+trade_monopoly_set_recently_created_effect = {
+	set_variable = {
+		name = trade_monopoly_recently_created
+		years = 2
 	}
 }
 
@@ -4918,6 +4973,21 @@ request_monopoly_effect = {
 				trade_good_category = scope:trade_good_category_type
 				type = normal
 			}
+		}
+	}
+	scope:trade_market = {
+		random_trade_monopoly_for_market = {
+			limit = {
+				trigger_if = {
+					limit = { scope:is_complete_monopoly = yes }
+					is_complete_monopoly = yes
+				}
+				trigger_else = {
+					is_complete_monopoly = no
+					is_trade_monopoly_for_trade_good_category = scope:trade_good_category_type
+				}
+			}
+			trade_monopoly_set_recently_created_effect = yes
 		}
 	}
 	trade_monopoly_rival_house_relations_effect = yes
@@ -5020,45 +5090,96 @@ trade_monopoly_rival_house_hit_effect = {
 	}
 }
 
+# Toast the human merchants whose routes a monopoly in $MARKET$ shuts out, skipping the trade_monopoly_toast_exempt list
+
+send_trade_monopoly_competitor_toasts_effect = {
+	$MARKET$ = {
+		save_scope_as = monopolized_market
+		every_character_in_market = {
+			limit = {
+				is_ai = no # a toast is only meaningful for a human player
+				NOT = { is_in_list = trade_monopoly_toast_exempt }
+				gdp_trade_monopoly_competitor_trigger = {
+					MARKET = scope:monopolized_market
+					IS_COMPLETE = $IS_COMPLETE$
+					CATEGORY = $CATEGORY$
+				}
+			}
+			if = {
+				limit = { $IS_COMPLETE$ = yes }
+				send_interface_toast = {
+					title = $TITLE$
+					type = msg_trade_monopoly
+					left_icon = $HOLDER$
+					desc = $COMPLETE_DESC$
+				}
+			}
+			else = {
+				send_interface_toast = {
+					title = $TITLE$
+					type = msg_trade_monopoly
+					left_icon = $HOLDER$
+					desc = $CATEGORY_DESC$
+				}
+			}
+		}
+	}
+}
+
 # Notify merchants whose routes are affected by a newly created monopoly
 
 notify_trade_monopoly_competitors_effect = {
 	scope:actor = {
 		save_scope_as = monopoly_creator
+		add_to_temporary_list = trade_monopoly_toast_exempt # The monopoly requester does not need to be notified
 	}
 	scope:trade_good_category_type ?= {
 		save_scope_as = monopolized_category
 	}
-	scope:trade_market = {
-		save_scope_as = monopolized_market
+	send_trade_monopoly_competitor_toasts_effect = {
+		MARKET = scope:trade_market
+		IS_COMPLETE = scope:is_complete_monopoly
+		CATEGORY = scope:trade_good_category_type
+		HOLDER = scope:actor
+		TITLE = trade_monopoly_created_against_you_toast_title
+		COMPLETE_DESC = trade_monopoly_created_against_you_complete_toast_desc
+		CATEGORY_DESC = trade_monopoly_created_against_you_category_toast_desc
+	}
+}
+
+# Notify merchants whose routes got affected by a reactivated monopoly
+
+notify_trade_monopoly_reactivated_competitors_effect = {
+	save_scope_as = reactivated_monopoly
+	character_owner ?= { save_scope_as = monopoly_holder }
+	confederation_owner.leading_title.holder ?= { save_scope_as = monopoly_holder }
+	title_owner.holder ?= { save_scope_as = monopoly_holder }
+	monopoly_trade_good_category ?= { save_scope_as = monopolized_category }
+	if = {
+		limit = { is_complete_monopoly = yes }
+		save_scope_value_as = { name = reactivated_monopoly_is_complete value = yes }
+	}
+	else = {
+		save_scope_value_as = { name = reactivated_monopoly_is_complete value = no }
+	}
+	monopoly_trade_market = {
 		every_character_in_market = {
 			limit = {
-				is_ai = no # a toast is only meaningful for a human player
-				NOT = { this = scope:actor } # The monopoly requester does not need to be notified
-				gdp_trade_monopoly_competitor_trigger = {
-					MARKET = scope:trade_market
-					IS_COMPLETE = scope:is_complete_monopoly
-					CATEGORY = scope:trade_good_category_type
-				}
+				is_ai = no
+				save_temporary_scope_as = market_trader
+				scope:reactivated_monopoly = { can_character_trade_in_monopoly = scope:market_trader }
 			}
-			if = {
-				limit = { scope:is_complete_monopoly = yes }
-				send_interface_toast = {
-					title = trade_monopoly_created_against_you_toast_title
-					type = msg_trade_monopoly
-					left_icon = scope:actor
-					desc = trade_monopoly_created_against_you_complete_toast_desc
-				}
-			}
-			else = {
-				send_interface_toast = {
-					title = trade_monopoly_created_against_you_toast_title
-					type = msg_trade_monopoly
-					left_icon = scope:actor
-					desc = trade_monopoly_created_against_you_category_toast_desc
-				}
-			}
+			add_to_temporary_list = trade_monopoly_toast_exempt # Those the monopoly lets trade are not shut out by it
 		}
+	}
+	send_trade_monopoly_competitor_toasts_effect = {
+		MARKET = scope:reactivated_monopoly.monopoly_trade_market
+		IS_COMPLETE = scope:reactivated_monopoly_is_complete
+		CATEGORY = scope:monopolized_category
+		HOLDER = scope:monopoly_holder
+		TITLE = trade_monopoly_reactivated_against_you_toast_title
+		COMPLETE_DESC = trade_monopoly_reactivated_against_you_complete_toast_desc
+		CATEGORY_DESC = trade_monopoly_reactivated_against_you_category_toast_desc
 	}
 }
 
@@ -5111,6 +5232,13 @@ gdp_ai_take_trade_monopoly_effect = {
 			}
 			random_in_list = {
 				list = monopoly_markets
+				weight = {
+					base = 1
+					modifier = {
+						factor = 10
+						root.domicile.domicile_location.barony.trade_market ?= this
+					}
+				}
 				root = { save_scope_as = actor }
 				save_scope_as = trade_market
 				save_scope_value_as = { name = is_complete_monopoly value = no }
@@ -5382,7 +5510,7 @@ gdp_merchant_seize_realm_on_victory_effect = {
 		# Change Government
 		if = {
 			limit = { exists = scope:tribal }
-			change_government = tribal_government
+			gdp_convert_tribal_realm_to_republic_effect = yes
 		}
 		else = { gdp_found_a_republic_effect = yes }
 		ep3_become_landed_cleanup_effect = yes
@@ -8382,6 +8510,10 @@ reforge_transferred_artifact_effect = {
 				$RECEIVER$ = { has_royal_court = yes }
 			}
 			reforge_artifact = { type = pedestal }
+			if = {
+				limit = { $RECEIVER$ = { NOT = { has_dlc_feature = royal_court } } }
+				remove_court_grandeur_artifact_modifiers_effect = yes
+			}
 		}
 		else = {
 			reforge_artifact = { type = miscellaneous }

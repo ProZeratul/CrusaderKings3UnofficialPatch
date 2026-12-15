@@ -884,7 +884,7 @@ create_artifact_wall_narwhal_horn_effect = {
 	}
 	scope:newly_created_artifact = {
 		if = {
-			limit = { court_artifact_modifier_trigger = yes }
+			limit = { court_grandeur_artifact_modifier_trigger = yes }
 			if = {
 				limit = { scope:quality >= 66 }
 				add_artifact_modifier = artifact_court_grandeur_baseline_add_2_modifier
@@ -2676,7 +2676,7 @@ create_artifact_pedestal_diamond_effect = {
 	}
 	scope:newly_created_artifact = {
 		if = {
-			limit = { court_artifact_modifier_trigger = yes }
+			limit = { court_grandeur_artifact_modifier_trigger = yes }
 			add_scaled_artifact_modifier_grandeur_big_effect = yes
 		}
 		add_scaled_artifact_modifier_prestige_effect = yes
@@ -2707,7 +2707,7 @@ create_artifact_pedestal_gold_effect = {
 
 	scope:newly_created_artifact = {
 		if = {
-			limit = { court_artifact_modifier_trigger = yes }
+			limit = { court_grandeur_artifact_modifier_trigger = yes }
 			add_scaled_artifact_modifier_grandeur_small_effect = yes
 		}
 		add_2_scaled_artifact_modifier_majesty_effect = yes
@@ -4204,7 +4204,7 @@ create_artifact_book_effect = {
 				}
 				add_artifact_modifier = artifact_dynasty_opinion_2_modifier
 				if = {
-					limit = { court_artifact_modifier_trigger = yes artifact_not_luxury_contract_trigger = yes }
+					limit = { court_grandeur_artifact_modifier_trigger = yes artifact_not_luxury_contract_trigger = yes }
 					add_artifact_modifier = artifact_court_grandeur_baseline_add_1_modifier
 				}
 			}
@@ -4240,7 +4240,7 @@ create_artifact_book_effect = {
 				}
 				add_artifact_modifier = artifact_dynasty_opinion_2_modifier
 				if = {
-					limit = { court_artifact_modifier_trigger = yes artifact_not_luxury_contract_trigger = yes }
+					limit = { court_grandeur_artifact_modifier_trigger = yes artifact_not_luxury_contract_trigger = yes }
 					add_artifact_modifier = artifact_court_grandeur_baseline_add_1_modifier
 				}
 			}
@@ -4519,7 +4519,7 @@ create_artifact_book_effect = {
 				if = {
 					limit = {
 						artifact_type = book
-						court_artifact_modifier_trigger = yes
+						court_grandeur_artifact_modifier_trigger = yes
 						artifact_not_luxury_contract_trigger = yes
 					}
 					add_artifact_modifier = artifact_court_grandeur_baseline_add_1_modifier

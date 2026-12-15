@@ -13619,7 +13619,6 @@ ecclesiastical_de_jure_shifting_effect = {
 pam_cardinal_vacancy_on_death_effect = {
 	if = {
 		limit = {
-			has_pam_dlc_trigger = yes
 			OR = {
 				exists = clerical_elector_title
 				has_character_flag = cardinal_flag
@@ -13630,7 +13629,7 @@ pam_cardinal_vacancy_on_death_effect = {
 			}
 			faith = {
 				has_doctrine_parameter = has_clerical_electors
-				any_clerical_elector_title = { count < 10 }
+				any_clerical_elector_title = { count <= 10 }
 			}
 		}
 		if = {
@@ -13651,8 +13650,11 @@ pam_cardinal_vacancy_on_death_effect = {
 							is_alive = yes
 							is_adult = yes
 							is_incapable = no
-							NOT = { has_trait = excommunicated }
-							NOT = { exists = clerical_elector_title }
+							NOR = { 
+								has_trait = excommunicated
+								exists = clerical_elector_title
+								exists = var:is_considered_for_cardinal_appointment_var
+							}
 							this != scope:head_of_faith
 							pam_can_hold_cardinalate_trigger = yes
 							pam_pope_is_head_of_faith_or_rite_trigger = yes
@@ -13665,9 +13667,10 @@ pam_cardinal_vacancy_on_death_effect = {
 					check_range_bounds = no
 					holder = {
 						save_scope_as = cardinal_candidate
+						set_variable = is_considered_for_cardinal_appointment_var
 						trigger_event = {
 							id = pam_clergy_events.0040
-							days = 3
+							days = { 1 3 }
 						}
 					}
 				}

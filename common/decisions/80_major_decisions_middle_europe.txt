@@ -556,7 +556,12 @@ empower_sicilian_parliament_decision = {
 
 	is_shown = {
 		highest_held_title_tier >= 4 #Kings and Emperors only.
-		culture ?= { has_cultural_pillar = heritage_latin }
+		culture ?= {
+			OR = {
+				has_cultural_pillar = heritage_latin
+				any_parent_culture = { this = culture:sicilian }
+			}
+		}
 		capital_province ?= { geographical_region = custom_sicily }
 		NOT = {  #Can only do it once.
 			is_target_in_global_variable_list = {
