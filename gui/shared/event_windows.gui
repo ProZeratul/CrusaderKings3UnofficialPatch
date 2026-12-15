@@ -76,6 +76,41 @@ types Events
 		}
 	}
 
+	# Players' pick percentage for the option in the latest released version that has data, unless toggled off with
+	# button_event_option_pick_telemetry_toggle.
+	type text_event_option_pick_telemetry = text_single
+	{
+		name = "event_option_pick_telemetry"
+		visible = "[EventOption.HasPickTelemetry]"
+
+		# Deliberately unlocalized since this is debug functionality
+		raw_text = "#color:{[ToTextFormatColor( EventOption.GetPickTelemetryTint )]} [EventOption.GetPickTelemetryText]#!"
+		align = nobaseline
+		using = Font_Size_Tiny
+
+		raw_tooltip = "[EventOption.GetPickTelemetryTooltip]"
+	}
+
+	# Goes in the debug mode buttons. Hidden in live builds and for events without data.
+	type button_event_option_pick_telemetry_toggle = button_round
+	{
+		name = "toggle_event_option_pick_telemetry"
+		visible = "[EventWindowData.HasPickTelemetry]"
+		down = "[EventWindowData.ShowPickTelemetry]"
+		onclick = "[EventWindowData.TogglePickTelemetry]"
+
+		# Deliberately unlocalized since this is debug functionality
+		raw_tooltip = "Show how often players picked each option in released versions (global setting)"
+		using = tooltip_below
+
+		button_icon = {
+			alwaystransparent = yes
+			size = { 30 30 }
+			parentanchor = center
+			texture = "gfx/interface/icons/flat_icons/election_vote_strength.dds"
+		}
+	}
+
 	type button_eventoption = button_event_standard
 	{
 		name = "event_option_button"
@@ -1689,6 +1724,15 @@ types Events
 				}
 			}
 
+			# Mirrors the pick telemetry badge after the effects so the option text stays centred
+			text_event_option_pick_telemetry = {
+				name = "event_option_pick_telemetry_spacer"
+				margin = { 4 0 }
+				alpha = 0
+				alwaystransparent = yes
+				tooltip_visible = no
+			}
+
 			text_single = {
 				layoutpolicy_horizontal = expanding
 				margin = { 5 0 }
@@ -1784,6 +1828,10 @@ types Events
 						}
 					}
 				}
+			}
+
+			text_event_option_pick_telemetry = {
+				margin = { 4 0 }
 			}
 		}
 	}
@@ -2007,6 +2055,8 @@ template Event_Window_Debug_Info
 			fontsize = 24
 		}
 	}
+
+	button_event_option_pick_telemetry_toggle = {}
 
 	button_round = {
 		size = { 40 40 }

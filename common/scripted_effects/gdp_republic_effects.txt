@@ -478,6 +478,100 @@ gdp_trade_league_proclaim_commune_effect = {
 	}
 }
 
+# Actor scope; uses the scopes saved by break_trade_monopoly_interaction
+gdp_break_trade_monopoly_accepted_effect = {
+	if = {
+		limit = { scope:offer_gold ?= yes }
+		pay_short_term_gold = {
+			target = scope:recipient
+			gold = break_monopoly_gold_value
+		}
+	}
+	if = {
+		limit = { scope:forgive_loan ?= yes }
+		scope:recipient = {
+			ordered_owned_story = {
+				limit = {
+					story_type = story_cycle_loan
+					var:lender = scope:actor
+				}
+				order_by = var:years_since
+				forgive_loan_effect = yes
+			}
+		}
+	}
+	if = {
+		limit = {
+			scope:hook ?= yes
+			has_usable_hook = scope:recipient
+		}
+		use_hook = scope:recipient
+	}
+	if = {
+		limit = { scope:competitive_pressure_send_option ?= yes }
+		spend_merchant_competitive_pressure_break_monopoly_effect = yes
+	}
+}
+
+# Actor scope; uses the scopes saved by break_trade_monopoly_interaction
+gdp_break_trade_monopoly_attempted_effect = {
+	scope:break_monopoly_holder ?= {
+		add_opinion = {
+			target = scope:actor
+			modifier = gdp_broke_trade_monopoly_opinion
+		}
+		progress_towards_rival_effect = {
+			REASON = rival_trade_opportunity_friction
+			CHARACTER = scope:actor
+			OPINION = 0
+		}
+		if = {
+			limit = {
+				house_relation_is_valid_to_start_trigger = {
+					HOUSE = scope:actor.house
+					OTHER_HOUSE = house
+				}
+			}
+			house = {
+				change_house_relation_effect = {
+					HOUSE = scope:actor.house
+					VALUE = house_relation_damage_medium_value
+					REASON = break_trade_monopoly
+					CHAR = scope:actor
+					TARGET_CHAR = scope:break_monopoly_holder
+					TITLE = dummy_female
+				}
+			}
+			save_scope_value_as = {
+				name = break_monopoly_house_relation_damaged
+				value = yes
+			}
+		}
+	}
+}
+
+# Trade Monopoly scope
+gdp_break_trade_monopoly_destroy_tooltip_effect = {
+	if = {
+		limit = {
+			is_complete_monopoly = yes
+			monopoly_type = exploitative
+		}
+		custom_tooltip = break_trade_monopoly_destroy_complete_exploitative_monopoly_tt
+	}
+	else_if = {
+		limit = { is_complete_monopoly = yes }
+		custom_tooltip = break_trade_monopoly_destroy_complete_monopoly_tt
+	}
+	else_if = {
+		limit = { monopoly_type = exploitative }
+		custom_tooltip = break_trade_monopoly_destroy_category_exploitative_monopoly_tt
+	}
+	else = {
+		custom_tooltip = break_trade_monopoly_destroy_category_monopoly_tt
+	}
+}
+
 # Complete monopoly in $COUNTY$'s market for $LEAGUE_HEAD$'s league
 gdp_trade_league_enforce_monopoly_effect = {
 	$COUNTY$ = { save_scope_as = monopoly_county }
@@ -493,6 +587,12 @@ gdp_trade_league_enforce_monopoly_effect = {
 			trade_market = scope:trade_market
 			type = normal
 			is_complete = yes
+		}
+		scope:trade_market = {
+			random_trade_monopoly_for_market = {
+				limit = { is_complete_monopoly = yes }
+				trade_monopoly_set_recently_created_effect = yes
+			}
 		}
 		scope:monopoly_enforcer = {
 			save_scope_as = actor
@@ -1175,7 +1275,7 @@ gdp_restore_the_roman_republic_effect = {
 			limit = {
 				any_in_list = {
 					list = assembly_member_list
-					count > { value = republic_senate_size_2_value multiply = 1.5 }
+					count >= republic_senate_size_3_value
 				}
 			}
 			add_realm_law_skip_effects = republic_senate_size_3
@@ -1184,7 +1284,7 @@ gdp_restore_the_roman_republic_effect = {
 			limit = {
 				any_in_list = {
 					list = assembly_member_list
-					count > { value = republic_senate_size_1_value multiply = 1.5 }
+					count >= republic_senate_size_2_value
 				}
 			}
 			add_realm_law_skip_effects = republic_senate_size_2

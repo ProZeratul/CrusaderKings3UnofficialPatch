@@ -216,13 +216,6 @@ gdp_guelph_ghibelline.1000 = {
 	#Yes, I did good didn't I!
 	option = {
 		name = gdp_guelph_ghibelline.1000.a
-		scope:gg_leader = {
-			add_hook = {
-				target = root
-				type = loyalty_hook
-				years = 5
-			}
-		}
 		if = {
 			limit = { is_ai = yes }
 			add_opinion = {
@@ -241,6 +234,11 @@ gdp_guelph_ghibelline.1000 = {
 					modifier = appreciation_opinion
 					opinion = 30
 				}
+			}
+			add_hook = {
+				target = scope:gg_leader
+				type = loyalty_hook
+				years = 5
 			}
 		}
 		#And reset the counter
