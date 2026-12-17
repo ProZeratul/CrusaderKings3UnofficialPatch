@@ -1692,12 +1692,12 @@ favored_minister_court_position = {
 		add = scope:base_value
 		add = court_position_candidate_score_base_value
 		add = court_position_candidate_aptitude_value
-		if = { # To stop petitioned positions immediately being fired by the AI
-			limit = {
-				court_position_petition_ai_weight_trigger = { ROLE = favored_minister } #Unop: Was grand_preceptor
-			}
-			add = 1000
-		}
+		#if = { # To stop petitioned positions immediately being fired by the AI #Unop: Favored minister can't be granted by petition (not in court_position_generator_effect), and grand_preceptor was the wrong position
+		#	limit = {
+		#		court_position_petition_ai_weight_trigger = { ROLE = grand_preceptor }
+		#	}
+		#	add = 1000
+		#}
 	}
 }
 

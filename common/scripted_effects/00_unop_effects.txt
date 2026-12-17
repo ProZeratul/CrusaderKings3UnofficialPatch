@@ -392,3 +392,26 @@ unop_tournament_resort_contestants_effect = {
 		}
 	}
 }
+
+#Unop Store the kingdom of a Frankokratia kingdom memory (scope:swapped_kingdom) in scope:new_memory, since titles cannot be memory participants
+#The memory loc reads var:swapped_kingdom; the exists check is a script read, so error.log doesn't report the variable as set but never used
+unop_set_swapped_kingdom_memory_variable_effect = {
+	scope:new_memory ?= {
+		if = {
+			limit = { NOT = { exists = var:swapped_kingdom } }
+			set_variable = {
+				name = swapped_kingdom
+				value = scope:swapped_kingdom
+			}
+		}
+	}
+}
+
+#Unop ach_artifact_boost_host_reward_effect no longer sets ach_intent_artifact_boost_flag, to keep the artifact toasts, but vanilla antiquarian_apply_modifier_to_artifact_effect still checks it
+#Never runs: it only gives the engine a setter, so error.log doesn't report the flag as used but never set
+unop_declare_ach_intent_artifact_boost_flag_effect = {
+	if = {
+		limit = { always = no }
+		add_character_flag = ach_intent_artifact_boost_flag
+	}
+}
