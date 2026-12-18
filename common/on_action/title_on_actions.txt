@@ -1586,6 +1586,14 @@ on_title_gain = {
 				}
 				give_nickname = nick_lackland_ironic
 			}
+
+			#Unop A new Head of Faith mainlines their rite, as for king+ tier titles
+			if = {
+				limit = {
+					faith.religious_head_title ?= scope:title
+				}
+				pam_set_pope_rite_mainline_effect = yes
+			}
 		}
 		#####################
 		# KING+ TIER TITLES #
@@ -2358,10 +2366,11 @@ on_title_gain = {
 			if = {
 				# We require Christianity, because the trigger names Rome and a non-Christian would mainline their own rite
 				limit = {
-					religion = religion:christianity_religion
+					#religion = religion:christianity_religion #Unop Only the Rome branch needs Christianity, a new Head of Faith of any religion mainlines their rite
 					OR = {
 						faith.religious_head_title ?= scope:title
 						AND = {
+							religion = religion:christianity_religion #Unop
 							NOT = { exists = faith.religious_head_title }
 							scope:title = title:k_papal_state
 							faith.main_rite = scope:title.previous_holder.rite
