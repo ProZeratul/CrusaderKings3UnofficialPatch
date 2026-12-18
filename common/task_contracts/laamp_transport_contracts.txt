@@ -1848,6 +1848,9 @@ laamp_transport_animal = {
 			limit = { root.var:escorted_story = { story_type = story_cycle_pet_cat story_owner != root.task_contract_taker } }
 			root.task_contract_taker = { has_cat_trigger = no }
 		}
+		trigger_else = {
+			always = yes
+		}
 		valid_laamp_basic_trigger = {
 			EMPLOYER = root.task_contract_employer
 			LAAMP = root.task_contract_taker
@@ -1876,6 +1879,9 @@ laamp_transport_animal = {
 		trigger_else_if = {
 			limit = { var:escorted_story ?= { story_type = story_cycle_pet_cat story_owner != root.task_contract_target } }
 			var:task_contract_target ?= { has_cat_trigger = no }
+		}
+		trigger_else = {
+			always = yes
 		}
 		valid_laamp_basic_trigger = {
 			EMPLOYER = root.task_contract_employer
