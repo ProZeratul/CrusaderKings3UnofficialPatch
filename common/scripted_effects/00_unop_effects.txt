@@ -352,3 +352,43 @@ unop_restore_tenet_knowledge_effect = {
 		}
 	}
 }
+
+#Unop Re-sort tournament contestants and spectators on entering a contest phase, as vanilla does in the recital, board game and horse race on_enter_phase
+# Otherwise everyone who didn't qualify for an earlier contest stays a spectator, since tournament_add_as_spectator_effect adds them for all phases
+unop_tournament_resort_contestants_effect = {
+	scope:activity = {
+		every_guest_subset_current_phase = {
+			name = qualified
+			save_temporary_scope_as = unop_clear_qualified
+			scope:activity = {
+				remove_from_guest_subset = {
+					name = qualified
+					target = scope:unop_clear_qualified
+				}
+			}
+		}
+		every_guest_subset_current_phase = {
+			name = contestant
+			save_temporary_scope_as = unop_clear_contestant
+			scope:activity = {
+				remove_from_guest_subset = {
+					name = contestant
+					target = scope:unop_clear_contestant
+				}
+			}
+		}
+		every_guest_subset_current_phase = {
+			name = spectator
+			save_temporary_scope_as = unop_clear_spectator
+			scope:activity = {
+				remove_from_guest_subset = {
+					name = spectator
+					target = scope:unop_clear_spectator
+				}
+			}
+		}
+		every_attending_character = {
+			tournament_add_contestant_or_spectator_effect = yes
+		}
+	}
+}
