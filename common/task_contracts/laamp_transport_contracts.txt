@@ -1095,6 +1095,20 @@ laamp_transport_ward = {
 	valid_to_keep = {
 		root.var:task_contract_object ?= {
 			is_available_child = yes
+			#Unop Drop the untaken contract if the child got another guardianship or hostage arrangement, as on_create no longer reserves them
+			OR = {
+				num_of_relation_guardian = 0
+				any_relation = {
+					type = guardian
+					is_landed = no
+				}
+			}
+			is_hostage = no
+			NOR = {
+				exists = var:ward_travelling_to_guardian
+				exists = var:ward_waiting_for_guardian
+				exists = var:hostage_travelling_to_warden
+			}
 		}
 		valid_laamp_basic_trigger = {
 			EMPLOYER = root.task_contract_employer
@@ -1241,29 +1255,30 @@ laamp_transport_ward = {
 				name = task_contract_object
 				value = scope:task_contract_object
 			}
+			#Unop Set the ward/guardian variables in on_accepted instead, as nothing clears them for a contract that is never taken
 			#set the ward/guardian variables same as in education interactions
-			var:task_contract_object = {
-				set_variable = {
-					name = character_requested_as_educator
-					value = scope:task_contract.task_contract_target
-					years = 10
-				}
-				set_variable = {
-					name = character_making_education_request
-					value = scope:task_contract.task_contract_employer
-					years = 10
-				}
-				set_variable = {
-					name = ward_travelling_to_guardian
-					value = scope:task_contract.task_contract_target
-				}
-			}
-			var:task_contract_target = {
-				set_variable = {
-					name = guardian_waiting_for_ward
-					value = scope:task_contract.task_contract_target
-				}
-			}
+			#var:task_contract_object = {
+			#	set_variable = {
+			#		name = character_requested_as_educator
+			#		value = scope:task_contract.task_contract_target
+			#		years = 10
+			#	}
+			#	set_variable = {
+			#		name = character_making_education_request
+			#		value = scope:task_contract.task_contract_employer
+			#		years = 10
+			#	}
+			#	set_variable = {
+			#		name = ward_travelling_to_guardian
+			#		value = scope:task_contract.task_contract_target
+			#	}
+			#}
+			#var:task_contract_target = {
+			#	set_variable = {
+			#		name = guardian_waiting_for_ward
+			#		value = scope:task_contract.task_contract_target
+			#	}
+			#}
 			# Make our gold rewards static.
 			grab_gold_fuzz_number_effect = yes
 			set_variable = {
@@ -1276,6 +1291,31 @@ laamp_transport_ward = {
 	on_accepted = {
 		task_contract_taker = { play_sound_effect = "event:/DLC/EP3/SFX/UI/Contracts/ep3_ui_contracts_accept_contract" }
 		save_scope_as = task_contract
+		#Unop Set the ward/guardian variables here rather than in on_create, with the ward as guardian_waiting_for_ward and expiring as in education interactions
+		var:task_contract_object = {
+			set_variable = {
+				name = character_requested_as_educator
+				value = scope:task_contract.task_contract_target
+				years = 10
+			}
+			set_variable = {
+				name = character_making_education_request
+				value = scope:task_contract.task_contract_employer
+				years = 10
+			}
+			set_variable = {
+				name = ward_travelling_to_guardian
+				value = scope:task_contract.task_contract_target
+				years = 2
+			}
+		}
+		var:task_contract_target = {
+			set_variable = {
+				name = guardian_waiting_for_ward
+				value = scope:task_contract.var:task_contract_object
+				years = 2
+			}
+		}
 		task_contract_taker = {
 			trigger_event = ep3_contract_event.0001
 		}
