@@ -10293,6 +10293,7 @@ merchant_trade_hook_interaction = {
 				}
 				save_temporary_scope_as = holder_check
 			}
+			scope:recipient.capital_province.county ?= { holder = scope:holder_check } #Unop Require the recipient to hold the county where the privileges apply, as for Make a Request
 		}
 	}
 
