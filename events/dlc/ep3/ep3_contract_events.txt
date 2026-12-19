@@ -2808,6 +2808,20 @@ ep3_contract_event.0011 = {
 							var:task_contract_object = {
 								remove_character_flag = blocked_from_leaving
 								return_to_court = yes
+								#Unop Remove the ward/guardian variables, as on_invalidated does
+								remove_variable = character_requested_as_educator
+								remove_variable = character_making_education_request
+								remove_variable = ward_travelling_to_guardian
+							}
+						}
+						if = { #Unop Remove the ward/guardian variables, as on_invalidated does
+							limit = {
+								var:task_contract_target ?= {
+									is_alive = yes
+								}
+							}
+							var:task_contract_target = {
+								remove_variable = guardian_waiting_for_ward
 							}
 						}
 						complete_task_contract = failure_standard
