@@ -2651,6 +2651,23 @@ ep3_contract_event.0011 = {
 					}
 				}
 				scope:task_contract_object = {
+					if = { #Unop Remove the ward's old (unlanded) guardian first, as in the immediate, so that on_ward_arrive_at_guardian doesn't take its invalidation branch
+						limit = {
+							any_relation = {
+								type = guardian
+							}
+						}
+						random_relation = {
+							type = guardian
+							save_scope_as = old_guardian
+						}
+						remove_guardian_effect = {
+							GUARDIAN = scope:old_guardian
+							WARD = scope:task_contract_object
+							RETURN_WARD = no
+							HIDE_OPINION = no
+						}
+					}
 					remove_character_flag = blocked_from_leaving
 					visit_court_of = scope:task_contract.var:task_contract_target
 					#set_relation_guardian = scope:task_contract.var:task_contract_target #Unop on_ward_arrive_at_guardian sets the relation, and setting it here makes it always take its invalidation branch
