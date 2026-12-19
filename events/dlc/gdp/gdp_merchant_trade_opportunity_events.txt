@@ -3382,6 +3382,7 @@ gdp_merchant_trade_opportunity.1001 = {
 	}
 
 	trigger = {
+		scope:scheme.scheme_owner ?= root #Unop Don't fire for an ended trade opportunity
 		scope:local_ruler ?= {
 			is_available_quick = {
 				ai = yes
@@ -3695,6 +3696,7 @@ gdp_merchant_trade_opportunity.1011 = {
 	}
 
 	trigger = {
+		scope:scheme.scheme_owner ?= root #Unop Don't fire for an ended trade opportunity
 		scope:local_ruler ?= {
 			is_available_quick = {
 				ai = yes
@@ -4020,6 +4022,7 @@ gdp_merchant_trade_opportunity.1021 = {
 	}
 
 	trigger = {
+		scope:scheme.scheme_owner ?= root #Unop Don't fire for an ended trade opportunity
 		scope:task_contract ?= {
 			NOT = { has_variable = had_event_gdp_merchant_trade_opportunity_1021 }
 		}
@@ -4432,6 +4435,7 @@ gdp_merchant_trade_opportunity.1031 = {
 	override_background = { reference = study }
 
 	trigger = {
+		scope:scheme.scheme_owner ?= root #Unop Don't fire for an ended trade opportunity
 		house = {
 			OR = {
 				has_house_unity_stage = opportunistic_cs
@@ -4603,6 +4607,7 @@ gdp_merchant_trade_opportunity.1041 = {
 	}
 
 	trigger = {
+		scope:scheme.scheme_owner ?= root #Unop Don't fire for an ended trade opportunity
 		house = {
 			OR = {
 				has_house_unity_stage = grasping_cs
@@ -4796,6 +4801,7 @@ gdp_merchant_trade_opportunity.1051 = {
 	}
 
 	trigger = {
+		scope:scheme.scheme_owner ?= root #Unop Don't fire for an ended trade opportunity
 		scope:scheme.scheme_target_title.holder ?= {
 			is_ai = yes
 			government_has_flag = government_is_merchant
@@ -5033,6 +5039,7 @@ gdp_merchant_trade_opportunity.1061 = {
 	}
 
 	trigger = {
+		scope:scheme.scheme_owner ?= root #Unop Don't fire for an ended trade opportunity
 		scope:scheme = { scheme_agent_charges > 1 }
 		scope:task_contract ?= {
 			NOT = { has_variable = had_event_gdp_merchant_trade_opportunity_1061 }
@@ -5133,6 +5140,7 @@ gdp_merchant_trade_opportunity.1071 = {
 	override_background = { reference = study }
 
 	trigger = {
+		scope:scheme.scheme_owner ?= root #Unop Don't fire for an ended trade opportunity
 		any_trade_route = {
 			any_trade_market_on_route = { this = scope:local_market }
 		}
@@ -5223,6 +5231,7 @@ gdp_merchant_trade_opportunity.1081 = {
 	}
 
 	trigger = {
+		scope:scheme.scheme_owner ?= root #Unop Don't fire for an ended trade opportunity
 		scope:associate ?= {
 			is_available_quick = {
 				alive = yes
@@ -5407,6 +5416,7 @@ gdp_merchant_trade_opportunity.1091 = {
 	}
 
 	trigger = {
+		scope:scheme.scheme_owner ?= root #Unop Don't fire for an ended trade opportunity
 		scope:associate ?= { stewardship <= medium_skill_rating }
 		scope:scheme = {
 			scheme_agent_charges > 0
@@ -5670,6 +5680,7 @@ gdp_merchant_trade_opportunity.1101 = {
 	}
 
 	trigger = {
+		scope:scheme.scheme_owner ?= root #Unop Don't fire for an ended trade opportunity
 		scope:task_contract ?= {
 			NOT = { has_variable = had_event_gdp_merchant_trade_opportunity_1101 }
 		}
