@@ -4779,7 +4779,7 @@ tribute_mission.9800 = {
 		if = {
 			limit = { has_variable = offered_herd_value }
 			domicile ?= {
-				change_herd = { add = var:offered_herd_value }
+				change_herd = { add = root.var:offered_herd_value } #Unop The variable is on the character
 			}
 		}
 	}
