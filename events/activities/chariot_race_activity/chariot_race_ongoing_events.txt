@@ -2525,7 +2525,7 @@ chariot_race.4020 = {
 			move_domicile = root.capital_province
 		}
 		scope:notable = {
-			set_location = scope:host.capital_province
+			set_location = scope:activity.activity_location #Unop The host may have no capital anymore
 		}
 		stress_and_fulfillment_impact = {
 			gregarious = miniscule_stress_impact_loss
@@ -2803,12 +2803,12 @@ chariot_race.4030 = {
 		hidden_effect_new_object = {
 			#Make a prostitute
 			create_character = {
-				location = scope:host.capital_province
+				location = scope:activity.activity_location #Unop The host may have no capital anymore
 				template = ep3_prostitute_character
 				gender_female_chance = root_attraction_based_female_chance
-				faith = scope:host.capital_county.faith
-				rite = scope:host.capital_county.rite
-				culture = scope:host.capital_county.culture
+				faith = scope:activity.activity_location.county.faith
+				rite = scope:activity.activity_location.county.rite
+				culture = scope:activity.activity_location.county.culture
 				save_scope_as = prostitute
 			}
 			scope:prostitute = {
@@ -4058,12 +4058,12 @@ chariot_race.4040 = {
 		}
 		#create a peasant
 		create_character = {
-			location = scope:host.capital_province
+			location = scope:activity.activity_location #Unop The host may have no capital anymore
 			template = ep3_common_fan_character
 			gender_female_chance = root_faith_dominant_gender_adjusted_female_chance
-			faith = scope:host.capital_county.faith
-			rite = scope:host.capital_county.rite
-			culture = scope:host.capital_county.culture
+			faith = scope:activity.activity_location.county.faith
+			rite = scope:activity.activity_location.county.rite
+			culture = scope:activity.activity_location.county.culture
 			save_scope_as = common_fan
 		}
 	}
