@@ -2415,7 +2415,7 @@ ep3_contract_event.0011 = {
 							}
 							remove_character_flag = blocked_from_leaving
 							visit_court_of = scope:task_contract_target
-							set_relation_guardian = scope:task_contract_target
+							#set_relation_guardian = scope:task_contract_target #Unop on_ward_arrive_at_guardian sets the relation, and setting it here makes it always take its invalidation branch
 							save_scope_as = ward
 							scope:task_contract_target = {
 								save_scope_as = guardian
@@ -2653,7 +2653,7 @@ ep3_contract_event.0011 = {
 				scope:task_contract_object = {
 					remove_character_flag = blocked_from_leaving
 					visit_court_of = scope:task_contract.var:task_contract_target
-					set_relation_guardian = scope:task_contract.var:task_contract_target
+					#set_relation_guardian = scope:task_contract.var:task_contract_target #Unop on_ward_arrive_at_guardian sets the relation, and setting it here makes it always take its invalidation branch
 					save_scope_as = ward
 					scope:task_contract.var:task_contract_target = {
 						save_scope_as = guardian
