@@ -672,9 +672,13 @@ ep1_flavor.0011 = {
 		has_dlc_feature = royal_court
 		is_available_at_peace_adult = yes
 		# Any two valid foreign chancellors are available.
-		any_kingdom = {
+		any_ruler = { #Unop Count holders, not kingdoms, since a holder of two valid kingdoms has only one chancellor
 			count >= 2
-			ep1_flavour_0011_valid_diplomats_trigger = yes
+			highest_held_title_tier >= tier_kingdom
+			any_held_title = {
+				tier = tier_kingdom
+				ep1_flavour_0011_valid_diplomats_trigger = yes
+			}
 		}
 	}
 

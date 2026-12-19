@@ -10190,7 +10190,7 @@ merchant_trade_hook_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
-		scope:actor = { has_hook = scope:recipient }
+		scope:actor = { has_usable_hook = scope:recipient } #Unop Use has_usable_hook, as on_accept uses the hook
 		scope:recipient = {
 			is_available_quick = {
 				adult = yes
