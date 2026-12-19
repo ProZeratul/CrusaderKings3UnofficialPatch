@@ -2663,6 +2663,7 @@ festival.100 = {
 					is_ai = yes
 					house.house_head = this
 					NOT = { root.intent_target ?= this }
+					NOT = { house.house_confederation ?= root.intent_target.confederation } #Unop Not from the intent target's bloc either, as the immediate needs
 				}		
 			}
 			trigger_else = {
@@ -3191,6 +3192,7 @@ festival.102 = {
 					NOR = {
 						house.house_confederation ?= root.house.house_confederation
 						root.intent_target ?= this
+						house.house_confederation ?= root.intent_target.confederation #Unop Not from the intent target's bloc either, as the immediate needs
 					}
 					is_ai = yes
 					house.house_head = this
@@ -3525,6 +3527,7 @@ festival.103 = {
 					is_ai = yes
 					house.house_head = this
 					NOT = { root.intent_target ?= this }
+					NOT = { house.house_confederation ?= root.intent_target.confederation } #Unop Not from the intent target's bloc either, as the immediate needs
 				}		
 			}
 			trigger_else = {
@@ -3823,6 +3826,7 @@ festival.104 = {
 					is_ai = yes
 					house.house_head = this
 					NOT = { root.intent_target ?= this }
+					NOT = { house.house_confederation ?= root.intent_target.confederation } #Unop Not from the intent target's bloc either, as the immediate needs
 					count >= 3
 				}		
 			}
@@ -3921,6 +3925,20 @@ festival.104 = {
 						}
 						is_ai = yes
 						house.house_head = this
+						save_temporary_scope_as = target_one_check #Unop Only pick a first character with enough partners, like the trigger
+						scope:activity = {
+							any_attending_character = {
+								NOR = {
+									house.house_confederation ?= root.house.house_confederation
+									house.house_confederation ?= scope:target_one_check.confederation
+									this = root
+									this = scope:target_one_check
+								}
+								is_ai = yes
+								house.house_head = this
+								count >= 3
+							}
+						}
 					}
 					save_scope_as = target_character
 				}
@@ -4236,6 +4254,7 @@ festival.105 = {
 					is_ai = yes
 					house.house_head = this
 					NOT = { root.intent_target ?= this }
+					NOT = { house.house_confederation ?= root.intent_target.confederation } #Unop Not from the intent target's bloc either, as the immediate needs
 					count >= 2
 				}		
 			}
@@ -4319,6 +4338,20 @@ festival.105 = {
 						}
 						is_ai = yes
 						house.house_head = this
+						save_temporary_scope_as = target_one_check #Unop Only pick a first character with enough partners, like the trigger
+						scope:activity = {
+							any_attending_character = {
+								NOR = {
+									house.house_confederation ?= root.house.house_confederation
+									house.house_confederation ?= scope:target_one_check.confederation
+									this = root
+									this = scope:target_one_check
+								}
+								is_ai = yes
+								house.house_head = this
+								count >= 2
+							}
+						}
 					}
 					save_scope_as = target_character
 				}
@@ -4630,6 +4663,7 @@ festival.106 = {
 					is_ai = yes
 					house.house_head = this
 					NOT = { root.intent_target ?= this }
+					NOT = { house.house_confederation ?= root.intent_target.confederation } #Unop Not from the intent target's bloc either, as the immediate needs
 				}		
 			}
 			trigger_else = {
@@ -4959,6 +4993,7 @@ festival.107 = {
 						this = root
 						house.house_confederation ?= root.house.house_confederation
 						root.intent_target ?= this
+						house.house_confederation ?= root.intent_target.confederation #Unop Not from the intent target's bloc either, as the immediate needs
 					}
 					is_ai = yes
 					house.house_head = this
@@ -5060,6 +5095,26 @@ festival.107 = {
 						is_ai = yes
 						house.house_head = this
 						might_cheat_on_every_partner_trigger = yes
+						save_temporary_scope_as = target_one_check #Unop Only pick a first character with a fitting courtier, like the trigger
+						scope:activity = {
+							any_attending_character = {
+								NOR = {
+									this = root
+									house.house_confederation ?= root.house.house_confederation
+								}
+								is_ruler = yes
+								is_ai = yes
+								house.house_head = this
+								any_courtier = {
+									is_physically_able_ai_adult = yes
+									age < define:NCharacter|FEMALE_ATTRACTION_CUTOFF_AGE
+									is_male = yes
+									is_attracted_to_gender_of = scope:target_one_check
+									might_cheat_on_every_partner_trigger = yes
+									has_lustful_adjacent_trait_trigger = yes
+								}
+							}
+						}
 					}
 					save_scope_as = target_character
 				}
@@ -5600,6 +5655,7 @@ festival.109 = {
 				any_attending_character = {
 					NOR = {
 						root.intent_target ?= this
+						house.house_confederation ?= root.intent_target.confederation #Unop Not from the intent target's bloc either, as the immediate needs
 						house.house_confederation ?= root.house.house_confederation
 						has_any_good_relationship_with_character_trigger = { CHARACTER = scope:target_one_check }
 						this = scope:target_one_check
@@ -5685,6 +5741,22 @@ festival.109 = {
 						is_ai = yes
 						house.house_head = this
 						ai_compassion < low_positive_ai_value
+						save_temporary_scope_as = target_one_check #Unop Only pick a first character with a fitting partner, like the trigger
+						scope:activity = {
+							any_attending_character = {
+								NOR = {
+									house.house_confederation ?= root.house.house_confederation
+									house.house_confederation ?= scope:target_one_check.confederation
+									this = root
+									has_any_good_relationship_with_character_trigger = { CHARACTER = scope:target_one_check }
+									this = scope:target_one_check
+								}
+								is_ai = yes
+								house.house_head = this
+								diplomacy <= low_skill_rating
+								ai_boldness < low_positive_ai_value
+							}
+						}
 					}
 					save_scope_as = target_character
 				}
