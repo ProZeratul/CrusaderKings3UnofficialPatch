@@ -2664,6 +2664,7 @@ festival.100 = {
 					house.house_head = this
 					NOT = { root.intent_target ?= this }
 					NOT = { house.house_confederation ?= root.intent_target.confederation } #Unop Not from the intent target's bloc either, as the immediate needs
+					this != root #Unop Not root, as the immediate needs
 				}		
 			}
 			trigger_else = {
@@ -2673,6 +2674,7 @@ festival.100 = {
 					}
 					is_ai = yes
 					house.house_head = this
+					this != root #Unop Not root, as the immediate needs
 					save_temporary_scope_as = target_one_check
 				}
 				any_attending_character = {
@@ -2680,6 +2682,7 @@ festival.100 = {
 						house.house_confederation ?= root.house.house_confederation
 						house.house_confederation ?= scope:target_one_check.confederation #Unop Need a different bloc than the first character's, not the same one
 						this = scope:target_one_check #Unop Not the first character again
+						this = root #Unop Not root either, as the immediate needs
 					}
 					is_ai = yes
 					house.house_head = this
@@ -3001,6 +3004,7 @@ festival.101 = {
 					}
 					is_ai = yes
 					house.house_head = this
+					this != root #Unop Not root, as the immediate needs
 				}
 			}
 		}
@@ -3193,6 +3197,7 @@ festival.102 = {
 						house.house_confederation ?= root.house.house_confederation
 						root.intent_target ?= this
 						house.house_confederation ?= root.intent_target.confederation #Unop Not from the intent target's bloc either, as the immediate needs
+						this = root #Unop Not root either, as the immediate needs
 					}
 					is_ai = yes
 					house.house_head = this
@@ -3205,6 +3210,7 @@ festival.102 = {
 					}
 					is_ai = yes
 					house.house_head = this
+					this != root #Unop Not root, as the immediate needs
 					save_temporary_scope_as = target_one_check
 				}
 				any_attending_character = {
@@ -3212,6 +3218,7 @@ festival.102 = {
 						house.house_confederation ?= root.house.house_confederation
 						house.house_confederation ?= scope:target_one_check.confederation #Unop Need a different bloc than the first character's, not the same one
 						this = scope:target_one_check #Unop Not the first character again
+						this = root #Unop Not root either, as the immediate needs
 					}
 					is_ai = yes
 					house.house_head = this
@@ -3528,6 +3535,7 @@ festival.103 = {
 					house.house_head = this
 					NOT = { root.intent_target ?= this }
 					NOT = { house.house_confederation ?= root.intent_target.confederation } #Unop Not from the intent target's bloc either, as the immediate needs
+					this != root #Unop Not root, as the immediate needs
 				}		
 			}
 			trigger_else = {
@@ -3537,6 +3545,7 @@ festival.103 = {
 					}
 					is_ai = yes
 					house.house_head = this
+					this != root #Unop Not root, as the immediate needs
 					save_temporary_scope_as = target_one_check
 				}
 				any_attending_character = {
@@ -3544,6 +3553,7 @@ festival.103 = {
 						house.house_confederation ?= root.house.house_confederation
 						house.house_confederation ?= scope:target_one_check.confederation #Unop Need a different bloc than the first character's, not the same one
 						this = scope:target_one_check #Unop Not the first character again
+						this = root #Unop Not root either, as the immediate needs
 					}
 					is_ai = yes
 					house.house_head = this
@@ -3827,6 +3837,7 @@ festival.104 = {
 					house.house_head = this
 					NOT = { root.intent_target ?= this }
 					NOT = { house.house_confederation ?= root.intent_target.confederation } #Unop Not from the intent target's bloc either, as the immediate needs
+					this != root #Unop Not root, as the immediate needs
 					count >= 3
 				}		
 			}
@@ -3837,6 +3848,7 @@ festival.104 = {
 					}
 					is_ai = yes
 					house.house_head = this
+					this != root #Unop Not root, as the immediate needs
 					save_temporary_scope_as = target_one_check
 				}
 				any_attending_character = {
@@ -3844,6 +3856,7 @@ festival.104 = {
 						house.house_confederation ?= root.house.house_confederation
 						house.house_confederation ?= scope:target_one_check.confederation #Unop Need a different bloc than the first character's, not the same one
 						this = scope:target_one_check #Unop Not the first character again
+						this = root #Unop Not root either, as the immediate needs
 					}
 					is_ai = yes
 					house.house_head = this
@@ -4255,6 +4268,7 @@ festival.105 = {
 					house.house_head = this
 					NOT = { root.intent_target ?= this }
 					NOT = { house.house_confederation ?= root.intent_target.confederation } #Unop Not from the intent target's bloc either, as the immediate needs
+					this != root #Unop Not root, as the immediate needs
 					count >= 2
 				}		
 			}
@@ -4265,6 +4279,7 @@ festival.105 = {
 					}
 					is_ai = yes
 					house.house_head = this
+					this != root #Unop Not root, as the immediate needs
 					save_temporary_scope_as = target_one_check
 				}
 				any_attending_character = {
@@ -4272,6 +4287,7 @@ festival.105 = {
 						house.house_confederation ?= root.house.house_confederation
 						house.house_confederation ?= scope:target_one_check.confederation #Unop Need a different bloc than the first character's, not the same one
 						this = scope:target_one_check #Unop Not the first character again
+						this = root #Unop Not root either, as the immediate needs
 					}
 					is_ai = yes
 					house.house_head = this
@@ -4664,6 +4680,7 @@ festival.106 = {
 					house.house_head = this
 					NOT = { root.intent_target ?= this }
 					NOT = { house.house_confederation ?= root.intent_target.confederation } #Unop Not from the intent target's bloc either, as the immediate needs
+					this != root #Unop Not root, as the immediate needs
 				}		
 			}
 			trigger_else = {
@@ -4673,6 +4690,7 @@ festival.106 = {
 					}
 					is_ai = yes
 					house.house_head = this
+					this != root #Unop Not root, as the immediate needs
 					save_temporary_scope_as = target_one_check
 				}
 				any_attending_character = {
@@ -4680,6 +4698,7 @@ festival.106 = {
 						house.house_confederation ?= root.house.house_confederation
 						house.house_confederation ?= scope:target_one_check.confederation #Unop Need a different bloc than the first character's, not the same one
 						this = scope:target_one_check #Unop Not the first character again
+						this = root #Unop Not root either, as the immediate needs
 					}
 					is_ai = yes
 					house.house_head = this
@@ -5006,6 +5025,7 @@ festival.107 = {
 					}
 					is_ai = yes
 					house.house_head = this
+					this != root #Unop Not root, as the immediate needs
 					might_cheat_on_every_partner_trigger = yes
 					save_temporary_scope_as = target_one_check
 				}
@@ -5014,6 +5034,7 @@ festival.107 = {
 						house.house_confederation ?= root.house.house_confederation
 						house.house_confederation ?= scope:target_one_check.confederation #Unop Need a different bloc than the first character's, not the same one
 						this = scope:target_one_check #Unop Not the first character again
+						this = root #Unop Not root either, as the immediate needs
 					}
 					is_ai = yes
 					house.house_head = this
@@ -5659,6 +5680,7 @@ festival.109 = {
 						house.house_confederation ?= root.house.house_confederation
 						has_any_good_relationship_with_character_trigger = { CHARACTER = scope:target_one_check }
 						this = scope:target_one_check
+						this = root #Unop Not root either, as the immediate needs
 					}
 					is_ai = yes
 					house.house_head = this
@@ -5673,6 +5695,7 @@ festival.109 = {
 					}
 					is_ai = yes
 					house.house_head = this
+					this != root #Unop Not root, as the immediate needs
 					ai_compassion < low_positive_ai_value
 					save_temporary_scope_as = target_one_check
 				}
@@ -5682,6 +5705,7 @@ festival.109 = {
 						house.house_confederation ?= scope:target_one_check.confederation #Unop Need a different bloc than the first character's, not the same one
 						has_any_good_relationship_with_character_trigger = { CHARACTER = scope:target_one_check }
 						this = scope:target_one_check
+						this = root #Unop Not root either, as the immediate needs
 					}
 					is_ai = yes
 					house.house_head = this
