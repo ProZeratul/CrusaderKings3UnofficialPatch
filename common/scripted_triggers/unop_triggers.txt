@@ -56,3 +56,19 @@ unop_should_become_steppe_admin_trigger = {
 		geographical_region = world_steppe
 	}
 }
+
+# Hostage scope: a hostage of $WARDEN$ whose home court fights $WARDEN$ in $WAR$, and whom $WARDEN$ hasn't spared before.
+# Taken from bp2_new_war_joiner_save_hostages_effect, so that the BP2 war hostage events fire only when their effects find a hostage
+unop_bp2_war_hostage_to_decide_trigger = {
+	home_court ?= {
+		is_at_war_with = $WARDEN$
+		save_temporary_scope_as = unop_hostage_home_court
+	}
+	NOT = {
+		has_opinion_modifier = {
+			target = $WARDEN$
+			modifier = spared_me_opinion
+		}
+	}
+	$WAR$ = { is_participant = scope:unop_hostage_home_court }
+}
