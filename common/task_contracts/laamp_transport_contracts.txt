@@ -1095,6 +1095,20 @@ laamp_transport_ward = {
 	valid_to_keep = {
 		root.var:task_contract_object ?= {
 			is_available_child = yes
+			#Unop Drop the untaken contract if the child got another guardianship or hostage arrangement, as on_create no longer reserves them
+			OR = {
+				num_of_relation_guardian = 0
+				any_relation = {
+					type = guardian
+					is_landed = no
+				}
+			}
+			is_hostage = no
+			NOR = {
+				exists = var:ward_travelling_to_guardian
+				exists = var:ward_waiting_for_guardian
+				exists = var:hostage_travelling_to_warden
+			}
 		}
 		valid_laamp_basic_trigger = {
 			EMPLOYER = root.task_contract_employer
