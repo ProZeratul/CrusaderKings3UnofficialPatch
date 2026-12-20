@@ -21,8 +21,8 @@ scripted_effect influence_house_ambition_trait_bonus_effect = {
 	if = {
 		limit = { 
 			OR = { 
-				has_trait = possessed_1
-				has_trait = lunatic_1
+				has_trait = possessed #Unop: Include genetic variant
+				has_trait = lunatic #Unop: Include genetic variant
 			} 
 		}
 		scope:scheme = {
@@ -35,7 +35,7 @@ scripted_effect influence_house_ambition_trait_bonus_effect = {
 	}
 	## Character is depressed
 	if = {
-		limit = { has_trait = depressed_1 }
+		limit = { has_trait = depressed } #Unop: Include genetic variant
 		scope:scheme = {
 			add_scheme_modifier = { type = gdp_fatalistic_arguments_modifier }
 		}
