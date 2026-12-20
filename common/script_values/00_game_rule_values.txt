@@ -89,7 +89,7 @@ harm_game_rule_likelihood_value = {
 		### First, we check number.
 		#### We don't tolerate excess.
 		if = {
-			limit = { num_of_good_genetic_traits >= 2 }
+			limit = { num_of_good_genetic_traits = 2 } #Unop Was >= 2, which made the >= 3 branch below unreachable
 			add = harm_game_rule_likelihood_minor_increase_value
 		}
 		#### Let alone impractical excess.
