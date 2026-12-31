@@ -3695,7 +3695,8 @@ hook_for_vote_interaction_ai_modifier = {
 	}
 	modifier = { #Raw Opinion bonus (positive)
 		scope:actor = {
-			has_relation_rival = scope:target #Completely removed for rivals.
+			#Unop: NOT was missing so it's evaluiated only for rivals with positive opinion, despite comment stating otherwise
+			NOT = { has_relation_rival = scope:target } #Completely removed for rivals.
 		}
 		scope:actor = {
 			opinion = {
