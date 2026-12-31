@@ -3682,7 +3682,7 @@ hook_for_vote_interaction_ai_modifier = {
 			}
 			if = { #Even less so if rival.
 				limit = {
-					has_relation_rival = scope:candidate
+					scope:actor = { has_relation_rival = scope:candidate } #Unop: added scope:actor, similar to all other opinion-based bonuses
 				}
 				subtract = 50 #-150 total
 			}
@@ -3742,9 +3742,11 @@ hook_for_vote_interaction_ai_modifier = {
 			}
 			if = { #Even more so if friend/lover.
 				limit = {
-					OR = {
-						has_relation_friend = scope:candidate
-						has_relation_lover = scope:candidate
+					scope:actor = { #Unop: added scope:actor, similar to all other opinion-based bonuses
+						OR = {
+							has_relation_friend = scope:candidate
+							has_relation_lover = scope:candidate
+						}
 					}
 				}
 				add = 30 #100 total
