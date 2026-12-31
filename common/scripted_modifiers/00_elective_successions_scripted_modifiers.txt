@@ -894,6 +894,7 @@ elector_voting_pattern_prestige_piety_feudal_elective_modifier = {
 	modifier = { #More extreme for Princely Elective
 		desc = tooltip_feudal_elector_vote_piety_negative
 		scope:title = { has_title_law = princely_elective_succession_law }
+		add = -20	#Unop: "add" was completely missing. Mimicking x2 difference in latter modifiers
 		this != scope:candidate
 		ai_zeal > -30
 		scope:candidate = { piety_level < 1 }
