@@ -4729,8 +4729,14 @@ pam_mass_rite_conversion = {
 
 	can_start_planning = {
 		#there can only be one Mass Conversion per character
-		NOT = {
-			is_planning_great_project = pam_mass_rite_conversion
+		NOT = { #Unop Check the founder: is_planning_great_project only checks the owner, i.e. the top liege
+			custom_tooltip = {
+				text = only_single_great_project_type_allowed
+				any_great_project = {
+					great_project_type = pam_mass_rite_conversion
+					great_project_founder = root
+				}
+			}
 		}
 		faith = top_liege.faith
 		rite = { #Unop Check also before planning, not only in is_valid

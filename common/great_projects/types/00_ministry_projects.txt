@@ -1088,7 +1088,15 @@ minister_project_culture = {
 					situation_current_phase = situation_dynastic_cycle_phase_stability_advancement
 				}
 			}
-			NOT = { is_planning_great_project = minister_project_culture }
+			NOT = { #Unop Check the founder: is_planning_great_project only checks the owner, i.e. the top liege
+				custom_tooltip = {
+					text = only_single_great_project_type_allowed
+					any_great_project = {
+						great_project_type = minister_project_culture
+						great_project_founder = root
+					}
+				}
+			}
 		}
 		trigger_else = { # Otherwise, only a single project at a time
 			NOR = {
@@ -2227,7 +2235,15 @@ minister_project_establish_control = {
 					}
 				}
 			}
-			NOT = { is_planning_great_project = minister_project_establish_control }
+			NOT = { #Unop Check the founder: is_planning_great_project only checks the owner, i.e. the top liege
+				custom_tooltip = {
+					text = only_single_great_project_type_allowed
+					any_great_project = {
+						great_project_type = minister_project_establish_control
+						great_project_founder = root
+					}
+				}
+			}
 		}
 		trigger_else = { # Otherwise, only a single project at a time
 			NOR = {
@@ -2969,7 +2985,15 @@ minister_project_train_troops = {
 					}
 				}
 			}
-			NOT = { is_planning_great_project = minister_project_train_troops }
+			NOT = { #Unop Check the founder: is_planning_great_project only checks the owner, i.e. the top liege
+				custom_tooltip = {
+					text = only_single_great_project_type_allowed
+					any_great_project = {
+						great_project_type = minister_project_train_troops
+						great_project_founder = root
+					}
+				}
+			}
 		}
 		trigger_else = { # Otherwise, only a single project at a time
 			NOR = {
@@ -4065,7 +4089,15 @@ minister_project_conduct_census = {
 					}
 				}
 			}
-			NOT = { is_planning_great_project = minister_project_conduct_census }
+			NOT = { #Unop Check the founder: is_planning_great_project only checks the owner, i.e. the top liege
+				custom_tooltip = {
+					text = only_single_great_project_type_allowed
+					any_great_project = {
+						great_project_type = minister_project_conduct_census
+						great_project_founder = root
+					}
+				}
+			}
 		}
 		trigger_else = { # Otherwise, only a single project at a time
 			NOR = {
@@ -4925,7 +4957,15 @@ minister_compel_religious_uniformity = {
 					situation_current_phase = situation_dynastic_cycle_phase_stability_advancement
 				}
 			}
-			NOT = { is_planning_great_project = minister_compel_religious_uniformity }
+			NOT = { #Unop Check the founder: is_planning_great_project only checks the owner, i.e. the top liege
+				custom_tooltip = {
+					text = only_single_great_project_type_allowed
+					any_great_project = {
+						great_project_type = minister_compel_religious_uniformity
+						great_project_founder = root
+					}
+				}
+			}
 		}
 		trigger_else = { # Otherwise, only a single project at a time
 			NOR = {
