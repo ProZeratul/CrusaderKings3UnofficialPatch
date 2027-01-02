@@ -63,6 +63,15 @@ unop_is_old_governor_title_trigger = {
 	var:unop_old_governor_heir ?= {
 		is_alive = yes
 		this != root
+		OR = {
+			this = root.top_liege # Can be the fallback heir
+			NOT = { # Appointed to another title of the new one's tier in the meantime, so the heir is out of date
+				any_held_title = {
+					tier >= root.highest_held_title_tier
+					recent_history = { days = 2 }
+				}
+			}
+		}
 	}
 }
 
