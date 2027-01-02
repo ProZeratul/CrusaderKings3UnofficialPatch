@@ -56,31 +56,33 @@ harm_game_rule_likelihood_value = {
 		## Highly skilled.
 		if = {
 			limit = {
-				calc_true_if = {
-					amount >= 4
-					diplomacy >= random_harm_spiteful_diverse_skilled_value
-					martial >= random_harm_spiteful_diverse_skilled_value
-					stewardship >= random_harm_spiteful_diverse_skilled_value
-					intrigue >= random_harm_spiteful_diverse_skilled_value
-					learning >= random_harm_spiteful_diverse_skilled_value
-					prowess >= random_harm_spiteful_diverse_skilled_value
-				}
-				calc_true_if = {
-					amount >= 2
-					diplomacy >= random_harm_spiteful_multi_skilled_value
-					martial >= random_harm_spiteful_multi_skilled_value
-					stewardship >= random_harm_spiteful_multi_skilled_value
-					intrigue >= random_harm_spiteful_multi_skilled_value
-					learning >= random_harm_spiteful_multi_skilled_value
-					prowess >= random_harm_spiteful_multi_skilled_value
-				}
-				OR = {
-					diplomacy >= random_harm_spiteful_specialist_skilled_value
-					martial >= random_harm_spiteful_specialist_skilled_value
-					stewardship >= random_harm_spiteful_specialist_skilled_value
-					intrigue >= random_harm_spiteful_specialist_skilled_value
-					learning >= random_harm_spiteful_specialist_skilled_value
-					prowess >= random_harm_spiteful_specialist_skilled_value
+				OR = { #Unop Any one of these is enough, not all three
+					calc_true_if = {
+						amount >= 4
+						diplomacy >= random_harm_spiteful_diverse_skilled_value
+						martial >= random_harm_spiteful_diverse_skilled_value
+						stewardship >= random_harm_spiteful_diverse_skilled_value
+						intrigue >= random_harm_spiteful_diverse_skilled_value
+						learning >= random_harm_spiteful_diverse_skilled_value
+						prowess >= random_harm_spiteful_diverse_skilled_value
+					}
+					calc_true_if = {
+						amount >= 2
+						diplomacy >= random_harm_spiteful_multi_skilled_value
+						martial >= random_harm_spiteful_multi_skilled_value
+						stewardship >= random_harm_spiteful_multi_skilled_value
+						intrigue >= random_harm_spiteful_multi_skilled_value
+						learning >= random_harm_spiteful_multi_skilled_value
+						prowess >= random_harm_spiteful_multi_skilled_value
+					}
+					OR = {
+						diplomacy >= random_harm_spiteful_specialist_skilled_value
+						martial >= random_harm_spiteful_specialist_skilled_value
+						stewardship >= random_harm_spiteful_specialist_skilled_value
+						intrigue >= random_harm_spiteful_specialist_skilled_value
+						learning >= random_harm_spiteful_specialist_skilled_value
+						prowess >= random_harm_spiteful_specialist_skilled_value
+					}
 				}
 			}
 			add = harm_game_rule_likelihood_medium_increase_value
