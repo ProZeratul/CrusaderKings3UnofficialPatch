@@ -88,6 +88,8 @@ hold_court.7000 = {
 				}
 			}
 		}
+		scope:local_leader = { court_event_character_flag_effect = yes } #Unop Keep later petitioner events from picking the same character
+		hold_court_queue_next_event_effect = yes #Unop Trigger the next event in the chain
 	}
 
 	# Divert resources to the low counties
@@ -310,6 +312,8 @@ hold_court.7010 = {
 				}
 			}
 		}
+		scope:friendly_neighbour = { court_event_character_flag_effect = yes } #Unop Keep later petitioner events from picking the same character
+		hold_court_queue_next_event_effect = yes #Unop Trigger the next event in the chain
 	}
 
 	# The two shall be wed at once!
@@ -582,6 +586,8 @@ hold_court.7020 = {
 			limit = { hc_7020_valid_threat = yes }
 			save_scope_as = threatening_ruler
 		}
+		scope:same_faith_friend = { court_event_character_flag_effect = yes } #Unop Keep later petitioner events from picking the same character
+		hold_court_queue_next_event_effect = yes #Unop Trigger the next event in the chain
 	}
 
 	# The reformation is neccessary
