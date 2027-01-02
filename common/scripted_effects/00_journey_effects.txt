@@ -187,18 +187,18 @@ journey_employ_in_court_position = {
 }
 
 journey_employ_in_camp_position = {
-	show_as_tooltip = {
-		if = {
-			limit = {
-				is_valid_to_hire_court_position_type = $COURT_POSITION$_camp_officer
-			}
-			appoint_court_position = {
-				recipient = $CHARACTER$
-				court_position = $COURT_POSITION$_camp_officer
-			}
-		}
-	}
-	custom_tooltip = will_have_excellent_aptitude
+	#show_as_tooltip = { #Unop Don't show the effects below twice
+	#	if = {
+	#		limit = {
+	#			is_valid_to_hire_court_position_type = $COURT_POSITION$_camp_officer
+	#		}
+	#		appoint_court_position = {
+	#			recipient = $CHARACTER$
+	#			court_position = $COURT_POSITION$_camp_officer
+	#		}
+	#	}
+	#}
+	#custom_tooltip = will_have_excellent_aptitude
 	
 	hidden_effect = {
 		$CHARACTER$ = {
@@ -226,5 +226,6 @@ journey_employ_in_camp_position = {
 			holder = scope:current_holder
 			court_position = $COURT_POSITION$_camp_officer
 		}
+		custom_tooltip = will_have_excellent_aptitude #Unop Moved from above, the appointment shows its own aptitude text
 	}
 }
