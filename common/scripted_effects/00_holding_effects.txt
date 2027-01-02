@@ -1,4 +1,11 @@
 ﻿holding_pre_feudalize_effect = {
+	if = { #Unop Remove the Port, other holding types need an Urban Housing district for it
+		limit = {
+			has_holding_type = tribal_holding
+			province_has_district = port_district
+		}
+		remove_district_type = port_district
+	}
 	county = {
 		if = {
 			limit = { has_county_modifier = mpo_siberian_permafrost_modifier }
