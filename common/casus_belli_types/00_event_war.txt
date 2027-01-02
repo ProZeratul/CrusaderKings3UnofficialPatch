@@ -2292,8 +2292,29 @@ fp1_scandi_adventurer_conquest = {
 			list = target_titles
 			custom_tooltip = CONQUEST_CB_TITLE
 
-			conquest_cb_title_transfer = {
-				RELIGIOUS_WAR = no
+			#Unop Seize all counties if the attacker holds only a temporary duchy, as it's destroyed below and he couldn't keep the vassals
+			if = {
+				limit = {
+					scope:attacker = {
+						NOT = {
+							any_held_title = {
+								tier >= tier_duchy
+								NOT = { has_variable = temporary_title }
+							}
+						}
+					}
+				}
+				add_counties_to_taken_list = yes
+				every_in_de_jure_hierarchy = {
+					continue = { tier >= tier_duchy }
+					limit = { tier >= tier_duchy }
+					conquest_inform_higher_titles_result = yes
+				}
+			}
+			else = {
+				conquest_cb_title_transfer = {
+					RELIGIOUS_WAR = no
+				}
 			}
 		}
 
