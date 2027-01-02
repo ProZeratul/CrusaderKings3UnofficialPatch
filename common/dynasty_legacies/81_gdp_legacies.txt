@@ -5,7 +5,7 @@
 			has_game_rule = unrestricted_dynasty_legacies_all
 			AND = {
 				has_game_rule = unrestricted_dynasty_legacies_player_only
-				is_ai = no
+				any_player = { dynasty ?= root.dynasty } #Unop Root is the dynast, so check for a player in the dynasty
 			}
 			government_has_flag = government_is_republic
 			dynasty = {
@@ -22,7 +22,7 @@ gdp_merchant_legacy_track = {
 			has_game_rule = unrestricted_dynasty_legacies_all
 			AND = {
 				has_game_rule = unrestricted_dynasty_legacies_player_only
-				is_ai = no
+				any_player = { dynasty ?= root.dynasty } #Unop Root is the dynast, so check for a player in the dynasty
 			}
 			government_has_flag = government_is_merchant
 			dynasty = {

@@ -5,7 +5,7 @@
 			has_game_rule = unrestricted_dynasty_legacies_all
 			AND = {
 				has_game_rule = unrestricted_dynasty_legacies_player_only
-				is_ai = no
+				any_player = { dynasty ?= root.dynasty } #Unop Root is the dynast, so check for a player in the dynasty
 			}
 			any_character_struggle = {
 				involvement = involved
@@ -42,7 +42,7 @@ fp2_coterie_legacy_track = {
 			has_game_rule = unrestricted_dynasty_legacies_all
 			AND = {
 				has_game_rule = unrestricted_dynasty_legacies_player_only
-				is_ai = no
+				any_player = { dynasty ?= root.dynasty } #Unop Root is the dynast, so check for a player in the dynasty
 			}
 			any_character_struggle = {
 				involvement = involved
