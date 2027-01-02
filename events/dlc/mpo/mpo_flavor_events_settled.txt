@@ -317,6 +317,7 @@ mpo_flavor_events_settled.0010 = {
 	option = { # Pay tribute
 		name = mpo_flavor_events_settled.0010.a
 		trigger = {
+			is_independent_ruler = yes #Unop Vassals can't become tributaries
 			OR = {
 				scope:nomad_lord.primary_title.tier > root.primary_title.tier
 				scope:nomad_lord.current_military_strength > root.current_military_strength
