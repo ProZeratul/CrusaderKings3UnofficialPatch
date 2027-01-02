@@ -650,6 +650,14 @@ bp2_hostage_system.0130 = {
 	}
 	
 	option = {
+		trigger = { #Unop Don't execute the Frankokratia claimant, as in 0100, 0110 and 0120
+			NOT = {
+				any_in_list = {
+					list = hostages
+					has_character_flag = byz_claimant_flag
+				}
+			}
+		}
 		name = bp2_hostage_system.0130.a
 		bp2_execute_hostages_option_effect = yes
 		ai_chance = {
