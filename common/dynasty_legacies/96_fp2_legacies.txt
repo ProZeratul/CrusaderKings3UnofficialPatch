@@ -1,0 +1,72 @@
+﻿fp2_urbanism_legacy_track = {
+	is_shown = {
+		has_dlc_feature = the_fate_of_iberia
+		OR = {
+			has_game_rule = unrestricted_dynasty_legacies_all
+			AND = {
+				has_game_rule = unrestricted_dynasty_legacies_player_only
+				is_ai = no
+			}
+			any_character_struggle = {
+				involvement = involved
+				is_struggle_type = iberian_struggle
+			}
+			dynasty = {
+				OR = {
+					dynast = {
+						OR = {
+							any_character_struggle = {
+								involvement = involved
+								is_struggle_type = iberian_struggle
+							}
+							culture = {
+								has_cultural_pillar = heritage_iberian
+							}
+							capital_province ?= {
+								geographical_region = world_europe_west_iberia
+							}
+							government_has_flag = government_is_republic # Republics also gain access to this legacy
+						}
+					}
+					has_dynasty_perk = fp2_urbanism_legacy_1
+				}
+			}
+		}
+	}
+}
+
+fp2_coterie_legacy_track = {
+	is_shown = {
+		has_dlc_feature = the_fate_of_iberia
+		OR = {
+			has_game_rule = unrestricted_dynasty_legacies_all
+			AND = {
+				has_game_rule = unrestricted_dynasty_legacies_player_only
+				is_ai = no
+			}
+			any_character_struggle = {
+				involvement = involved
+				is_struggle_type = iberian_struggle
+			}
+			dynasty = {
+				OR = {
+					dynast = {
+						OR = {
+							any_character_struggle = {
+								involvement = involved
+								is_struggle_type = iberian_struggle
+							}
+							culture = {
+								has_cultural_pillar = heritage_iberian
+							}
+							capital_province ?= {
+								geographical_region = world_europe_west_iberia
+							}
+						}
+					}
+					has_dynasty_perk = fp2_coterie_legacy_1
+				}
+			}
+		}
+	}
+}
