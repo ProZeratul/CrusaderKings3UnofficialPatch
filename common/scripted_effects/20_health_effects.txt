@@ -2896,121 +2896,155 @@ disease_treatment_results_effect = {
 	#RISKY TREATMENT: DETERMINING TREATMENT STRATEGY AND REMOVING BODY PART
 	if = {
 		limit = { scope:treatment_result_treatment = flag:risky }
-		random_list = {
-			1 = { #Medicine
-				trigger = {
-					OR = { #Only use for cancer if no body part can be removed
-						NOT = { scope:disease_type ?= flag:cancer }
-						AND = {
-							scope:disease_type ?= flag:cancer
-							has_trait = one_eyed
-							has_trait = one_legged
-							has_trait = disfigured
-							OR = {
-								is_female = yes
-								is_eunuch_trigger = yes
+		if = { #Unop The tooltip rolls separately from the effect, so announce the actual result with a toast
+			limit = {
+				OR = { #Otherwise only medicine is possible
+					has_amputation_type_disease_trigger = yes
+					has_disfigurement_type_disease_trigger = yes
+					AND = {
+						scope:treatment_result_outcome = flag:failure
+						scope:physician = { NOT = { has_trait = lifestyle_physician } }
+					}
+				}
+			}
+			custom_tooltip = unop_treatment_consequences_tt
+		}
+		hidden_effect = {
+			random_list = {
+				1 = { #Medicine
+					trigger = {
+						OR = { #Only use for cancer if no body part can be removed
+							NOT = { scope:disease_type ?= flag:cancer }
+							AND = {
+								scope:disease_type ?= flag:cancer
+								has_trait = one_eyed
+								has_trait = one_legged
+								has_trait = disfigured
+								OR = {
+									is_female = yes
+									is_eunuch_trigger = yes
+								}
 							}
 						}
 					}
-				}
-				set_variable = {
-					name = treatment_strategy
-					value = flag:medicine
-					days = 30
-				}
-			}
-			1 = { #Amputation
-				trigger = {
-					NOT = { has_trait = one_legged }
-					OR = {
-						has_amputation_type_disease_trigger = yes
-						AND = {
-							scope:treatment_result_outcome = flag:failure
-							scope:physician = { NOT = { has_trait = lifestyle_physician } }
-						}
+					set_variable = {
+						name = treatment_strategy
+						value = flag:medicine
+						days = 30
 					}
 				}
-				add_trait_force_tooltip = one_legged
-				increase_wounds_no_death_effect = { REASON = treatment }
-				set_variable = {
-					name = treatment_strategy
-					value = flag:amputation
-					days = 30
-				}
-				if = {
-					limit = { has_amputation_type_disease_trigger = no }
-					add_character_flag = { flag = physician_used_wrong_method days = 30 }
-				}
-			}
-			1 = { #Disfigurement
-				trigger = {
-					NOT = { has_trait = disfigured }
-					OR = {
-						has_disfigurement_type_disease_trigger = yes
-						AND = {
-							scope:treatment_result_outcome = flag:failure
-							scope:physician = { NOT = { has_trait = lifestyle_physician } }
+				1 = { #Amputation
+					trigger = {
+						NOT = { has_trait = one_legged }
+						OR = {
+							has_amputation_type_disease_trigger = yes
+							AND = {
+								scope:treatment_result_outcome = flag:failure
+								scope:physician = { NOT = { has_trait = lifestyle_physician } }
+							}
 						}
 					}
-				}
-				add_trait_force_tooltip = disfigured
-				increase_wounds_no_death_effect = { REASON = treatment }
-				set_variable = {
-					name = treatment_strategy
-					value = flag:disfigurement
-					days = 30
-				}
-				if = {
-					limit = { has_disfigurement_type_disease_trigger = no }
-					add_character_flag = { flag = physician_used_wrong_method days = 30 }
-				}
-			}
-			1 = { #Castration
-				trigger = {
-					is_male = yes
-					is_eunuch_trigger = no
-					OR = {
-						scope:disease_type ?= flag:cancer
-						AND = {
-							scope:treatment_result_outcome = flag:failure
-							scope:physician = { NOT = { has_trait = lifestyle_physician } }
-						}
+					send_interface_toast = {
+						type = event_generic_bad
+						title = unop_treatment_consequences_toast
+						left_icon = this
+						add_trait_force_tooltip = one_legged
+						increase_wounds_no_death_effect = { REASON = treatment }
+					}
+					set_variable = {
+						name = treatment_strategy
+						value = flag:amputation
+						days = 30
+					}
+					if = {
+						limit = { has_amputation_type_disease_trigger = no }
+						add_character_flag = { flag = physician_used_wrong_method days = 30 }
 					}
 				}
-				add_eunuch_trait_effect = yes
-				
-				increase_wounds_no_death_effect = { REASON = treatment }
-				set_variable = {
-					name = treatment_strategy
-					value = flag:castration
-					days = 30
-				}
-				if = {
-					limit = { NOT = { scope:disease_type ?= flag:cancer } }
-					add_character_flag = { flag = physician_used_wrong_method days = 30 }
-				}
-			}
-			1 = { #Remove eye
-				trigger = {
-					NOT = { has_trait = one_eyed }
-					OR = {
-						scope:disease_type ?= flag:cancer
-						AND = {
-							scope:treatment_result_outcome = flag:failure
-							scope:physician = { NOT = { has_trait = lifestyle_physician } }
+				1 = { #Disfigurement
+					trigger = {
+						NOT = { has_trait = disfigured }
+						OR = {
+							has_disfigurement_type_disease_trigger = yes
+							AND = {
+								scope:treatment_result_outcome = flag:failure
+								scope:physician = { NOT = { has_trait = lifestyle_physician } }
+							}
 						}
 					}
+					send_interface_toast = {
+						type = event_generic_bad
+						title = unop_treatment_consequences_toast
+						left_icon = this
+						add_trait_force_tooltip = disfigured
+						increase_wounds_no_death_effect = { REASON = treatment }
+					}
+					set_variable = {
+						name = treatment_strategy
+						value = flag:disfigurement
+						days = 30
+					}
+					if = {
+						limit = { has_disfigurement_type_disease_trigger = no }
+						add_character_flag = { flag = physician_used_wrong_method days = 30 }
+					}
 				}
-				add_trait_force_tooltip = one_eyed
-				increase_wounds_no_death_effect = { REASON = treatment }
-				set_variable = {
-					name = treatment_strategy
-					value = flag:eye
-					days = 30
+				1 = { #Castration
+					trigger = {
+						is_male = yes
+						is_eunuch_trigger = no
+						OR = {
+							scope:disease_type ?= flag:cancer
+							AND = {
+								scope:treatment_result_outcome = flag:failure
+								scope:physician = { NOT = { has_trait = lifestyle_physician } }
+							}
+						}
+					}
+					send_interface_toast = {
+						type = event_generic_bad
+						title = unop_treatment_consequences_toast
+						left_icon = this
+						add_eunuch_trait_effect = yes
+						increase_wounds_no_death_effect = { REASON = treatment }
+					}
+					set_variable = {
+						name = treatment_strategy
+						value = flag:castration
+						days = 30
+					}
+					if = {
+						limit = { NOT = { scope:disease_type ?= flag:cancer } }
+						add_character_flag = { flag = physician_used_wrong_method days = 30 }
+					}
 				}
-				if = {
-					limit = { NOT = { scope:disease_type ?= flag:cancer } }
-					add_character_flag = { flag = physician_used_wrong_method days = 30 }
+				1 = { #Remove eye
+					trigger = {
+						NOT = { has_trait = one_eyed }
+						OR = {
+							scope:disease_type ?= flag:cancer
+							AND = {
+								scope:treatment_result_outcome = flag:failure
+								scope:physician = { NOT = { has_trait = lifestyle_physician } }
+							}
+						}
+					}
+					send_interface_toast = {
+						type = event_generic_bad
+						title = unop_treatment_consequences_toast
+						left_icon = this
+						add_trait_force_tooltip = one_eyed
+						increase_wounds_no_death_effect = { REASON = treatment }
+					}
+					set_variable = {
+						name = treatment_strategy
+						value = flag:eye
+						days = 30
+					}
+					if = {
+						limit = { NOT = { scope:disease_type ?= flag:cancer } }
+						add_character_flag = { flag = physician_used_wrong_method days = 30 }
+					}
 				}
 			}
 		}
@@ -3050,164 +3084,226 @@ disease_treatment_results_effect = {
 	#MYSTIC TREATMENT: OCCULT OR SIMPLY QUESTIONABLE TREATMENT
 	if = {
 		limit = { scope:treatment_result_treatment = flag:mystic }
-		random_list = {
-			100 = { #Occult
-				modifier = {
-					scope:physician = {
-						OR = {
-							any_secret = { type = secret_witch }
-							has_trait = witch
-						}
-					}
-					factor = 10
-				}
-				random_list = {
-					10 = { #Regular occult
-						hidden_effect = {
-							set_variable = {
-								name = treatment_strategy
-								value = flag:occult
-								days = 30
-							}
-						}
-					}
-					2 = { #Cannibal occult
-						trigger = {
-							NOR = {
-								has_trait = cannibal
-								any_secret = { type = secret_cannibal }
-							}
-						}
-						hidden_effect = {
-							set_variable = {
-								name = treatment_strategy
-								value = flag:occult_cannibal
-								days = 30
-							}
-						}
-						give_cannibal_secret_or_trait_effect = yes
-					}
-					2 = { #Deviant occult
-						trigger = {
-							is_adult = yes
-							NOR = {
-								has_trait = deviant
-								any_secret = { type = secret_deviant }
-							}
-							NOT = { scope:treatment_result_outcome = flag:failure }
-						}
-						hidden_effect = {
-							set_variable = {
-								name = treatment_strategy
-								value = flag:occult_deviant
-								days = 30
-							}
-						}
-						give_deviant_secret_or_trait_effect = yes
-					}
-				}
-			}
-			50 = { #Questionable
-				hidden_effect = {
-					set_variable = {
-						name = treatment_strategy
-						value = flag:questionable
-						days = 30
-					}
-				}
-			}	
-		}
-
-	#MYSTIC TREATMENT: SPECIAL EFFECTS
-		if = {
-			limit = { scope:treatment_result_outcome = flag:failure }
+		custom_tooltip = unop_treatment_consequences_tt #Unop The tooltip rolls separately from the effect, so announce the actual result with toasts
+		hidden_effect = {
 			random_list = {
-				10 = {
-					trigger = { NOT = { has_trait = lunatic } }
-					set_variable = {
-						name = mystic_side_effect
-						value = flag:lunatic
-						days = 30
+				100 = { #Occult
+					modifier = {
+						scope:physician = {
+							OR = {
+								any_secret = { type = secret_witch }
+								has_trait = witch
+							}
+						}
+						factor = 10
 					}
-					add_trait_force_tooltip = lunatic_1
-				}
-				10 = {
-					trigger = { NOT = { has_trait = possessed } }
-					set_variable = {
-						name = mystic_side_effect
-						value = flag:possessed
-						days = 30
-					}
-					add_trait_force_tooltip = possessed_1
-				}
-				10 = {
-					trigger = {
-						NOR = {
-							has_trait = dull
-							has_trait = intellect_good
-							has_trait = shrewd
+					random_list = {
+						10 = { #Regular occult
+							hidden_effect = {
+								set_variable = {
+									name = treatment_strategy
+									value = flag:occult
+									days = 30
+								}
+							}
+							if = {
+								limit = { has_trait = zealous }
+								send_interface_toast = {
+									type = event_generic_bad
+									title = unop_treatment_consequences_toast
+									left_icon = this
+									stress_and_fulfillment_impact = {
+										zealous = major_stress_impact_gain
+									}
+								}
+							}
+						}
+						2 = { #Cannibal occult
+							trigger = {
+								NOR = {
+									has_trait = cannibal
+									any_secret = { type = secret_cannibal }
+								}
+							}
+							hidden_effect = {
+								set_variable = {
+									name = treatment_strategy
+									value = flag:occult_cannibal
+									days = 30
+								}
+							}
+							send_interface_toast = {
+								type = event_generic_bad
+								title = unop_treatment_consequences_toast
+								left_icon = this
+								give_cannibal_secret_or_trait_effect = yes
+								stress_and_fulfillment_impact = {
+									zealous = major_stress_impact_gain
+									compassionate = major_stress_impact_gain
+								}
+							}
+						}
+						2 = { #Deviant occult
+							trigger = {
+								is_adult = yes
+								NOR = {
+									has_trait = deviant
+									any_secret = { type = secret_deviant }
+								}
+								NOT = { scope:treatment_result_outcome = flag:failure }
+							}
+							hidden_effect = {
+								set_variable = {
+									name = treatment_strategy
+									value = flag:occult_deviant
+									days = 30
+								}
+							}
+							send_interface_toast = {
+								type = event_generic_bad
+								title = unop_treatment_consequences_toast
+								left_icon = this
+								give_deviant_secret_or_trait_effect = yes
+								stress_and_fulfillment_impact = {
+									zealous = major_stress_impact_gain
+									chaste = major_stress_impact_gain
+								}
+							}
 						}
 					}
-					set_variable = {
-						name = mystic_side_effect
-						value = flag:dull
-						days = 30
-					}
-					add_trait_force_tooltip = dull
 				}
-				10 = {
-					trigger = { NOT = { has_trait = craven } }
-					set_variable = {
-						name = mystic_side_effect
-						value = flag:craven
-						days = 30
+				50 = { #Questionable
+					hidden_effect = {
+						set_variable = {
+							name = treatment_strategy
+							value = flag:questionable
+							days = 30
+						}
 					}
-					add_trait_force_tooltip = craven
-				}
-				10 = {
-					trigger = { NOT = { has_trait = paranoid } }
-					set_variable = {
-						name = mystic_side_effect
-						value = flag:paranoid
-						days = 30
+				}	
+			}
+
+		#MYSTIC TREATMENT: SPECIAL EFFECTS
+			if = {
+				limit = { scope:treatment_result_outcome = flag:failure }
+				random_list = {
+					10 = {
+						trigger = { NOT = { has_trait = lunatic } }
+						set_variable = {
+							name = mystic_side_effect
+							value = flag:lunatic
+							days = 30
+						}
+						send_interface_toast = {
+							type = event_generic_bad
+							title = unop_treatment_consequences_toast
+							left_icon = this
+							add_trait_force_tooltip = lunatic_1
+						}
 					}
-					add_trait_force_tooltip = paranoid
-				}
-				15 = {
-					set_variable = {
-						name = mystic_side_effect
-						value = flag:massive_stress_gain
-						days = 30
+					10 = {
+						trigger = { NOT = { has_trait = possessed } }
+						set_variable = {
+							name = mystic_side_effect
+							value = flag:possessed
+							days = 30
+						}
+						send_interface_toast = {
+							type = event_generic_bad
+							title = unop_treatment_consequences_toast
+							left_icon = this
+							add_trait_force_tooltip = possessed_1
+						}
 					}
-					add_stress = massive_stress_gain
+					10 = {
+						trigger = {
+							NOR = {
+								has_trait = dull
+								has_trait = intellect_good
+								has_trait = shrewd
+							}
+						}
+						set_variable = {
+							name = mystic_side_effect
+							value = flag:dull
+							days = 30
+						}
+						send_interface_toast = {
+							type = event_generic_bad
+							title = unop_treatment_consequences_toast
+							left_icon = this
+							add_trait_force_tooltip = dull
+						}
+					}
+					10 = {
+						trigger = { NOT = { has_trait = craven } }
+						set_variable = {
+							name = mystic_side_effect
+							value = flag:craven
+							days = 30
+						}
+						send_interface_toast = {
+							type = event_generic_bad
+							title = unop_treatment_consequences_toast
+							left_icon = this
+							add_trait_force_tooltip = craven
+						}
+					}
+					10 = {
+						trigger = { NOT = { has_trait = paranoid } }
+						set_variable = {
+							name = mystic_side_effect
+							value = flag:paranoid
+							days = 30
+						}
+						send_interface_toast = {
+							type = event_generic_bad
+							title = unop_treatment_consequences_toast
+							left_icon = this
+							add_trait_force_tooltip = paranoid
+						}
+					}
+					15 = {
+						set_variable = {
+							name = mystic_side_effect
+							value = flag:massive_stress_gain
+							days = 30
+						}
+						send_interface_toast = {
+							type = event_generic_bad
+							title = unop_treatment_consequences_toast
+							left_icon = this
+							add_stress = massive_stress_gain
+						}
+					}
 				}
 			}
 		}
 
-		#Stress for occult treatments
-		if = {
-			limit = { has_variable = treatment_strategy }
-			if = {
-				limit = { var:treatment_strategy = flag:occult }
-				stress_and_fulfillment_impact = {
-					zealous = major_stress_impact_gain
-				}
-			}
-			else_if = {
-				limit = { var:treatment_strategy = flag:occult_cannibal }
-				stress_and_fulfillment_impact = {
-					zealous = major_stress_impact_gain
-					compassionate = major_stress_impact_gain
-				}
-			}
-			else_if = {
-				limit = { var:treatment_strategy = flag:occult_deviant }
-				stress_and_fulfillment_impact = {
-					zealous = major_stress_impact_gain
-					chaste = major_stress_impact_gain
-				}
-			}
-		}
+		#Stress for occult treatments #Unop Moved to the toasts above, the tooltip can't know the actual treatment strategy
+		#if = {
+		#	limit = { has_variable = treatment_strategy }
+		#	if = {
+		#		limit = { var:treatment_strategy = flag:occult }
+		#		stress_and_fulfillment_impact = {
+		#			zealous = major_stress_impact_gain
+		#		}
+		#	}
+		#	else_if = {
+		#		limit = { var:treatment_strategy = flag:occult_cannibal }
+		#		stress_and_fulfillment_impact = {
+		#			zealous = major_stress_impact_gain
+		#			compassionate = major_stress_impact_gain
+		#		}
+		#	}
+		#	else_if = {
+		#		limit = { var:treatment_strategy = flag:occult_deviant }
+		#		stress_and_fulfillment_impact = {
+		#			zealous = major_stress_impact_gain
+		#			chaste = major_stress_impact_gain
+		#		}
+		#	}
+		#}
 	}
 
 	#RETURN VISIT TO THE DOCTOR!
@@ -3447,111 +3543,143 @@ wound_treatment_results_effect = {
 	#RISKY TREATMENT: DETERMINING TREATMENT STRATEGY AND REMOVING BODY PART
 	if = {
 		limit = { scope:treatment_result_treatment = flag:risky }
-		random_list = {
-			1 = { #Medicine
-				trigger = {
-					OR = { #Only use for gangrene if no body part can be removed
-						NOT = { has_character_modifier = gangrene_modifier }
-						AND = {
-							has_character_modifier = gangrene_modifier
-							has_trait = one_eyed
-							has_trait = one_legged
-							has_trait = disfigured
-							OR = {
-								is_female = yes
-								is_eunuch_trigger = yes
+		if = { #Unop The tooltip rolls separately from the effect, so announce the actual result with a toast
+			limit = { #Otherwise only medicine is possible, a success has already removed any infection or gangrene
+				scope:treatment_result_outcome = flag:failure
+				OR = {
+					has_infected_or_gangrenous_wound_trigger = yes
+					scope:physician = { NOT = { has_trait = lifestyle_physician } }
+				}
+			}
+			custom_tooltip = unop_treatment_consequences_tt
+		}
+		hidden_effect = {
+			random_list = {
+				1 = { #Medicine
+					trigger = {
+						OR = { #Only use for gangrene if no body part can be removed
+							NOT = { has_character_modifier = gangrene_modifier }
+							AND = {
+								has_character_modifier = gangrene_modifier
+								has_trait = one_eyed
+								has_trait = one_legged
+								has_trait = disfigured
+								OR = {
+									is_female = yes
+									is_eunuch_trigger = yes
+								}
 							}
 						}
 					}
-				}
-				set_variable = {
-					name = treatment_strategy
-					value = flag:medicine
-					days = 30
-				}
-			}
-			1 = { #Amputation
-				trigger = {
-					NOT = { has_trait = one_legged }
-					OR = {
-						has_infected_or_gangrenous_wound_trigger = yes
-						AND = {
-							scope:treatment_result_outcome = flag:failure
-							scope:physician = { NOT = { has_trait = lifestyle_physician } }
-						}
+					set_variable = {
+						name = treatment_strategy
+						value = flag:medicine
+						days = 30
 					}
 				}
-				add_trait_force_tooltip = one_legged
-				increase_wounds_no_death_effect = { REASON = treatment }
-				set_variable = {
-					name = treatment_strategy
-					value = flag:amputation
-					days = 30
-				}
-				if = {
-					limit = { has_infected_or_gangrenous_wound_trigger = no }
-					add_character_flag = { flag = physician_used_wrong_method days = 30 }
-				}
-			}
-			1 = { #Disfigurement
-				trigger = {
-					NOT = { has_trait = disfigured }
-					scope:treatment_result_outcome = flag:failure
-					scope:physician = { NOT = { has_trait = lifestyle_physician } }
-				}
-				add_trait_force_tooltip = disfigured
-				increase_wounds_no_death_effect = { REASON = treatment }
-				set_variable = {
-					name = treatment_strategy
-					value = flag:disfigurement
-					days = 30
-				}
-			}
-			1 = { #Castration
-				trigger = {
-					is_male = yes
-					is_eunuch_trigger = no
-					OR = {
-						has_infected_or_gangrenous_wound_trigger = yes
-						AND = {
-							scope:treatment_result_outcome = flag:failure
-							scope:physician = { NOT = { has_trait = lifestyle_physician } }
+				1 = { #Amputation
+					trigger = {
+						NOT = { has_trait = one_legged }
+						OR = {
+							has_infected_or_gangrenous_wound_trigger = yes
+							AND = {
+								scope:treatment_result_outcome = flag:failure
+								scope:physician = { NOT = { has_trait = lifestyle_physician } }
+							}
 						}
 					}
-				}
-				add_eunuch_trait_effect = yes
-				increase_wounds_no_death_effect = { REASON = treatment }
-				set_variable = {
-					name = treatment_strategy
-					value = flag:castration
-					days = 30
-				}
-				if = {
-					limit = { has_infected_or_gangrenous_wound_trigger = no }
-					add_character_flag = { flag = physician_used_wrong_method days = 30 }
-				}
-			}
-			1 = { #Remove eye
-				trigger = {
-					NOT = { has_trait = one_eyed }
-					OR = {
-						has_infected_or_gangrenous_wound_trigger = yes
-						AND = {
-							scope:treatment_result_outcome = flag:failure
-							scope:physician = { NOT = { has_trait = lifestyle_physician } }
-						}
+					send_interface_toast = {
+						type = event_generic_bad
+						title = unop_treatment_consequences_toast
+						left_icon = this
+						add_trait_force_tooltip = one_legged
+						increase_wounds_no_death_effect = { REASON = treatment }
+					}
+					set_variable = {
+						name = treatment_strategy
+						value = flag:amputation
+						days = 30
+					}
+					if = {
+						limit = { has_infected_or_gangrenous_wound_trigger = no }
+						add_character_flag = { flag = physician_used_wrong_method days = 30 }
 					}
 				}
-				add_trait_force_tooltip = one_eyed
-				increase_wounds_no_death_effect = { REASON = treatment }
-				set_variable = {
-					name = treatment_strategy
-					value = flag:eye
-					days = 30
+				1 = { #Disfigurement
+					trigger = {
+						NOT = { has_trait = disfigured }
+						scope:treatment_result_outcome = flag:failure
+						scope:physician = { NOT = { has_trait = lifestyle_physician } }
+					}
+					send_interface_toast = {
+						type = event_generic_bad
+						title = unop_treatment_consequences_toast
+						left_icon = this
+						add_trait_force_tooltip = disfigured
+						increase_wounds_no_death_effect = { REASON = treatment }
+					}
+					set_variable = {
+						name = treatment_strategy
+						value = flag:disfigurement
+						days = 30
+					}
 				}
-				if = {
-					limit = { has_infected_or_gangrenous_wound_trigger = no }
-					add_character_flag = { flag = physician_used_wrong_method days = 30 }
+				1 = { #Castration
+					trigger = {
+						is_male = yes
+						is_eunuch_trigger = no
+						OR = {
+							has_infected_or_gangrenous_wound_trigger = yes
+							AND = {
+								scope:treatment_result_outcome = flag:failure
+								scope:physician = { NOT = { has_trait = lifestyle_physician } }
+							}
+						}
+					}
+					send_interface_toast = {
+						type = event_generic_bad
+						title = unop_treatment_consequences_toast
+						left_icon = this
+						add_eunuch_trait_effect = yes
+						increase_wounds_no_death_effect = { REASON = treatment }
+					}
+					set_variable = {
+						name = treatment_strategy
+						value = flag:castration
+						days = 30
+					}
+					if = {
+						limit = { has_infected_or_gangrenous_wound_trigger = no }
+						add_character_flag = { flag = physician_used_wrong_method days = 30 }
+					}
+				}
+				1 = { #Remove eye
+					trigger = {
+						NOT = { has_trait = one_eyed }
+						OR = {
+							has_infected_or_gangrenous_wound_trigger = yes
+							AND = {
+								scope:treatment_result_outcome = flag:failure
+								scope:physician = { NOT = { has_trait = lifestyle_physician } }
+							}
+						}
+					}
+					send_interface_toast = {
+						type = event_generic_bad
+						title = unop_treatment_consequences_toast
+						left_icon = this
+						add_trait_force_tooltip = one_eyed
+						increase_wounds_no_death_effect = { REASON = treatment }
+					}
+					set_variable = {
+						name = treatment_strategy
+						value = flag:eye
+						days = 30
+					}
+					if = {
+						limit = { has_infected_or_gangrenous_wound_trigger = no }
+						add_character_flag = { flag = physician_used_wrong_method days = 30 }
+					}
 				}
 			}
 		}
