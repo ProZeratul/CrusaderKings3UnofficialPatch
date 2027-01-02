@@ -37,30 +37,33 @@ chinese_students.0001 = {
             }
             always = yes
         }
-        top_participant_group:dynastic_cycle = {
-            trigger_if = {
-                limit = {
-                    var:movement_leader ?= root
-                    any_in_list = {
-                        list = mentees
-                        count < 3 # only include movement members in the list of mentees if you have less than 3
-                    }
-                }
-                OR = { #Unop Only build the list without requiring a movement member, and add up to two of them
-                    any_situation_group_participant = {
-                        count >= 2
-                        this != root
-                        is_available_at_peace_adult = yes
-                        NOT = {
-                            has_character_modifier = tgp_harsh_cultivation_modifier
-                            any_in_list = {
-                                list = mentees
-                                this = prev
-                            }
+        trigger_if = { #Unop Don't require a dynastic cycle group
+            limit = { exists = top_participant_group:dynastic_cycle }
+            top_participant_group:dynastic_cycle = {
+                trigger_if = {
+                    limit = {
+                        var:movement_leader ?= root
+                        any_in_list = {
+                            list = mentees
+                            count < 3 # only include movement members in the list of mentees if you have less than 3
                         }
-                        add_to_temporary_list = mentees
                     }
-                    always = yes
+                    OR = { #Unop Only build the list without requiring a movement member, and add up to two of them
+                        any_situation_group_participant = {
+                            count >= 2
+                            this != root
+                            is_available_at_peace_adult = yes
+                            NOT = {
+                                has_character_modifier = tgp_harsh_cultivation_modifier
+                                any_in_list = {
+                                    list = mentees
+                                    this = prev
+                                }
+                            }
+                            add_to_temporary_list = mentees
+                        }
+                        always = yes
+                    }
                 }
             }
         }
@@ -97,7 +100,7 @@ chinese_students.0001 = {
             type = student
             add_to_temporary_list = mentees
         }
-        top_participant_group:dynastic_cycle = {
+        top_participant_group:dynastic_cycle ?= { #Unop Don't require a dynastic cycle group
             if = {
                 limit = {
                     var:movement_leader ?= root
