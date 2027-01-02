@@ -4733,6 +4733,9 @@ pam_mass_rite_conversion = {
 			is_planning_great_project = pam_mass_rite_conversion
 		}
 		faith = top_liege.faith
+		rite = { #Unop Check also before planning, not only in is_valid
+			NOT = { rite_has_doctrine = doctrine_pluralism_pluralistic }
+		}
 		is_at_war = no
 		custom_tooltip = {
 			text = pam_mass_rite_conversion_founder_clergy_tt
