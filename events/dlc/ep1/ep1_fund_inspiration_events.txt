@@ -23946,8 +23946,10 @@ fund_inspiration.7120 = {
 			limit = {
 				scope:inspiration_owner = { has_variable = artifact_artisan_type }
 			}
-			scope:inspiration_owner.var:artifact_artisan_type = flag:artisan_type_sculpture
-			scope:inspiration_owner.var:artifact_artisan_type = flag:artisan_type_throne
+			OR = { #Unop Missing OR, the event never fired
+				scope:inspiration_owner.var:artifact_artisan_type = flag:artisan_type_sculpture
+				scope:inspiration_owner.var:artifact_artisan_type = flag:artisan_type_throne
+			}
 		}
 	}
 

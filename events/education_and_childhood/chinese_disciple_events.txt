@@ -593,8 +593,10 @@ chinese_students.0003 = {
         }
         triggered_animation = {
             trigger = {
-                scope:mentor_approach = flag:punish_both
-                scope:mentor_approach = flag:disfavor
+                OR = { #Unop Missing OR
+                    scope:mentor_approach = flag:punish_both
+                    scope:mentor_approach = flag:disfavor
+                }
             }
             animation = disappointed
         }
@@ -612,8 +614,10 @@ chinese_students.0003 = {
         }
         triggered_animation = {
             trigger = {
-                scope:mentor_approach = flag:punish_both
-                scope:mentor_approach = flag:favor
+                OR = { #Unop Missing OR
+                    scope:mentor_approach = flag:punish_both
+                    scope:mentor_approach = flag:favor
+                }
             }
             animation = disappointed
         }
