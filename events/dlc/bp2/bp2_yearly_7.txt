@@ -3933,6 +3933,7 @@ bp2_yearly.7021 = { #duel
 					culture = root.culture
 					can_start_single_combat_trigger = yes
 					can_be_combatant_based_on_gender_trigger = { ARMY_OWNER = this }
+					this != scope:teentribal #Unop Don't pick the teenager as their own opponent
 				}
 			}
 			random_close_or_extended_family_member = {
@@ -3941,6 +3942,7 @@ bp2_yearly.7021 = { #duel
 					culture = root.culture
 					can_start_single_combat_trigger = yes
 					can_be_combatant_based_on_gender_trigger = { ARMY_OWNER = this }
+					this != scope:teentribal #Unop Don't pick the teenager as their own opponent
 				}
 				save_scope_as = family_duelist	
 			}
@@ -3956,6 +3958,7 @@ bp2_yearly.7021 = { #duel
 						NOR = {
 							is_close_or_extended_family_of = root
 							scope:family_duelist ?= this
+							scope:teentribal = this #Unop Don't pick the teenager as their own opponent
 						}
 					}
 				}
@@ -3968,6 +3971,7 @@ bp2_yearly.7021 = { #duel
 						NOR = {
 							is_close_or_extended_family_of = root
 							scope:family_duelist ?= this
+							scope:teentribal = this #Unop Don't pick the teenager as their own opponent
 						}
 					}
 					save_scope_as = duelist_2
@@ -3984,6 +3988,7 @@ bp2_yearly.7021 = { #duel
 						NOR = {
 							is_close_or_extended_family_of = root
 							scope:family_duelist ?= this
+							scope:teentribal = this #Unop Don't pick the teenager as their own opponent
 						}
 					}
 				}
@@ -3997,6 +4002,7 @@ bp2_yearly.7021 = { #duel
 						NOR = {
 							is_close_or_extended_family_of = root
 							scope:family_duelist ?= this
+							scope:teentribal = this #Unop Don't pick the teenager as their own opponent
 						}
 					}
 					save_scope_as = duelist_2
@@ -4027,6 +4033,7 @@ bp2_yearly.7021 = { #duel
 						is_close_or_extended_family_of = root
 						scope:duelist_2 ?= this
 						scope:family_duelist ?= this
+						scope:teentribal = this #Unop Don't pick the teenager as their own opponent
 					}
 					prowess >= average_skill_rating
 				}
@@ -4041,6 +4048,7 @@ bp2_yearly.7021 = { #duel
 						is_close_or_extended_family_of = root
 						scope:duelist_2 ?= this
 						scope:family_duelist ?= this
+						scope:teentribal = this #Unop Don't pick the teenager as their own opponent
 					}
 					prowess >= average_skill_rating
 				}
@@ -4059,6 +4067,7 @@ bp2_yearly.7021 = { #duel
 						is_close_or_extended_family_of = root
 						scope:duelist_2 ?= this
 						scope:family_duelist ?= this
+						scope:teentribal = this #Unop Don't pick the teenager as their own opponent
 					}
 					prowess >= average_skill_rating
 				}
@@ -4074,6 +4083,7 @@ bp2_yearly.7021 = { #duel
 						is_close_or_extended_family_of = root
 						scope:duelist_2 ?= this
 						scope:family_duelist ?= this
+						scope:teentribal = this #Unop Don't pick the teenager as their own opponent
 					}
 					prowess >= average_skill_rating	
 				}
