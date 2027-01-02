@@ -609,39 +609,39 @@ hire_for_court_position_journey_effect = {
 		}
 	}
 
-	show_as_tooltip = {
-		if = {
-			limit = {
-				is_valid_to_hire_court_position_type = $COURT_POSITION$_court_position
-				trigger_if = {
-					limit = { exists = scope:current_holder }
-					$CHARACTER$.aptitude:$COURT_POSITION$_court_position > scope:current_holder.aptitude:$COURT_POSITION$_court_position
-				}
-			}
-			if = {
-				limit = { exists = scope:current_holder }
-				custom_tooltip = $COURT_POSITION$_old_holder_aptitude_tooltip
-				add_character_flag = temporary_court_position_cost_removal
-				replace_court_position = {
-					recipient = $CHARACTER$
-					holder = scope:current_holder
-					court_position = $COURT_POSITION$_court_position
-				}
-				remove_character_flag = temporary_court_position_cost_removal
-			}
-			else = {
-				appoint_court_position = {
-					recipient = $CHARACTER$
-					court_position = $COURT_POSITION$_court_position
-				}
-			}
-		}
-		else = {
-			$CHARACTER$ = {
-				add_to_court_and_entourage_effect = yes
-			}
-		}
-	}
+	#show_as_tooltip = { #Unop Don't show the effects below twice
+	#	if = {
+	#		limit = {
+	#			is_valid_to_hire_court_position_type = $COURT_POSITION$_court_position
+	#			trigger_if = {
+	#				limit = { exists = scope:current_holder }
+	#				$CHARACTER$.aptitude:$COURT_POSITION$_court_position > scope:current_holder.aptitude:$COURT_POSITION$_court_position
+	#			}
+	#		}
+	#		if = {
+	#			limit = { exists = scope:current_holder }
+	#			custom_tooltip = $COURT_POSITION$_old_holder_aptitude_tooltip
+	#			add_character_flag = temporary_court_position_cost_removal
+	#			replace_court_position = {
+	#				recipient = $CHARACTER$
+	#				holder = scope:current_holder
+	#				court_position = $COURT_POSITION$_court_position
+	#			}
+	#			remove_character_flag = temporary_court_position_cost_removal
+	#		}
+	#		else = {
+	#			appoint_court_position = {
+	#				recipient = $CHARACTER$
+	#				court_position = $COURT_POSITION$_court_position
+	#			}
+	#		}
+	#	}
+	#	else = {
+	#		$CHARACTER$ = {
+	#			add_to_court_and_entourage_effect = yes
+	#		}
+	#	}
+	#}
 
 	if = {
 		limit = {
@@ -664,7 +664,19 @@ hire_for_court_position_journey_effect = {
 			holder = scope:current_holder
 			court_position = $COURT_POSITION$_court_position
 		}
+		$CHARACTER$ = { save_scope_as = candidate } #Unop Save the scopes that the aptitude text reads
+		scope:current_holder = { save_scope_as = old_holder }
+		custom_tooltip = $COURT_POSITION$_old_holder_aptitude_tooltip
+		clear_saved_scope = candidate
+		clear_saved_scope = old_holder
 		remove_character_flag = temporary_court_position_cost_removal
+	}
+	else = { #Unop Show that the character only joins the court
+		show_as_tooltip = {
+			$CHARACTER$ = {
+				add_to_court_and_entourage_effect = yes
+			}
+		}
 	}
 
 	if = {
