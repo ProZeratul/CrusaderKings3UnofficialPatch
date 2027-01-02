@@ -183,7 +183,14 @@ unop_mark_old_governor_titles_effect = {
 			NOT = {
 				recent_history = { days = 1 }
 			}
-			current_heir ?= { this != root }
+			current_heir ?= {
+				this != root
+				NOT = { scope:previous_holder ?= this } # Just stepped down from the new title, so the heir is out of date
+				OR = { # Same if they were appointed above root in the meantime, but the top liege can be the fallback heir
+					highest_held_title_tier <= root.highest_held_title_tier
+					this = root.top_liege
+				}
+			}
 		}
 		set_variable = {
 			name = unop_old_governor
@@ -200,13 +207,17 @@ unop_mark_old_governor_titles_effect = {
 
 #Unop The engine makes a governor appointed to a new title give up their old ones, but not if the new one was held by their direct liege
 # Pass the old titles that the governor still holds to their heirs, as found_despotate_success_effect does, unless no duchy and county came with the new title
+# Only for governors who still hold an old duchy: holding several counties is allowed, so a count who becomes the duke keeps the old county
 # root = the governor, a day after gaining the new title
 unop_governor_step_down_from_old_titles_effect = {
 	if = {
 		limit = {
 			is_alive = yes
 			is_governor = yes
-			any_held_title = { unop_is_old_governor_title_trigger = yes }
+			any_held_title = {
+				tier >= tier_duchy
+				unop_is_old_governor_title_trigger = yes
+			}
 			any_held_title = {
 				tier = tier_duchy
 				is_landless_type_title = no
