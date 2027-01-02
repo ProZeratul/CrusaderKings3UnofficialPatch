@@ -3797,6 +3797,16 @@ hunt.1003 = {
 			}
 			text = hunt.1003.d.bad
 		}
+		name = { #Unop The target may be neither friendly nor hostile, e.g. with impose_obedience_intent
+			trigger = {
+				hunt_pertinent_friendly_trigger = no
+				hunt_pertinent_hostile_trigger = no
+				NOT = {
+					hunt_small_game_trigger = { VAR = scope:activity.var:animal_type }
+				}
+			}
+			text = hunt.1003.d.good
+		}
 		name = {
 			trigger = {
 				hunt_small_game_trigger = { VAR = scope:activity.var:animal_type }
@@ -3815,9 +3825,12 @@ hunt.1003 = {
 					intent_target = scope:pertinent
 				}
 				AND = {
+					this != scope:pertinent #Unop scope:pertinent is the host if there is no intent target
 					exists = scope:activity.var:animal_type
-					scope:activity.var:animal_type = flag:boar
-					scope:activity.var:animal_type = flag:bison
+					OR = { #Unop Missing OR
+						scope:activity.var:animal_type = flag:boar
+						scope:activity.var:animal_type = flag:bison
+					}
 				}
 			}
 		}
