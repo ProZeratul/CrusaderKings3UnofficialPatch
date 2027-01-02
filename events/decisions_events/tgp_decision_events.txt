@@ -1036,7 +1036,6 @@ tgp_decision_events.0200 = {
                 even_if_dead = yes
                 limit = {
                     is_grandparent_of = scope:target_child
-                    can_reincarnate_trigger = yes #Unop: Sync with the other reincarnation (birth.8001)
                     sex_same_as = scope:target_child
                 }
                 add_to_list = grandparents_and_great_grandparents
@@ -1044,7 +1043,6 @@ tgp_decision_events.0200 = {
             every_great_grandparent = {
                 even_if_dead = yes
                 limit = {
-                    can_reincarnate_trigger = yes #Unop: Sync with the other reincarnation (birth.8001)
                     sex_same_as = scope:target_child
                 }
                 add_to_list = grandparents_and_great_grandparents
@@ -1089,6 +1087,10 @@ tgp_decision_events.0200 = {
                     modifier = {
                         highest_held_title_tier >= tier_county
                         add = 4
+                    }
+                    modifier = { #Unop Prefer ancestors with a trait to inherit, as in birth.8001, but the decision accepts any
+                        can_reincarnate_trigger = no
+                        factor = 0.01
                     }
                 }
                 #debug_log = "Finding ancestor" #Unop: Disable logging
