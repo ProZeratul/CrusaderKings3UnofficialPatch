@@ -7271,6 +7271,7 @@ leverage_charter_authority_interaction = {
 	is_shown = {
 		scope:recipient = {
 			government_has_flag = government_is_merchant
+			exists = domicile #Unop Courtiers of a merchant share their government but don't own a company
 			NOT = { this = scope:actor }
 		}
 	}
@@ -7962,6 +7963,7 @@ merge_company_interaction = {
 		scope:actor = { government_has_flag = government_is_merchant }
 		scope:recipient = {
 			government_has_flag = government_is_merchant
+			exists = domicile #Unop Courtiers of a merchant share their government but don't own a company
 			is_ai = yes
 			is_house_head = yes
 			NOR = {
@@ -11148,6 +11150,7 @@ grant_toll_exception_interaction = {
 	is_shown = {
 		scope:recipient = {
 			government_allows = profit_trade_routes
+			is_ruler = yes #Unop Courtiers share their court owner's government but can't own trade routes
 			NOT = {
 				suzerain ?= scope:actor
 			}
