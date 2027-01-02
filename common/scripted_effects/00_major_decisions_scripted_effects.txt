@@ -3310,16 +3310,16 @@ restore_holy_roman_empire_decision_scripted_effect = {
 	}
 
 	#Make Germany inalienable.
-	if = {
-		limit = {
-			any_vassal = { has_title = title:k_east_francia }
-		}
-		destroy_title = title:k_east_francia
-	}
-	else_if = {
-		limit = { has_title = title:k_east_francia }
-		hidden_effect = { destroy_title = title:k_east_francia } # hidden as included in other tooltips
-	}
+	#if = { #Unop Moved below the de jure changes, which check who holds East Francia
+	#	limit = {
+	#		any_vassal = { has_title = title:k_east_francia }
+	#	}
+	#	destroy_title = title:k_east_francia
+	#}
+	#else_if = {
+	#	limit = { has_title = title:k_east_francia }
+	#	hidden_effect = { destroy_title = title:k_east_francia } # hidden as included in other tooltips
+	#}
 	#Sort title laws.
 	title:e_hre = {
 		add_title_law = princely_elective_succession_law
@@ -3438,6 +3438,19 @@ restore_holy_roman_empire_decision_scripted_effect = {
 				}
 			}
 		}
+	} #Unop Split the hidden effect, so that destroying a vassal's East Francia stays visible
+	#Make Germany inalienable.
+	if = { #Unop Moved from above
+		limit = {
+			any_vassal = { has_title = title:k_east_francia }
+		}
+		destroy_title = title:k_east_francia
+	}
+	else_if = {
+		limit = { has_title = title:k_east_francia }
+		hidden_effect = { destroy_title = title:k_east_francia } # hidden as included in other tooltips
+	}
+	hidden_effect = { #Unop
 		# Destroy vassals' kingdoms
 		every_vassal = {
 			limit = { is_ai = yes }
