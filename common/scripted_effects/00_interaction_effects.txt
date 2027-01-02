@@ -4578,6 +4578,15 @@ seek_indulgences_interaction_effect = {
 
 hof_ask_for_gold_interaction_effect = {
 	scope:recipient = {
+		if = { #Unop Save the amount before paying, as religious_interaction.3 shows this effect again afterwards
+			limit = {
+				NOT = { exists = scope:unop_ask_for_gold_amount }
+			}
+			save_scope_value_as = {
+				name = unop_ask_for_gold_amount
+				value = hof_ask_for_gold_request_value
+			}
+		}
 		if = {
 			limit = {
 				has_treasury = yes
@@ -4591,14 +4600,14 @@ hof_ask_for_gold_interaction_effect = {
 				# Theocrats receiving Treasury should should get it as Treasury (it's still church money)
 				pay_treasury_or_gold = {
 					target = scope:actor
-					value = hof_ask_for_gold_request_value
+					value = scope:unop_ask_for_gold_amount #Unop Use the saved amount
 				}
 			}
 			else = {
 				# Non-Theocrats receiving Treasury should should receive it as Gold, even if they have Treasury (ex: Admin)
 				pay_treasury_to_gold = {
 					target = scope:actor
-					value = hof_ask_for_gold_request_value
+					value = scope:unop_ask_for_gold_amount #Unop Use the saved amount
 				}
 			}
 		}
@@ -4606,7 +4615,7 @@ hof_ask_for_gold_interaction_effect = {
 			# Gold sent is always received as Gold (it is not "church money" as a concept)
 			pay_short_term_gold = {
 				target = scope:actor
-				gold = hof_ask_for_gold_request_value
+				gold = scope:unop_ask_for_gold_amount #Unop Use the saved amount
 			}
 		}
 		if = {
