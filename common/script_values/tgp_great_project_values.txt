@@ -101,8 +101,19 @@ common_great_project_construction_time_multiplier_value = {
 	value = 1
 	if = {
 		limit = {
-			top_participant_group:dynastic_cycle ?= {
-				has_participant_group_parameter = dynastic_cycle_imperial_buildings_increased_build_speed
+			OR = { #Unop Apply the Son of Heaven's reduction also to his ministers and diarch
+				top_participant_group:dynastic_cycle ?= {
+					has_participant_group_parameter = dynastic_cycle_imperial_buildings_increased_build_speed
+				}
+				AND = {
+					OR = {
+						tgp_is_any_minister = yes
+						is_diarch_of_target = top_liege
+					}
+					top_liege.top_participant_group:dynastic_cycle ?= {
+						has_participant_group_parameter = dynastic_cycle_imperial_buildings_increased_build_speed
+					}
+				}
 			}
 		}
 		add = -0.5
