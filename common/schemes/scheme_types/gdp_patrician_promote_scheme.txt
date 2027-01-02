@@ -168,8 +168,19 @@
 					}
 					custom_tooltip = scheme_owner_unavailable
 				}
-				else = {
+				else_if = { #Unop Check the condition, the scheme may also have been abandoned
+					limit = {
+						scope:target = {
+							NOR = {
+								this = scope:owner
+								gdp_is_in_same_republic_as_trigger = { CHARACTER = scope:owner }
+							}
+						}
+					}
 					custom_tooltip = patrician_promote_target_left_republic
+				}
+				else = {
+					custom_tooltip = scheme_cancelled
 				}
 			}
 		}

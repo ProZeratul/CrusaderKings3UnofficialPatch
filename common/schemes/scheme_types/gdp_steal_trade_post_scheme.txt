@@ -292,8 +292,25 @@ steal_trade_post = {
 					}
 					custom_tooltip = scheme_target_not_patrician
 				}
-				else = { # The trade post itself is gone or has changed hands
+				else_if = { #Unop Add the missing reason for an unavailable owner
+					limit = {
+						scope:owner = { NOT = { gdp_steal_trade_post_scheme_owner_valid_trigger = yes } }
+					}
+					custom_tooltip = scheme_owner_unavailable
+				}
+				else_if = { # The trade post itself is gone or has changed hands #Unop Check the condition, the scheme may also have been abandoned
+					limit = {
+						scope:scheme.var:target_trade_post ?= {
+							NAND = {
+								exists = trade_post_district
+								trade_post_owner ?= scope:target
+							}
+						}
+					}
 					custom_tooltip = scheme_target_trade_post_lost
+				}
+				else = {
+					custom_tooltip = scheme_cancelled
 				}
 			}
 		}
