@@ -3696,7 +3696,7 @@ hook_for_vote_interaction_ai_modifier = {
 	}
 	modifier = { #Raw Opinion bonus (positive)
 		scope:actor = {
-			#Unop: NOT was missing so it's evaluiated only for rivals with positive opinion, despite comment stating otherwise
+			#Unop: NOT was missing, so this applied only to rivals
 			NOT = { has_relation_rival = scope:target } #Completely removed for rivals.
 		}
 		scope:actor = {
@@ -3821,7 +3821,7 @@ elector_voting_pattern_confederation_modifier = {
 		desc = tooltip_confederation_bad_prowess_tt
 		scope:candidate = { #Unop: was checking elector prowess, changed to candidate prowess
 			prowess < mediocre_skill_rating
-			prowess > low_skill_rating
+			prowess >= low_skill_rating #Unop: was >, which skipped candidates with exactly this prowess
 		}
 		add = -10
 	}
