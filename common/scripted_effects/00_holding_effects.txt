@@ -1,0 +1,127 @@
+﻿holding_pre_feudalize_effect = {
+	if = { #Unop Remove the Port, other holding types need an Urban Housing district for it
+		limit = {
+			has_holding_type = tribal_holding
+			province_has_district = port_district
+		}
+		remove_district_type = port_district
+	}
+	county = {
+		if = {
+			limit = { has_county_modifier = mpo_siberian_permafrost_modifier }
+			remove_county_modifier = mpo_siberian_permafrost_modifier
+		}
+		else_if = {
+			limit = { has_county_modifier = mpo_siberian_permafrost_modifier_bad }
+			remove_county_modifier = mpo_siberian_permafrost_modifier_bad
+		}
+		if = {
+			limit = {
+				prev = { holding_is_nomad = yes }
+				NOT = { has_variable = was_razed }
+				culture != holder.culture
+			}
+			if = {
+				limit = { culture = { has_same_culture_heritage = prev.holder.culture } }
+				add_county_modifier = {
+					modifier = mpo_feudalize_nomadic_land_modifier
+					years = 5
+				}
+			}
+			else = {
+				add_county_modifier = {
+					modifier = mpo_feudalize_nomadic_land_modifier
+					years = 30
+				}
+			}
+		}
+		if = {
+			limit = { NOT = { exists = scope:actor } }
+			holder = { save_scope_as = actor }
+		}
+		tgp_silk_road_feudalize_holding_effect = yes
+		if = {
+			limit = {
+				holder != scope:actor
+				NOT = { exists = scope:feudalize_without_opinion }
+			}
+			holder = {
+				# Add some opinion to make it worthwhile
+				add_opinion = {
+					target = scope:actor
+					modifier = grateful_opinion
+					opinion = 30
+				}
+			}
+		}
+	}
+}
+
+# Province scope. Turns a tribal holding into $HOLDING$ and keeps its building levels as generated buildings
+holding_convert_tribal_keeping_buildings_effect = {
+	set_variable = {
+		name = tribal_to_feudal_building_level
+		value = combined_building_level
+		days = 1
+	}
+	holding_pre_feudalize_effect = yes
+	set_holding_type = $HOLDING$
+	while = {
+		limit = {
+			var:tribal_to_feudal_building_level > 1
+		}
+		generate_building = yes
+		change_variable = {
+			name = tribal_to_feudal_building_level
+			subtract = 1
+		}
+	}
+	remove_variable = tribal_to_feudal_building_level
+}
+
+holding_pre_tribalize_effect = {
+	county = {
+		if = {
+			limit = {
+				prev = { holding_is_nomad = yes }
+				NOT = { has_variable = was_razed }
+				culture != holder.culture
+			}
+			add_county_modifier = {
+				modifier = mpo_feudalize_nomadic_land_modifier
+				years = 5
+			}
+		}
+	}
+}
+
+clan_convert_capital_effect = {
+	capital_province ?= {
+		if = {
+			limit = {
+				NOR = { 
+					has_holding_type = temple_citadel_holding
+					has_holding_type = castle_holding
+				}
+			}
+			custom_tooltip = realm_capital_will_change_to_castle
+			hidden_effect = {
+				if = {
+					limit = { holding_is_tribal = yes }
+					holding_pre_feudalize_effect = yes
+				}
+				set_holding_type = castle_holding
+			}
+		}
+	}
+}
+
+remove_preserved_wilderness_effect = {
+	if = {
+		limit = {
+			has_holding = yes
+			has_province_modifier = preserved_wilderness_modifier
+		}
+		remove_province_modifier = preserved_wilderness_modifier
+	}
+}
