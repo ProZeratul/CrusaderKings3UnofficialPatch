@@ -371,6 +371,7 @@ bp2_decision.0002 = { #rites of passage
 		if = {
 			limit = {
 				is_landed = yes
+				is_available = yes #Unop Match the decision's is_valid
 				character_can_rites_of_passage_trigger = yes
 			}
 			save_scope_as = teentribal
@@ -378,12 +379,14 @@ bp2_decision.0002 = { #rites of passage
 		else_if = {
 			limit = {
 				any_child = {
+					is_available = yes #Unop Match the decision's is_valid
 					character_can_rites_of_passage_trigger = yes
 				}
 			}
 			save_scope_as = liege
 			random_child = {
 				limit = {	
+					is_available = yes #Unop Match the decision's is_valid
 					character_can_rites_of_passage_trigger = yes
 				}
 				weight = {
@@ -408,6 +411,7 @@ bp2_decision.0002 = { #rites of passage
 			limit = {
 				any_courtier = {
 					is_hostage_of = root
+					is_available = yes #Unop Match the decision's is_valid
 					character_can_rites_of_passage_trigger = yes
 				}
 			}
@@ -415,6 +419,7 @@ bp2_decision.0002 = { #rites of passage
 			random_courtier = {
 				limit = {
 					is_hostage_of = root
+					is_available = yes #Unop Match the decision's is_valid
 					character_can_rites_of_passage_trigger = yes
 				}
 				weight = {
