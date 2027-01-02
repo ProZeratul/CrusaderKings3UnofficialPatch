@@ -2896,7 +2896,19 @@ disease_treatment_results_effect = {
 	#RISKY TREATMENT: DETERMINING TREATMENT STRATEGY AND REMOVING BODY PART
 	if = {
 		limit = { scope:treatment_result_treatment = flag:risky }
-		custom_tooltip = unop_treatment_consequences_tt #Unop The tooltip rolls separately from the effect, so announce the actual result with a toast
+		if = { #Unop The tooltip rolls separately from the effect, so announce the actual result with a toast
+			limit = {
+				OR = { #Otherwise only medicine is possible
+					has_amputation_type_disease_trigger = yes
+					has_disfigurement_type_disease_trigger = yes
+					AND = {
+						scope:treatment_result_outcome = flag:failure
+						scope:physician = { NOT = { has_trait = lifestyle_physician } }
+					}
+				}
+			}
+			custom_tooltip = unop_treatment_consequences_tt
+		}
 		hidden_effect = {
 			random_list = {
 				1 = { #Medicine
@@ -3531,7 +3543,16 @@ wound_treatment_results_effect = {
 	#RISKY TREATMENT: DETERMINING TREATMENT STRATEGY AND REMOVING BODY PART
 	if = {
 		limit = { scope:treatment_result_treatment = flag:risky }
-		custom_tooltip = unop_treatment_consequences_tt #Unop The tooltip rolls separately from the effect, so announce the actual result with a toast
+		if = { #Unop The tooltip rolls separately from the effect, so announce the actual result with a toast
+			limit = { #Otherwise only medicine is possible, a success has already removed any infection or gangrene
+				scope:treatment_result_outcome = flag:failure
+				OR = {
+					has_infected_or_gangrenous_wound_trigger = yes
+					scope:physician = { NOT = { has_trait = lifestyle_physician } }
+				}
+			}
+			custom_tooltip = unop_treatment_consequences_tt
+		}
 		hidden_effect = {
 			random_list = {
 				1 = { #Medicine
