@@ -2893,7 +2893,7 @@ scripted_trigger bp1_yearly_9019_spouse_trigger = {
 		AND = {
 			rite = { rite_has_parameter = homosexuality_accepted }
 			NOT = {
-				trait_is_shunned_in_rite_trigger = {
+				trait_is_shunned_or_criminal_in_rite_trigger = { #Unop Check for criminal adultery too, not only shunned
 					TRAIT = trait:adulterer
 					RITE = root.rite
 					GENDER_CHARACTER = root
