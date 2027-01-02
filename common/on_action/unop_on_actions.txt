@@ -19,10 +19,19 @@ on_game_start = {
 	on_actions = { unop_governor_fallback_succession_game_start }
 }
 on_title_gain = {
-	on_actions = { unop_governor_fallback_succession_update }
+	on_actions = {
+		unop_governor_fallback_succession_update
+		unop_governor_liege_check
+	}
 }
 on_vassal_change = {
-	on_actions = { unop_governor_fallback_succession_update }
+	on_actions = {
+		unop_governor_fallback_succession_update
+		unop_governor_liege_save_on_vassal_change
+	}
+}
+on_death = {
+	on_actions = { unop_governor_liege_save_on_death }
 }
 on_government_change = {
 	on_actions = { unop_governor_fallback_succession_update }
@@ -44,5 +53,74 @@ unop_governor_fallback_succession_game_start = {
 unop_governor_fallback_succession_update = {
 	effect = {
 		unop_update_governor_fallback_succession_effect = yes
+	}
+}
+
+#Unop Move appointed governors under the liege of the previous governor where the engine doesn't, see unop_move_governor_under_previous_governor_liege_effect
+# root = the dying character
+unop_governor_liege_save_on_death = {
+	trigger = { is_governor = yes }
+	effect = {
+		every_held_title = {
+			limit = { tier = root.highest_held_title_tier }
+			set_variable = {
+				name = unop_previous_governor_liege
+				value = root.liege
+				days = 3
+			}
+		}
+	}
+}
+
+# root = the vassal
+# scope:old_liege = their previous liege
+unop_governor_liege_save_on_vassal_change = {
+	trigger = {
+		government_has_mechanic = administrative
+		exists = scope:old_liege
+		NOT = { has_variable = unop_old_liege } # Keep the first one if the liege changes more than once
+	}
+	effect = {
+		set_variable = {
+			name = unop_old_liege
+			value = scope:old_liege
+			days = 3
+		}
+	}
+}
+
+# root = the new holder
+# scope:title = the new title
+# scope:previous_holder = the previous holder, might be dead
+unop_governor_liege_check = {
+	trigger = {
+		OR = {
+			scope:transfer_type = flag:appointment_succession
+			scope:transfer_type = flag:stepped_down
+		}
+		government_has_mechanic = administrative
+		scope:title = {
+			tier = root.highest_held_title_tier
+			is_landless_type_title = no
+			is_noble_family_title = no
+		}
+	}
+	effect = {
+		trigger_event = { # Wait until the engine is done with the lieges of both governors
+			on_action = unop_governor_liege_check_delayed
+			days = 1
+		}
+	}
+}
+
+# root = the new holder
+unop_governor_liege_check_delayed = {
+	trigger = {
+		is_alive = yes
+		is_governor = yes
+		scope:title.holder ?= root
+	}
+	effect = {
+		unop_move_governor_under_previous_governor_liege_effect = yes
 	}
 }
