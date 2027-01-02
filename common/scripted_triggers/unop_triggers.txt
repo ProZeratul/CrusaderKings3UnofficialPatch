@@ -72,3 +72,21 @@ unop_bp2_war_hostage_to_decide_trigger = {
 	}
 	$WAR$ ?= { is_participant = scope:unop_hostage_home_court }
 }
+
+# Child scope: has a dead grandparent or great-grandparent of the same sex.
+# Keep in sync with the ancestor search in tgp_decision_events.0200
+unop_has_reincarnation_ancestor_trigger = {
+	save_temporary_scope_as = unop_reincarnated_child
+	OR = {
+		any_grandparent = {
+			even_if_dead = yes
+			is_alive = no
+			sex_same_as = scope:unop_reincarnated_child
+		}
+		any_great_grandparent = {
+			even_if_dead = yes
+			is_alive = no
+			sex_same_as = scope:unop_reincarnated_child
+		}
+	}
+}

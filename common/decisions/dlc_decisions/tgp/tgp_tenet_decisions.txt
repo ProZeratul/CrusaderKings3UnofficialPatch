@@ -34,22 +34,7 @@ tgp_divine_reincarnation_decision = {
 					this = root.primary_heir
 					root = { has_relation_favorite_child = prev } #Unop Is root's favorite child, root holds the relation
 				}
-				save_temporary_scope_as = child_check
-				any_close_or_extended_family_member = {
-					even_if_dead = yes
-					is_alive = no
-					sex_same_as = scope:child_check
-					OR = {
-						is_grandparent_of = scope:child_check
-						AND = {
-							is_grandparent_of = scope:child_check
-							any_parent = { 
-								is_alive = no
-								sex_same_as = scope:child_check
-							}
-						}
-					}
-				}
+				unop_has_reincarnation_ancestor_trigger = yes #Unop Accept also a dead great-grandparent whose child is still alive
 			}
 		}
 	}
@@ -72,6 +57,7 @@ tgp_divine_reincarnation_decision = {
 						is_adult = no
 						faith = root.faith
 						NOT = { has_trait = reincarnation }
+						unop_has_reincarnation_ancestor_trigger = yes #Unop Check the ancestor of the chosen child, as the tooltip says
 					}
 				}
 			}
@@ -92,6 +78,7 @@ tgp_divine_reincarnation_decision = {
 						faith = root.faith
 						NOT = { has_trait = reincarnation }
 						this != root.primary_heir
+						unop_has_reincarnation_ancestor_trigger = yes #Unop Check the ancestor of the chosen child, as the tooltip says
 					}
 				}
 			}
