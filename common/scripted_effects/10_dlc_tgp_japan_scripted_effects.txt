@@ -3916,6 +3916,9 @@ tgp_renounce_estate_effect = {
 					name = retired_as_house_head
 					years = 1
 				}
+				primary_title ?= { #Unop the variable takes the retiree out of the republican election, so have the electors vote again before the title passes
+					every_elector = { recalculate_succession_election_vote = yes }
+				}
 				depose = yes
 			}
 			else = {
