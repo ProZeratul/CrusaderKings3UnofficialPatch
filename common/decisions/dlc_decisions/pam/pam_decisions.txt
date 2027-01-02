@@ -270,6 +270,7 @@ pam_mentor_sp_decision = {
 				NOT = { has_variable = pam_mentor_sp_taken_var }
 				OR = {
 					root.primary_heir ?= this
+					is_player_heir_of = root #Unop Accept also the player heir, who can't be made the favorite child
 					root = { has_relation_favorite_child = prev } #Unop Is root's favorite child, root holds the relation
 				}
 				spiritual_fulfillment < 75
@@ -295,7 +296,10 @@ pam_mentor_sp_decision = {
 				custom_tooltip = {
 					text = pam_mentor_sp_decision_primary_heir_tt
 					any_child = {
-						is_primary_heir_of = root
+						OR = { #Unop Accept also the player heir
+							is_primary_heir_of = root
+							is_player_heir_of = root
+						}
 						age >= 16
 						faith = root.faith
 						NOT = { has_variable = pam_mentor_sp_taken_var }

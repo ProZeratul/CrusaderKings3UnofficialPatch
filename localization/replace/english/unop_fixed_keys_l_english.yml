@@ -208,3 +208,15 @@
 
  #Unop: The modifier is given at game start to the counties in the permafrost region, not to the counties of this culture (see #1006)
  culture_parameter_permafrost_modifier_mechanic: "[counties|E] in the [GetGeographicalRegion('mpo_region_permafrost').GetName] [region|E] start with #V $mpo_siberian_permafrost_modifier$#! [modifier|E] that reduces [prosperity|E] and [control|E]. If the [holder|E] and [county|E] have [culture|E] with this [culture_tradition|E], #V $mpo_siberian_permafrost_modifier$#! does not lower [control|E] and provides bonuses."
+
+ #Unop: The decisions accept also the player heir (see #1090)
+ tgp_divine_reincarnation_decision_primary_heir_name: "Primary or Player Heir"
+ tgp_divine_reincarnation_decision_primary_heir_tt: "Your [primary_heir|E] or [player_heir|E] must:$tgp_divine_reincarnation_decision_requirements_tt$"
+ tgp_divine_reincarnation_decision_valid_child_tt: "You need to have a [child|E] that:\n$BULLET_WITH_TAB$Has the same [faith|E] as you\n$BULLET_WITH_TAB$Does not have the [GetTrait('reincarnation').GetName( GetNullCharacter )] [trait|E]\n$BULLET_WITH_TAB$Is either your [primary_heir|E], [player_heir|E], or [favorite_child|E]\n$BULLET_WITH_TAB$Has a same-gendered dead grandparent or great grandparent"
+ pam_mentor_sp_decision_tooltip_effect: "You will increase the [spiritual_fulfillment|E] of your [primary_heir|E], [player_heir|E], or [favorite_child|E]"
+ pam_mentor_sp_decision_valid_child_tt: "You need to have a [child|E] that:\n$BULLET_WITH_TAB$Has the same [faith|E] as you\n$BULLET_WITH_TAB$Is at least #V 16#! years old\n$BULLET_WITH_TAB$Is either your [primary_heir|E], [player_heir|E], or [favorite_child|E]\n$BULLET_WITH_TAB$Has a lower [spiritual_fulfillment|E] than #V 75#!\n$BULLET_WITH_TAB$Has not received spiritual guidance before"
+ pam_mentor_sp_decision_primary_heir_tt: "Your [primary_heir|E] or [player_heir|E] must:$pam_mentor_sp_decision_primary_requirements_tt$"
+ pam_mentor_sp_decision_primary_heir_name: "Primary or Player Heir"
+
+ #Unop: choose_favorite_interaction checks the player heir, not the primary heir
+ cant_already_be_your_heir: "#X Can't already be your [player_heir|E]#!"
