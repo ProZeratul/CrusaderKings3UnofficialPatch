@@ -764,8 +764,21 @@ pam_decision_events.0003 = {
 	
 	immediate = {
 		if = {
-			limit = { scope:primary_heir = yes }
+			limit = {
+				scope:primary_heir = yes
+				primary_heir ?= { #Unop Same conditions as in the decision, otherwise it's the player heir
+					is_child_of = root
+					age >= 16
+					faith = root.faith
+					NOT = { has_variable = pam_mentor_sp_taken_var }
+					spiritual_fulfillment < 75
+				}
+			}
 			primary_heir = { save_scope_as = target_child }
+		}
+		else_if = { #Unop The decision accepts also the player heir
+			limit = { scope:primary_heir = yes }
+			player_heir = { save_scope_as = target_child }
 		}
 		else = {
 			random_relation = {

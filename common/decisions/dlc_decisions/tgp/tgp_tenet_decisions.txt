@@ -32,6 +32,7 @@ tgp_divine_reincarnation_decision = {
 				NOT = { has_trait = reincarnation }
 				OR = {
 					this = root.primary_heir
+					is_player_heir_of = root #Unop Accept also the player heir, who can't be made the favorite child
 					root = { has_relation_favorite_child = prev } #Unop Is root's favorite child, root holds the relation
 				}
 				save_temporary_scope_as = child_check
@@ -68,7 +69,10 @@ tgp_divine_reincarnation_decision = {
 				custom_tooltip = {
 					text = tgp_divine_reincarnation_decision_primary_heir_tt
 					any_child = {
-						is_primary_heir_of = root
+						OR = { #Unop Accept also the player heir
+							is_primary_heir_of = root
+							is_player_heir_of = root
+						}
 						is_adult = no
 						faith = root.faith
 						NOT = { has_trait = reincarnation }

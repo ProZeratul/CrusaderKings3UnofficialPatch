@@ -1016,8 +1016,20 @@ tgp_decision_events.0200 = {
 
     immediate = {
 		if = {
-			limit = { scope:primary_heir = yes }
+			limit = {
+				scope:primary_heir = yes
+				primary_heir ?= { #Unop Same conditions as in the decision, otherwise it's the player heir
+					is_child_of = root
+					is_adult = no
+					faith = root.faith
+					NOT = { has_trait = reincarnation }
+				}
+			}
 			primary_heir = { save_scope_as = target_child }
+		}
+		else_if = { #Unop The decision accepts also the player heir
+			limit = { scope:primary_heir = yes }
+			player_heir = { save_scope_as = target_child }
 		}
 		else = {
 			random_relation = {
