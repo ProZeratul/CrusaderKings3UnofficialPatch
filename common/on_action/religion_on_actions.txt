@@ -27,6 +27,36 @@ on_faith_created = {
 				add_sanctified_for_faith = root
 			}
 		}
+		#Unop Faiths created by a rite diverging keep the holy sites their old faith added, as the engine copies only the database ones
+		if = {
+			limit = {
+				scope:diverged ?= yes
+				exists = scope:old_faith
+			}
+			scope:old_faith = {
+				every_holy_site = {
+					save_temporary_scope_as = unop_old_faith_holy_site
+					if = {
+						limit = {
+							root = {
+								NOT = { is_faith_holy_site = scope:unop_old_faith_holy_site }
+								list_size:holy_site < religion.holy_sites_max
+							}
+						}
+						if = {
+							limit = {
+								scope:old_faith = { is_faith_eminent_holy_site = scope:unop_old_faith_holy_site }
+								root = { list_size:eminent_holy_site < religion.eminent_holy_sites_max }
+							}
+							root = { add_eminent_holy_site = scope:unop_old_faith_holy_site }
+						}
+						else = {
+							root = { add_holy_site = scope:unop_old_faith_holy_site }
+						}
+					}
+				}
+			}
+		}
 		#Unop Carry over the old faith's used holy site kingdoms in which the new faith still has a holy site
 		scope:old_faith ?= {
 			if = {
