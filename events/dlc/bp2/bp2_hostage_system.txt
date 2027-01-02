@@ -19,15 +19,16 @@ scripted_effect bp2_new_war_joiner_save_hostages_effect = {
 	# Save our hostages from participants, who we have not previously spared
 	every_warden_hostage = {
 		limit = {
-			home_court ?= { is_at_war_with = root }
-			NOT = {
-				has_opinion_modifier = {
-					target = root
-					modifier = spared_me_opinion
-				}
-			}
-			save_temporary_scope_as = hostage_temp
-			scope:war = { is_participant = scope:hostage_temp.home_court }
+			unop_bp2_war_hostage_to_decide_trigger = { WARDEN = root WAR = scope:war } #Unop Moved to a scripted trigger, shared with the triggers of bp2_hostage_system.0120 and 0130
+			#home_court ?= { is_at_war_with = root }
+			#NOT = {
+			#	has_opinion_modifier = {
+			#		target = root
+			#		modifier = spared_me_opinion
+			#	}
+			#}
+			#save_temporary_scope_as = hostage_temp
+			#scope:war = { is_participant = scope:hostage_temp.home_court }
 		}
 		add_to_list = hostages
 	}
@@ -203,6 +204,13 @@ bp2_hostage_system.0100 = {
 	lower_left_portrait = scope:my_hostage
 	lower_right_portrait = scope:hostage_home_court
 	
+	trigger = { #Unop Fire only if immediate finds a hostage to decide about
+		any_warden_hostage = {
+			home_court ?= scope:defender
+			unop_bp2_war_hostage_to_decide_trigger = { WARDEN = root WAR = scope:war }
+		}
+	}
+	
 	immediate = {
 		# Tidy up previous scopes
 		every_in_list = {
@@ -358,6 +366,13 @@ bp2_hostage_system.0110 = {
 	}
 	lower_left_portrait = scope:my_hostage
 	lower_right_portrait = scope:attacker
+	
+	trigger = { #Unop Fire only if immediate finds a hostage to decide about
+		any_warden_hostage = {
+			home_court ?= scope:attacker
+			unop_bp2_war_hostage_to_decide_trigger = { WARDEN = root WAR = scope:war }
+		}
+	}
 	
 	immediate = {
 		# Tidy up previous scopes
@@ -528,11 +543,12 @@ bp2_hostage_system.0120 = {
 	lower_right_portrait = scope:hostage_home_court
 	
 	trigger = {
-		any_warden_hostage = {
-			home_court ?= { is_at_war_with = root }
-			save_temporary_scope_as = hostage_temp
+		any_warden_hostage = { #Unop Check the war for every hostage and skip spared ones, as bp2_new_war_joiner_save_hostages_effect does, so that it finds a hostage
+			unop_bp2_war_hostage_to_decide_trigger = { WARDEN = root WAR = scope:war }
+			#home_court ?= { is_at_war_with = root }
+			#save_temporary_scope_as = hostage_temp
 		}
-		scope:war = { is_participant = scope:hostage_temp.home_court }
+		#scope:war = { is_participant = scope:hostage_temp.home_court }
 	}
 	
 	immediate = {
@@ -622,7 +638,10 @@ bp2_hostage_system.0130 = {
 	cooldown = { days = 1 }
 	
 	trigger = {
-		any_warden_hostage = { home_court ?= scope:war_joiner }
+		any_warden_hostage = { #Unop Also check the war and the spared hostages as bp2_new_war_joiner_save_hostages_effect does, so that it finds a hostage
+			home_court ?= scope:war_joiner
+			unop_bp2_war_hostage_to_decide_trigger = { WARDEN = root WAR = scope:war }
+		}
 	}
 	
 	immediate = {

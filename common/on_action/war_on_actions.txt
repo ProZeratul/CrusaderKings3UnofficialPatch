@@ -157,6 +157,8 @@ on_join_war_as_secondary = {
 									is_at_war_with = root
 									save_temporary_scope_as = unop_enemy_warden
 								}
+								# Only if bp2_hostage_system.0130 fires for that enemy
+								unop_bp2_war_hostage_to_decide_trigger = { WARDEN = scope:unop_enemy_warden WAR = scope:war }
 								root = {
 									any_warden_hostage = { home_court ?= scope:unop_enemy_warden }
 								}
@@ -419,7 +421,10 @@ on_war_started = {
 					# Let defenders go first
 					NOT = {
 						scope:defender = {
-							any_warden_hostage = { home_court ?= scope:attacker }
+							any_warden_hostage = { #Unop Only if bp2_hostage_system.0110 fires for the defender
+								home_court ?= scope:attacker
+								unop_bp2_war_hostage_to_decide_trigger = { WARDEN = scope:defender WAR = scope:war }
+							}
 						}
 					}
 				}
