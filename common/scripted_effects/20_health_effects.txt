@@ -3866,20 +3866,22 @@ add_failed_treatment_of_kin_opinions_effect = {
 				if = {
 					limit = {
 						scope:sick_character = {
-							has_character_flag = die_risky_treatment
-							is_alive = no
-							has_character_flag = physician_used_wrong_method
-							scope:physician = { has_character_modifier = chastised_physician_modifier }
-							trigger_if = {
-								limit = { has_variable = treatment_strategy }
-								OR = {
-									var:treatment_strategy = flag:amputation
-									var:treatment_strategy = flag:disfigurement
-									var:treatment_strategy = flag:eye
-									var:treatment_strategy = flag:castration
-									var:treatment_strategy = flag:occult
-									var:treatment_strategy = flag:occult_cannibal
-									var:treatment_strategy = flag:occult_deviant
+							OR = { #Unop Add missing OR
+								has_character_flag = die_risky_treatment
+								has_character_flag = die_surgery #Unop Replace is_alive = no, the patient dies only later
+								has_character_flag = physician_used_wrong_method
+								scope:physician = { has_character_modifier = chastised_physician_modifier }
+								AND = { #Unop Use AND instead of trigger_if inside the OR, as in add_failed_treatment_of_me_opinions_effect
+									exists = var:treatment_strategy
+									OR = {
+										var:treatment_strategy = flag:amputation
+										var:treatment_strategy = flag:disfigurement
+										var:treatment_strategy = flag:eye
+										var:treatment_strategy = flag:castration
+										var:treatment_strategy = flag:occult
+										var:treatment_strategy = flag:occult_cannibal
+										var:treatment_strategy = flag:occult_deviant
+									}
 								}
 							}
 						}
