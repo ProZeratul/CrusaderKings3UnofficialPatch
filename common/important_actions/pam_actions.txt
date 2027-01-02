@@ -743,6 +743,7 @@ action_can_request_preach_legitimacy = {
 				NOT = { has_trait = excommunicated }
 				OR = {
 					any_powerful_vassal = {
+						liege ?= root #Unop Skip former vassals still in the powerful vassal list
 						NOT = {
 							root = {
 								meets_legitimacy_expectation_of = prev
