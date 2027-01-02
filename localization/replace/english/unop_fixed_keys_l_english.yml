@@ -208,3 +208,17 @@
 
  #Unop: The modifier is given at game start to the counties in the permafrost region, not to the counties of this culture (see #1006)
  culture_parameter_permafrost_modifier_mechanic: "[counties|E] in the [GetGeographicalRegion('mpo_region_permafrost').GetName] [region|E] start with #V $mpo_siberian_permafrost_modifier$#! [modifier|E] that reduces [prosperity|E] and [control|E]. If the [holder|E] and [county|E] have [culture|E] with this [culture_tradition|E], #V $mpo_siberian_permafrost_modifier$#! does not lower [control|E] and provides bonuses."
+
+ #Unop: One district serves all three tiers of the cathedral, so don't name or describe the Romanesque one (see #1153)
+ great_project_cathedral_01_district: "$game_concept_grand_cathedral$"
+ great_project_cathedral_01_district_desc_flavor: "The seat of a bishop and a beacon for Christian pilgrims, where sacred relics and altars await the faithful."
+ TRAVEL_POINT_OF_INTEREST_TT_poi_grand_cathedral: "$game_concept_grand_cathedral$"
+ action_can_upgrade_great_cathedral_label: "@great_project_icon!You can raise or expand your $game_concept_grand_cathedral$"
+ #Unop: Use the texts of the district instead of its tier 1 building, which may have been upgraded
+ MAP_ICON_GREAT_DISTRICT: "#T [DistrictType.GetNameNoTooltip]#!\n[DistrictType.GetFlavorDescription]\n\n[SelectLocalization( And( Not( GreatDistrictIcon.IsBuilt ), GreatDistrictIcon.CanConstruct ), 'MAP_ICON_UNIQUE_DISTRICT_CAN_BUILD', '' )][SelectLocalization( And( Not( GreatDistrictIcon.IsBuilt), Not( GreatDistrictIcon.CanConstruct ) ), 'MAP_ICON_UNIQUE_DISTRICT_CANT_BUILD', '' )][SelectLocalization( And( GreatDistrictIcon.IsBuilt, Not( GreatDistrictIcon.IsEnabled ) ), 'MAP_ICON_UNIQUE_DISTRICT_CANT_USE', '' )]\n[GreatDistrictIcon.GetEffect]"
+ #Unop: Likewise for special districts named after the first tier of their building
+ palace_of_ctesiphon_01_district: "Palace of Ctesiphon"
+ palace_of_ctesiphon_01_district_desc_flavor: "This ancient edifice was the ceremonial seat of the Sasanian kings of kings. Much material was taken for the founding of Baghdad, and the people scattered to the four winds."
+ church_of_the_theotokos_district: "$parthenon$"
+ church_of_the_theotokos_district_desc_flavor: "These majestic columns and walls, raised more than 1000 years ago, have withstood the test of time and still protect the homes of the faithful from above."
+ wawel_cathedral_01_district: "Church of St Mary and St Alexius"
