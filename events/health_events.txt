@@ -9109,9 +9109,11 @@ health.3201 = {
 			triggered_desc = {
 				trigger = {
 					scope:sick_character = {
-							var:treatment_strategy = flag:occult
-							var:treatment_strategy = flag:occult_cannibal
-							var:treatment_strategy = flag:occult_deviant
+							OR = { #Unop Add missing OR
+								var:treatment_strategy = flag:occult
+								var:treatment_strategy = flag:occult_cannibal
+								var:treatment_strategy = flag:occult_deviant
+							}
 						}
 				}
 				desc = {
@@ -9152,7 +9154,7 @@ health.3201 = {
 
 	immediate = {
 		scope:sick_character.location ?= { save_scope_as = background_terrain_scope }
-		disease_treatment_result_tooltip_effect = { TREATMENT = risky OUTCOME = failure }
+		disease_treatment_result_tooltip_effect = { TREATMENT = mystic OUTCOME = failure } #Unop Use mystic instead of risky
 	}
 
 	#Chastise
