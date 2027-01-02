@@ -3450,7 +3450,7 @@ contract_assistance_interaction = {
 			custom_tooltip = {
 				text = contract_assistance_tier_too_high_tt
 				OR = {
-					highest_held_title_tier = tier_county
+					#highest_held_title_tier = tier_county #Unop Don't exempt counts from the rank and size limit
 					highest_held_title_tier >= scope:actor.highest_held_title_tier
 					sub_realm_size >= scope:actor.sub_realm_size
 				}
