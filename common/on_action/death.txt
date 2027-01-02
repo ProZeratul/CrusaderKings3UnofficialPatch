@@ -1334,6 +1334,20 @@ on_death = {
 				}
 			}
 		}
+		#Unop Clear the waiting party's variable, which otherwise blocks new guardianship offers for up to 2 years
+		var:ward_travelling_to_guardian ?= {
+			if = {
+				limit = { var:guardian_waiting_for_ward ?= root }
+				remove_variable = guardian_waiting_for_ward
+			}
+		}
+		var:guardian_travelling_to_ward ?= {
+			if = {
+				limit = { var:ward_waiting_for_guardian ?= root }
+				remove_variable = ward_waiting_for_guardian
+				remove_variable = character_making_education_request
+			}
+		}
 
 		# BP2
 		if = { # Hostage travel
