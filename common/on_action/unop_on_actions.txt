@@ -19,7 +19,10 @@ on_game_start = {
 	on_actions = { unop_governor_fallback_succession_game_start }
 }
 on_title_gain = {
-	on_actions = { unop_governor_fallback_succession_update }
+	on_actions = {
+		unop_governor_step_down_from_old_titles # Before the fallback update, as it needs the heirs from before the appointment
+		unop_governor_fallback_succession_update
+	}
 }
 on_vassal_change = {
 	on_actions = { unop_governor_fallback_succession_update }
@@ -44,5 +47,39 @@ unop_governor_fallback_succession_game_start = {
 unop_governor_fallback_succession_update = {
 	effect = {
 		unop_update_governor_fallback_succession_effect = yes
+	}
+}
+
+#Unop Make appointed governors give up their old titles where the engine doesn't, see unop_governor_step_down_from_old_titles_effect
+# root = the new holder
+# scope:title = the new title
+unop_governor_step_down_from_old_titles = {
+	trigger = {
+		OR = {
+			scope:transfer_type = flag:appointment_succession
+			scope:transfer_type = flag:stepped_down
+		}
+		main_administrative_tier = tier_duchy
+		NOT = { government_allows = admin_allows_holding_multiple_primary_tier_titles }
+		scope:title = {
+			tier >= tier_duchy
+			tier = root.highest_held_title_tier
+			is_landless_type_title = no
+			is_noble_family_title = no
+		}
+	}
+	effect = {
+		unop_mark_old_governor_titles_effect = yes
+		trigger_event = { # Wait for the engine's own step-down and for the titles that come with the new one
+			on_action = unop_governor_step_down_from_old_titles_delayed
+			days = 1
+		}
+	}
+}
+
+# root = the new holder
+unop_governor_step_down_from_old_titles_delayed = {
+	effect = {
+		unop_governor_step_down_from_old_titles_effect = yes
 	}
 }

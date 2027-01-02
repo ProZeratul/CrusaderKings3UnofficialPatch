@@ -57,6 +57,24 @@ unop_should_become_steppe_admin_trigger = {
 	}
 }
 
+# Title scope: a title that root held before being appointed governor of another one, see unop_mark_old_governor_titles_effect
+unop_is_old_governor_title_trigger = {
+	var:unop_old_governor ?= root
+	var:unop_old_governor_heir ?= {
+		is_alive = yes
+		this != root
+		OR = {
+			this = root.top_liege # Can be the fallback heir
+			NOT = { # Appointed to another title of the new one's tier in the meantime, so the heir is out of date
+				any_held_title = {
+					tier >= root.highest_held_title_tier
+					recent_history = { days = 2 }
+				}
+			}
+		}
+	}
+}
+
 # Hostage scope: a hostage of $WARDEN$ whose home court fights $WARDEN$ in $WAR$, and whom $WARDEN$ hasn't spared before.
 # Taken from bp2_new_war_joiner_save_hostages_effect, so that the BP2 war hostage events fire only when their effects find a hostage
 unop_bp2_war_hostage_to_decide_trigger = {
