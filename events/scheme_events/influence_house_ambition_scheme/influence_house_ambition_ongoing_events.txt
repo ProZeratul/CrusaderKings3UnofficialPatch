@@ -42,21 +42,21 @@ scripted_effect influence_house_ambition_trait_bonus_effect = {
 	}
 	## Character is easy to look at
 	if = {
-		limit = { has_trait = beauty_good_1 }
+		limit = { has_trait = beauty_good } #Unop Include all trait levels
 		scope:scheme = {
 			add_scheme_modifier = { type = gdp_beautiful_arguments_modifier }
 		}
 	}
 	## Character is hard to look at
 	if = {
-		limit = { has_trait = beauty_bad_1 }
+		limit = { has_trait = beauty_bad } #Unop Include all trait levels
 		scope:scheme = {
 			add_scheme_modifier = { type = gdp_ugly_arguments_modifier }
 		}
 	}
 	## Character is Smart!
 	if = {
-		limit = { has_trait = intellect_good_1 }
+		limit = { has_trait = intellect_good } #Unop Include all trait levels
 		scope:scheme = {
 			add_scheme_progress = {
 				value = scheme_progress_loss
@@ -68,7 +68,7 @@ scripted_effect influence_house_ambition_trait_bonus_effect = {
 	}
 	## Character is kind of dumb
 	if = {
-		limit = { has_trait = intellect_bad_1 }
+		limit = { has_trait = intellect_bad } #Unop Include all trait levels
 		scope:scheme = {
 			add_scheme_modifier = { type = gdp_advise_of_a_fool_modifier }
 		}
