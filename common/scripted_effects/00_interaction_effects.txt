@@ -3578,9 +3578,16 @@ ask_for_pardon_interaction_effect = {
 	if = {
 		limit = {
 			always = scope:hook
-			scope:puppet_or_actor = { # TO make sure you still have a hook on them
-				has_usable_hook = scope:recipient
+			OR = { #Unop True in the acceptance letter too, which shows this effect after using the hook
+				scope:puppet_or_actor = { # TO make sure you still have a hook on them
+					has_usable_hook = scope:recipient
+				}
+				exists = scope:unop_hook_used
 			}
+		}
+		save_scope_value_as = { #Unop Remember it for the acceptance letter
+			name = unop_hook_used
+			value = yes
 		}
 		scope:puppet_or_actor = {
 			use_hook = scope:recipient
@@ -4631,11 +4638,18 @@ hof_ask_for_gold_interaction_effect = {
 					}
 				}
 				intrigue > high_skill_rating
-				NOT = {
-					any_hooked_character = {
-						this = scope:actor
+				OR = { #Unop True in the acceptance letter too, which shows this effect after adding the hook
+					NOT = {
+						any_hooked_character = {
+							this = scope:actor
+						}
 					}
+					exists = scope:unop_recipient_gained_hook
 				}
+			}
+			save_scope_value_as = { #Unop Remember it for the acceptance letter
+				name = unop_recipient_gained_hook
+				value = yes
 			}
 			add_hook = {
 				type = favor_hook
@@ -4664,7 +4678,14 @@ hof_ask_for_gold_interaction_effect = {
 		if = {
 			limit = {
 				always = scope:hook
-				has_usable_hook = scope:recipient
+				OR = { #Unop True in the acceptance letter too, which shows this effect after using the hook
+					has_usable_hook = scope:recipient
+					exists = scope:unop_hook_used
+				}
+			}
+			save_scope_value_as = { #Unop Remember it for the acceptance letter
+				name = unop_hook_used
+				value = yes
 			}
 			use_hook = scope:recipient
 		}
@@ -5859,11 +5880,18 @@ ep3_hof_ask_for_influence_interaction_effect = {
 					}
 				}
 				intrigue > decent_skill_rating
-				NOT = {
-					any_hooked_character = {
-						this = scope:actor
+				OR = { #Unop True in the acceptance letter too, which shows this effect after adding the hook
+					NOT = {
+						any_hooked_character = {
+							this = scope:actor
+						}
 					}
+					exists = scope:unop_recipient_gained_hook
 				}
+			}
+			save_scope_value_as = { #Unop Remember it for the acceptance letter
+				name = unop_recipient_gained_hook
+				value = yes
 			}
 			add_hook = {
 				type = favor_hook
