@@ -59,9 +59,13 @@ holding_convert_tribal_keeping_buildings_effect = {
 	}
 	holding_pre_feudalize_effect = yes
 	set_holding_type = $HOLDING$
+	change_variable = { #Unop Don't generate the levels that survived the conversion again
+		name = tribal_to_feudal_building_level
+		subtract = combined_building_level
+	}
 	while = {
 		limit = {
-			var:tribal_to_feudal_building_level > 1
+			var:tribal_to_feudal_building_level > 0 #Unop 1 -> 0, the new holding's own level is already subtracted
 		}
 		generate_building = yes
 		change_variable = {

@@ -1296,7 +1296,7 @@ change_capital_holding_to_citadel_effect = {
 					days = 1
 				}
 				if = {
-					limit = { var:new_generic_to_mandala_building_level < var:generic_to_mandala_building_level }
+					limit = { var:new_generic_to_mandala_building_level <= var:generic_to_mandala_building_level } #Unop < -> <=, if no level was lost, none should be generated
 					change_variable = {
 						name = generic_to_mandala_building_level
 						subtract = var:new_generic_to_mandala_building_level
@@ -1350,6 +1350,10 @@ change_tribal_holdings_to_citadels_effect = {
 					holding_pre_feudalize_effect = yes
 				}
 				set_holding_type = temple_citadel_holding
+				change_variable = { #Unop Don't generate the levels that survived the conversion again
+					name = tribal_to_mandala_building_level
+					subtract = combined_building_level
+				}
 				#We need to set the holding type BEFORE we can change to the government, lest it invalidates
 				scope:current_tribal_holder = {
 					if = {
