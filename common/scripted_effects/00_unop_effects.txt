@@ -415,3 +415,16 @@ unop_declare_ach_intent_artifact_boost_flag_effect = {
 		add_character_flag = ach_intent_artifact_boost_flag
 	}
 }
+
+#Unop Empty the treasury of the baron whose primary title is the scoped barony, since code hands it to whoever takes the title; same as in vanilla revoke_title_interaction
+unop_empty_baron_treasury_effect = {
+	holder = {
+		if = {
+			limit = {
+				primary_title = prev
+				has_treasury = yes
+			}
+			hidden_effect = { empty_treasury_when_abandoning_landed_life_effect = yes }
+		}
+	}
+}

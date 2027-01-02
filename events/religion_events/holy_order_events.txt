@@ -1211,6 +1211,7 @@ holy_order.1001 = {
 			hidden_effect = {
 				if = { #To make sure the effect works properly we have to have the title when we lease it out
 					limit = { holder != root }
+					unop_empty_baron_treasury_effect = yes #Unop Empty the baron's treasury first, otherwise root receives it along with the title
 					root = { get_title = prev }
 				}
 			}
@@ -1259,6 +1260,7 @@ holy_order.1001 = {
 			hidden_effect = {
 				if = { #To make sure the effect works properly we have to have the title when we lease it out
 					limit = { holder != root }
+					unop_empty_baron_treasury_effect = yes #Unop Empty the baron's treasury first, otherwise root receives it along with the title
 					root = { get_title = prev }
 				}
 			}
@@ -1571,6 +1573,7 @@ holy_order.1011 = {
 				limit = {
 					holder != root
 				}
+				unop_empty_baron_treasury_effect = yes #Unop Empty the baron's treasury first, otherwise root receives it along with the title
 				root = { get_title = prev }
 			}
 			lease_out_to_holy_order = scope:holy_order
@@ -1621,6 +1624,7 @@ holy_order.1011 = {
 				limit = {
 					holder != root
 				}
+				unop_empty_baron_treasury_effect = yes #Unop Empty the baron's treasury first, otherwise root receives it along with the title
 				root = { get_title = prev }
 			}
 			lease_out_to_holy_order = scope:holy_order
