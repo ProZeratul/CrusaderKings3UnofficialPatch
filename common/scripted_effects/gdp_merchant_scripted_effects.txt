@@ -1532,10 +1532,18 @@ gdp_merchant_patron_change_on_title_transfer_effect = {
 								scope:merchant != scope:new_suzerain
 								NOT = { suzerain ?= scope:new_suzerain }
 							}
+							if = { #Unop Keep the obligations when the patron dies, since the contract is inherited on succession
+								limit = {
+									scope:old_suzerain ?= { is_alive = no }
+									has_subject_contract_group = tributary_merchant
+								}
+								unop_save_merchant_obligations_effect = yes
+							}
 							start_tributary_interaction_effect = {
 								TRIBUTARY = scope:merchant
 								SUZERAIN = scope:new_suzerain
 							}
+							unop_restore_merchant_obligations_effect = yes #Unop
 						}
 						if = {
 							limit = {

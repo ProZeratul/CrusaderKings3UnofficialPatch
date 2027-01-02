@@ -415,3 +415,71 @@ unop_declare_ach_intent_artifact_boost_flag_effect = {
 		add_character_flag = ach_intent_artifact_boost_flag
 	}
 }
+
+#Unop Save the obligation levels of a merchant's contract before start_tributary replaces it with a default one
+#In the merchant scope, which must have a tributary_merchant contract
+unop_save_merchant_obligations_effect = {
+	save_scope_value_as = {
+		name = unop_merchant_taxes
+		value = vassal_contract_obligation_level:merchant_taxes
+	}
+	save_scope_value_as = {
+		name = unop_merchant_prestige
+		value = vassal_contract_obligation_level:merchant_prestige
+	}
+	save_scope_value_as = {
+		name = unop_merchant_competitiveness
+		value = vassal_contract_obligation_level:merchant_competitiveness
+	}
+	save_scope_value_as = {
+		name = unop_merchant_marriage
+		value = vassal_contract_obligation_level:merchant_marriage
+	}
+}
+
+#Unop Set the obligation levels saved by unop_save_merchant_obligations_effect, if any, on the merchant's new contract
+#In the merchant scope. Default levels are skipped, since the new contract already has them
+unop_restore_merchant_obligations_effect = {
+	if = {
+		limit = {
+			exists = scope:unop_merchant_taxes
+			has_subject_contract_group = tributary_merchant
+		}
+		if = {
+			limit = { scope:unop_merchant_taxes = 0 }
+			tributary_contract_set_obligation_level = { type = merchant_taxes level = merchant_tax_none }
+		}
+		else_if = {
+			limit = { scope:unop_merchant_taxes = 2 }
+			tributary_contract_set_obligation_level = { type = merchant_taxes level = merchant_tax_medium }
+		}
+		else_if = {
+			limit = { scope:unop_merchant_taxes = 3 }
+			tributary_contract_set_obligation_level = { type = merchant_taxes level = merchant_tax_high }
+		}
+		if = {
+			limit = { scope:unop_merchant_prestige = 1 }
+			tributary_contract_set_obligation_level = { type = merchant_prestige level = merchant_prestige_low }
+		}
+		else_if = {
+			limit = { scope:unop_merchant_prestige = 2 }
+			tributary_contract_set_obligation_level = { type = merchant_prestige level = merchant_prestige_medium }
+		}
+		else_if = {
+			limit = { scope:unop_merchant_prestige = 3 }
+			tributary_contract_set_obligation_level = { type = merchant_prestige level = merchant_prestige_high }
+		}
+		if = {
+			limit = { scope:unop_merchant_competitiveness = 1 }
+			tributary_contract_set_obligation_level = { type = merchant_competitiveness level = competitiveness_support }
+		}
+		if = {
+			limit = { scope:unop_merchant_marriage = 1 }
+			tributary_contract_set_obligation_level = { type = merchant_marriage level = marriage_support }
+		}
+	}
+	clear_saved_scope = unop_merchant_taxes
+	clear_saved_scope = unop_merchant_prestige
+	clear_saved_scope = unop_merchant_competitiveness
+	clear_saved_scope = unop_merchant_marriage
+}
